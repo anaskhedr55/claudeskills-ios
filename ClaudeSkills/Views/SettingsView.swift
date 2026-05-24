@@ -9,7 +9,6 @@ struct SettingsView: View {
 
     @State private var showSignOutConfirm = false
     @State private var showContactSheet = false
-    @State private var showSignInSheet = false
 
     private var appearance: Binding<AppearanceMode> {
         Binding(
@@ -58,28 +57,6 @@ struct SettingsView: View {
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
-            .fullScreenCover(isPresented: $showSignInSheet) {
-                // Re-present the same Welcome page used on first launch so
-                // Sign in with Apple stays the single, consistent entry point.
-                WelcomeView {
-                    showSignInSheet = false
-                }
-                .interactiveDismissDisabled(false)
-                .overlay(alignment: .topLeading) {
-                    Button {
-                        showSignInSheet = false
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.headline)
-                            .padding(10)
-                            .background(.ultraThinMaterial, in: .circle)
-                            .foregroundStyle(.primary)
-                    }
-                    .padding(.leading, 16)
-                    .padding(.top, 16)
-                    .accessibilityLabel("Close sign-in")
-                }
-            }
         }
     }
 
@@ -98,20 +75,13 @@ struct SettingsView: View {
                 .accessibilityHint("Sign out of your account on this device")
             } else {
                 signedOutProfileRow
-                Button {
-                    showSignInSheet = true
-                } label: {
-                    Label("Sign In", systemImage: "person.crop.circle.badge.plus")
-                        .foregroundStyle(.tint)
-                }
-                .accessibilityHint("Opens the welcome screen to sign in with Apple")
             }
         } header: {
             Text("Account")
         } footer: {
             Text(isSignedIn
                  ? "Your favorites and recent skills sync across your devices via iCloud."
-                 : "Sign in with Apple from the welcome screen to sync favorites across your devices.")
+                 : "Local-only mode. Reinstall the app to sign in with Apple from the welcome screen.")
         }
     }
 
