@@ -145,36 +145,70 @@ struct SkillDetailView: View {
 }
 
 // MARK: - Action Bar
+//
+// Two equal-width pill buttons on a single row, anchored to the bottom safe
+// area. Both share `actionPillStyle` so heights match exactly regardless of
+// label length, and `.lineLimit(1)` + `.minimumScaleFactor` keep "Open in
+// Claude" on one line even at large Dynamic Type sizes. The primary action
+// (Open in Claude) is brand-tinted and prominent; the secondary action
+// (Copy) is glass with primary tint.
 
 private struct ActionBar: View {
     let copied: Bool
     let onCopy: () -> Void
     let onOpenInClaude: () -> Void
 
+    private let buttonHeight: CGFloat = 52
+
     var body: some View {
         GlassEffectContainer(spacing: 12) {
             HStack(spacing: 12) {
                 Button(action: onCopy) {
-                    Label(copied ? "Copied!" : "Copy Prompt", systemImage: copied ? "checkmark" : "doc.on.doc")
-                        .frame(maxWidth: .infinity)
+                    actionLabel(
+                        text: copied ? "Copied!" : "Copy Prompt",
+                        systemImage: copied ? "checkmark" : "doc.on.doc"
+                    )
                 }
                 .buttonStyle(.glass)
                 .tint(copied ? Color(.systemGreen) : .primary)
+                .controlSize(.large)
+                .frame(maxWidth: .infinity, minHeight: buttonHeight)
                 .animation(.easeInOut(duration: 0.2), value: copied)
                 .accessibilityLabel(copied ? "Prompt copied to clipboard" : "Copy prompt")
                 .accessibilityHint("Copies the full prompt to your clipboard")
 
                 Button(action: onOpenInClaude) {
-                    Label("Open in Claude", systemImage: "arrow.up.right.square")
-                        .frame(maxWidth: .infinity)
+                    actionLabel(
+                        text: "Open in Claude",
+                        systemImage: "arrow.up.right.square"
+                    )
                 }
                 .buttonStyle(.glassProminent)
+                .tint(.brandAccent)
+                .controlSize(.large)
+                .frame(maxWidth: .infinity, minHeight: buttonHeight)
                 .accessibilityLabel("Open in Claude")
                 .accessibilityHint("Opens this prompt in the Claude app")
             }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
+    }
+
+    @ViewBuilder
+    private func actionLabel(text: String, systemImage: String) -> some View {
+        Label {
+            Text(text)
+                .font(.body.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: systemImage)
+                .font(.body.weight(.semibold))
+        }
+        .labelStyle(.titleAndIcon)
+        .frame(maxWidth: .infinity)
     }
 }
 
