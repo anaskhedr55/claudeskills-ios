@@ -73,7 +73,7 @@ These Terms are governed by the laws of the jurisdiction in which you reside, wi
 
 ## 13. Contact
 
-Questions about these Terms can be sent to [support@claudeskills.app](mailto:support@claudeskills.app).
+Questions about these Terms can be sent to [a.m.khder.91@gmail.com](mailto:a.m.khder.91@gmail.com).
 
 ---
 

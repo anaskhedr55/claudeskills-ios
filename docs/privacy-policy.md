@@ -66,7 +66,7 @@ If we materially change this policy we will update the effective date above and 
 
 ## 10. Contact
 
-Questions, requests, or complaints about this policy can be sent to [support@claudeskills.app](mailto:support@claudeskills.app). We aim to respond within five business days.
+Questions, requests, or complaints about this policy can be sent to [a.m.khder.91@gmail.com](mailto:a.m.khder.91@gmail.com). We aim to respond within five business days.
 
 ---
 

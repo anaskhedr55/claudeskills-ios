@@ -146,7 +146,7 @@ If we materially change this policy we will update the effective date below and 
 
 ## 8. Contact
 
-Questions, requests, or complaints about this policy can be sent to support@claudeskills.app. We aim to respond within five business days.
+Questions, requests, or complaints about this policy can be sent to a.m.khder.91@gmail.com. We aim to respond within five business days.
 """
 
     static let termsOfUse = """
@@ -202,6 +202,6 @@ These Terms are governed by the laws of the jurisdiction in which you reside, wi
 
 ## 12. Contact
 
-Questions about these Terms can be sent to support@claudeskills.app.
+Questions about these Terms can be sent to a.m.khder.91@gmail.com.
 """
 }

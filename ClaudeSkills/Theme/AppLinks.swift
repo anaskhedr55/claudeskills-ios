@@ -21,7 +21,7 @@ enum AppLinks {
 
     // MARK: - Contact + support
 
-    static let supportEmail = "support@claudeskills.app"
+    static let supportEmail = "a.m.khder.91@gmail.com"
     static var supportMailto: URL { URL(string: "mailto:\(supportEmail)?subject=Claude%20Skills%20Support")! }
 
     // MARK: - Source / community
