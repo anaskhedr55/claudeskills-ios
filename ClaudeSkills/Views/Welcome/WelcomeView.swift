@@ -20,7 +20,6 @@ struct WelcomeView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.horizontalSizeClass) private var hSizeClass
 
-    @State private var emailComingSoon = false
 
     private var maxContentWidth: CGFloat {
         hSizeClass == .regular ? 460 : .infinity
@@ -135,6 +134,10 @@ struct WelcomeView: View {
     }
 
     // MARK: - CTA stack
+    //
+    // Sign in with Apple is the single sign-in path — covers both email
+    // (via "Share My Email") and private relay (via "Hide My Email")
+    // through Apple's official flow. No backend, no password.
 
     private var ctaStack: some View {
         VStack(spacing: 12) {
@@ -145,20 +148,7 @@ struct WelcomeView: View {
             .frame(height: 52)
             .clipShape(.rect(cornerRadius: 14))
             .accessibilityLabel("Continue with Apple")
-            .accessibilityHint("Sign in with your Apple ID")
-
-            Button {
-                emailComingSoon = true
-            } label: {
-                Label("Continue with Email", systemImage: "envelope")
-                    .font(.body.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 52)
-                    .foregroundStyle(.primary)
-            }
-            .buttonStyle(.glass)
-            .clipShape(.rect(cornerRadius: 14))
-            .accessibilityHint("Sign in with your email address")
+            .accessibilityHint("Sign in with your Apple ID, with the option to share or hide your email")
 
             Button("Continue without signing in", action: skipSignIn)
                 .font(.body.weight(.medium))
@@ -166,12 +156,6 @@ struct WelcomeView: View {
                 .frame(height: 38)
                 .padding(.top, 4)
                 .accessibilityHint("Use Claude Skills without an account")
-        }
-        .alert("Email sign-in is coming soon",
-               isPresented: $emailComingSoon) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("For now, please use Sign in with Apple to personalize Claude Skills.")
         }
     }
 
@@ -182,17 +166,30 @@ struct WelcomeView: View {
     // on iOS/macOS, so no openURL routing needed.
 
     private var legalFooter: some View {
-        Text(try! AttributedString(
-            markdown: "By continuing, you agree to our [Terms of Use](\(AppLinks.termsOfUse.absoluteString)) and [Privacy Policy](\(AppLinks.privacyPolicy.absoluteString))."
-        ))
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-        .tint(.brandAccent)
-        .multilineTextAlignment(.center)
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("By continuing, you agree to our Terms of Use and Privacy Policy. Tap the links to read each, in Safari.")
+        VStack(spacing: 8) {
+            // Anthropic disclaimer — visible on first launch so reviewers
+            // and users see the non-affiliation immediately. Reduces 5.2
+            // trademark risk at App Review time.
+            Text("Independent app — not affiliated with Anthropic.")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel("Claude Skills is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
+
+            // Terms / Privacy links — open externally in Safari
+            Text(try! AttributedString(
+                markdown: "By continuing, you agree to our [Terms of Use](\(AppLinks.termsOfUse.absoluteString)) and [Privacy Policy](\(AppLinks.privacyPolicy.absoluteString))."
+            ))
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .tint(.brandAccent)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("By continuing, you agree to our Terms of Use and Privacy Policy. Tap the links to read each, in Safari.")
+        }
     }
 
     // MARK: - Actions

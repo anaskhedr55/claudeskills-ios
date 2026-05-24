@@ -57,3 +57,7 @@ Icon?
 *.swo
 *~
 *.bak
+*.dmg
+screenshots/Bezel-*.dmg
+ClaudeSkills.xcodeproj/*.bak
+ClaudeSkills.xcodeproj/*.pre-*
