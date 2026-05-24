@@ -1,0 +1,206 @@
+/* Claude Skills — shared styles for GitHub Pages */
+
+:root {
+  color-scheme: light dark;
+  --brand: #D97757;
+  --brand-dark: #F18F6B;
+  --bg: #FFFFFF;
+  --surface: #F2F2F7;
+  --fg: #000000;
+  --fg-secondary: rgba(0,0,0,0.60);
+  --border: rgba(0,0,0,0.10);
+  --max: 720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: var(--brand-dark);
+    --bg: #000000;
+    --surface: #1C1C1E;
+    --fg: #FFFFFF;
+    --fg-secondary: rgba(255,255,255,0.65);
+    --border: rgba(255,255,255,0.12);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+header.site-header {
+  padding: 28px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+header.site-header .mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255,255,255,0.20), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 110%, white 6%), color-mix(in srgb, var(--brand) 80%, black 18%));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(217,119,87,0.30);
+}
+
+header.site-header .mark svg {
+  width: 26px;
+  height: 26px;
+  fill: #FFF8F0;
+}
+
+header.site-header h1.brand {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+header.site-header .nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+}
+
+header.site-header .nav a {
+  color: var(--fg-secondary);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+header.site-header .nav a:hover { color: var(--brand); }
+header.site-header .nav a.active { color: var(--brand); font-weight: 600; }
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+main h1 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 8px 0 4px;
+}
+
+main p.subtitle {
+  font-size: 17px;
+  color: var(--fg-secondary);
+  margin: 0 0 32px;
+}
+
+main h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 32px 0 12px;
+  scroll-margin-top: 24px;
+}
+
+main p {
+  margin: 0 0 14px;
+  color: var(--fg);
+}
+
+main p.lead {
+  font-size: 18px;
+  color: var(--fg-secondary);
+  margin-bottom: 24px;
+}
+
+main ul {
+  margin: 4px 0 16px;
+  padding-left: 22px;
+}
+
+main li {
+  margin-bottom: 6px;
+}
+
+main a {
+  color: var(--brand);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
+}
+
+main a:hover {
+  border-bottom-color: var(--brand);
+}
+
+main .meta {
+  font-size: 14px;
+  color: var(--fg-secondary);
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  font-size: 13px;
+  color: var(--fg-secondary);
+  text-align: center;
+}
+
+footer a {
+  color: var(--fg-secondary);
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+footer a:hover { color: var(--brand); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 16px 0;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.card p { color: var(--fg-secondary); margin: 0; }
+
+.cta {
+  display: inline-block;
+  background: var(--brand);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 8px;
+  border: none;
+}
+
+@media (max-width: 480px) {
+  main h1 { font-size: 30px; }
+  header.site-header { padding: 20px 18px 12px; flex-wrap: wrap; }
+  header.site-header .nav { width: 100%; margin-left: 0; padding-top: 8px; }
+  main { padding: 24px 18px 60px; }
+}

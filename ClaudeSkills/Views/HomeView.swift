@@ -1,0 +1,288 @@
+import SwiftUI
+import SwiftData
+
+// MARK: - HomeView
+//
+// Premium landing surface — App-Store-style editorial rails over Liquid
+// Glass. All card visuals live in Views/Components/SkillCards.swift so
+// the widget extension can reuse them. Section content is driven by
+// CuratedFeed extensions on SkillStore.
+
+struct HomeView: View {
+
+    @Environment(SkillStore.self) private var store
+    @Environment(\.modelContext)  private var modelContext
+    @Environment(\.horizontalSizeClass) private var hSizeClass
+
+    @Query(sort: \Favorite.addedAt, order: .reverse) private var favorites: [Favorite]
+    @Query(sort: \SkillUsage.lastUsedAt, order: .reverse) private var usages: [SkillUsage]
+
+    @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String  = ""
+
+    private var isRegular: Bool  { hSizeClass == .regular }
+
+    // Size-class-aware card sizes.
+    private var featuredSize: (CGFloat, CGFloat) { isRegular ? (340, 220) : (260, 200) }
+    private var compactSize:  (CGFloat, CGFloat) { isRegular ? (220, 150) : (170, 130) }
+    private var favSize:      (CGFloat, CGFloat) { isRegular ? (240, 160) : (180, 140) }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 32) {
+                    GreetingHeader(name: signedInUserName)
+                        .padding(.top, 8)
+
+                    if let resume = resumeSkill {
+                        ContinueSection(skill: resume)
+                    }
+
+                    EditorialSection(
+                        title: "Editor's Picks",
+                        skills: store.editorsPicks,
+                        size: featuredSize,
+                        big: true
+                    )
+
+                    if !recentSkills.isEmpty {
+                        EditorialSection(
+                            title: "Recently used",
+                            skills: recentSkills,
+                            size: compactSize,
+                            big: false
+                        )
+                    }
+
+                    EditorialSection(
+                        title: "Trending",
+                        skills: store.trending,
+                        size: featuredSize,
+                        big: true
+                    )
+
+                    EditorialSection(
+                        title: "Productivity",
+                        skills: store.productivity,
+                        size: compactSize,
+                        big: false
+                    )
+
+                    EditorialSection(
+                        title: "Coding",
+                        skills: store.coding,
+                        size: compactSize,
+                        big: false
+                    )
+
+                    EditorialSection(
+                        title: "Content Creation",
+                        skills: store.contentCreation,
+                        size: compactSize,
+                        big: false
+                    )
+
+                    if !popularCategories.isEmpty {
+                        PopularCategoriesSection(categories: popularCategories)
+                    }
+
+                    if !favoriteSkills.isEmpty {
+                        FavoritesPreviewSection(skills: favoriteSkills, size: favSize)
+                    }
+
+                    Color.clear.frame(height: 80) // tab bar breathing room
+                }
+                .padding(.horizontal, 20)
+                .frame(maxWidth: 1100)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollContentBackground(.hidden)
+            .background { BrandBackground() }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Skill.self) { skill in
+                SkillDetailView(skill: skill)
+            }
+            .navigationDestination(for: SkillCategory.self) { category in
+                CategoryDetailView(category: category)
+            }
+        }
+    }
+
+    // MARK: - Derived data
+
+    private var resumeSkill: Skill? {
+        for usage in usages {
+            if let skill = store.skills.first(where: { $0.id == usage.skillId }) {
+                return skill
+            }
+        }
+        return nil
+    }
+
+    private var recentSkills: [Skill] {
+        let resumeID = resumeSkill?.id
+        var collected: [Skill] = []
+        for usage in usages where usage.skillId != resumeID {
+            if let skill = store.skills.first(where: { $0.id == usage.skillId }) {
+                collected.append(skill)
+                if collected.count >= 8 { break }
+            }
+        }
+        return collected
+    }
+
+    private var popularCategories: [SkillCategory] {
+        Array(store.categories.sorted { $0.count > $1.count }.prefix(8))
+    }
+
+    private var favoriteSkills: [Skill] {
+        favorites.prefix(8).compactMap { fav in
+            store.skills.first { $0.id == fav.skillId }
+        }
+    }
+
+}
+
+// MARK: - Greeting header
+
+private struct GreetingHeader: View {
+    let name: String
+
+    private var greeting: String {
+        let hour = Calendar.current.component(.hour, from: .now)
+        switch hour {
+        case 5..<12:  return "Good morning"
+        case 12..<17: return "Good afternoon"
+        case 17..<22: return "Good evening"
+        default:      return "Hello"
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(greeting + (name.isEmpty ? "" : ","))
+                .font(.system(.largeTitle, design: .default, weight: .bold))
+                .foregroundStyle(.primary)
+
+            if !name.isEmpty {
+                Text(name)
+                    .font(.system(.largeTitle, design: .default, weight: .bold))
+                    .foregroundStyle(.tint)
+            }
+
+            Text("What would you like Claude to help with today?")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .padding(.top, 2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+// MARK: - Continue where you left off
+
+private struct ContinueSection: View {
+    let skill: Skill
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "Continue where you left off")
+
+            NavigationLink(value: skill) {
+                ContinueCard(skill: skill)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Resume reading this skill")
+        }
+    }
+}
+
+// MARK: - Editorial section (shared by Editor's Picks / Trending / etc.)
+
+private struct EditorialSection: View {
+    let title: String
+    let skills: [Skill]
+    let size: (CGFloat, CGFloat)
+    let big: Bool
+
+    var body: some View {
+        if skills.isEmpty {
+            EmptyView()
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                SectionHeader(title: title)
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(spacing: big ? 14 : 12) {
+                        ForEach(skills) { skill in
+                            NavigationLink(value: skill) {
+                                if big {
+                                    FeaturedCard(skill: skill, width: size.0, height: size.1)
+                                } else {
+                                    CompactSkillCard(skill: skill, width: size.0, height: size.1)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu { SkillContextMenu(skill: skill) }
+                            .cardHover()
+                        }
+                    }
+                    .padding(.horizontal, 2)
+                    .padding(.vertical, 4)
+                }
+                .scrollClipDisabled()
+            }
+        }
+    }
+}
+
+// MARK: - Popular categories
+
+private struct PopularCategoriesSection: View {
+    let categories: [SkillCategory]
+
+    private let columns = [GridItem(.adaptive(minimum: 200), spacing: 12)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "Popular categories")
+
+            LazyVGrid(columns: columns, spacing: 12) {
+                ForEach(categories) { category in
+                    NavigationLink(value: category) {
+                        PopularCategoryTile(category: category)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Favorites preview
+
+private struct FavoritesPreviewSection: View {
+    let skills: [Skill]
+    let size: (CGFloat, CGFloat)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "Your favorites")
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 12) {
+                    ForEach(skills) { skill in
+                        NavigationLink(value: skill) {
+                            FavoritePreviewCard(skill: skill, width: size.0, height: size.1)
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu { SkillContextMenu(skill: skill) }
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .scrollClipDisabled()
+        }
+    }
+}

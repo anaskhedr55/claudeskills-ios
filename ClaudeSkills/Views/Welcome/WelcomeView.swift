@@ -1,0 +1,226 @@
+import SwiftUI
+import AuthenticationServices
+
+// MARK: - WelcomeView
+//
+// Single-screen auth gate shown on first launch and any subsequent launch
+// where `hasSeenWelcomeV2 == false`. Strict Apple HIG: centered hero,
+// quiet typography, two CTAs + a soft skip, small legal footer with
+// linked Terms / Privacy.
+
+struct WelcomeView: View {
+
+    let onFinish: () -> Void
+
+    @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String  = ""
+    @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String = ""
+    @AppStorage(AppStorageKey.signedInUserID)    private var signedInUserID: String    = ""
+    @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2 = false
+
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.horizontalSizeClass) private var hSizeClass
+
+    @State private var emailComingSoon = false
+
+    private var maxContentWidth: CGFloat {
+        hSizeClass == .regular ? 460 : .infinity
+    }
+
+    var body: some View {
+        NavigationStack {
+            content
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        ZStack {
+            BrandBackground()
+
+            // Soft brand wash behind the hero so it never feels flat,
+            // even when the user's appearance switches to Light.
+            RadialGradient(
+                colors: [
+                    Color.brandAccent.opacity(0.20),
+                    Color.brandAccent.opacity(0.04),
+                    .clear
+                ],
+                center: UnitPoint(x: 0.5, y: 0.28),
+                startRadius: 30,
+                endRadius: 520
+            )
+            .blur(radius: 30)
+            .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                Spacer(minLength: 24)
+
+                hero
+                    .padding(.bottom, 36)
+
+                titleBlock
+                    .padding(.bottom, 40)
+
+                Spacer(minLength: 8)
+
+                ctaStack
+                    .padding(.bottom, 18)
+
+                legalFooter
+                    .padding(.bottom, 8)
+            }
+            .frame(maxWidth: maxContentWidth)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 28)
+        }
+    }
+
+    // MARK: - Hero
+
+    private var hero: some View {
+        ZStack {
+            Circle()
+                .fill(.ultraThinMaterial)
+                .frame(width: 116, height: 116)
+                .overlay(
+                    Circle()
+                        .stroke(
+                            LinearGradient(
+                                colors: [
+                                    Color.white.opacity(scheme == .dark ? 0.20 : 0.08),
+                                    Color.white.opacity(0.02)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ),
+                            lineWidth: 1
+                        )
+                )
+
+            Image(systemName: "sparkles")
+                .font(.system(size: 52, weight: .semibold))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+        }
+        .accessibilityHidden(true)
+    }
+
+    // MARK: - Title block
+
+    private var titleBlock: some View {
+        VStack(spacing: 6) {
+            Text("Welcome to")
+                .font(.system(.title, design: .default, weight: .semibold))
+                .foregroundStyle(.secondary)
+
+            Text("Claude Skills")
+                .font(.system(.largeTitle, design: .default, weight: .bold))
+                .foregroundStyle(.primary)
+
+            Text("Discover, save, and use powerful Claude workflows.")
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.top, 10)
+                .padding(.horizontal, 12)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Welcome to Claude Skills. Discover, save, and use powerful Claude workflows.")
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    // MARK: - CTA stack
+
+    private var ctaStack: some View {
+        VStack(spacing: 12) {
+            SignInWithAppleButton(.continue, onRequest: { request in
+                request.requestedScopes = [.fullName, .email]
+            }, onCompletion: handleSignIn)
+            .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
+            .frame(height: 52)
+            .clipShape(.rect(cornerRadius: 14))
+            .accessibilityLabel("Continue with Apple")
+            .accessibilityHint("Sign in with your Apple ID")
+
+            Button {
+                emailComingSoon = true
+            } label: {
+                Label("Continue with Email", systemImage: "envelope")
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .foregroundStyle(.primary)
+            }
+            .buttonStyle(.glass)
+            .clipShape(.rect(cornerRadius: 14))
+            .accessibilityHint("Sign in with your email address")
+
+            Button("Continue without signing in", action: skipSignIn)
+                .font(.body.weight(.medium))
+                .foregroundStyle(.secondary)
+                .frame(height: 38)
+                .padding(.top, 4)
+                .accessibilityHint("Use Claude Skills without an account")
+        }
+        .alert("Email sign-in is coming soon",
+               isPresented: $emailComingSoon) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("For now, please use Sign in with Apple to personalize Claude Skills.")
+        }
+    }
+
+    // MARK: - Legal footer
+    //
+    // Single Markdown Text with brand-tinted Links that open in Safari.
+    // `Text` wraps naturally; SwiftUI's `Link` opens externally by default
+    // on iOS/macOS, so no openURL routing needed.
+
+    private var legalFooter: some View {
+        Text(try! AttributedString(
+            markdown: "By continuing, you agree to our [Terms of Use](\(AppLinks.termsOfUse.absoluteString)) and [Privacy Policy](\(AppLinks.privacyPolicy.absoluteString))."
+        ))
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .tint(.brandAccent)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("By continuing, you agree to our Terms of Use and Privacy Policy. Tap the links to read each, in Safari.")
+    }
+
+    // MARK: - Actions
+
+    private func handleSignIn(_ result: Result<ASAuthorization, Error>) {
+        switch result {
+        case .success(let auth):
+            if let credential = auth.credential as? ASAuthorizationAppleIDCredential {
+                AccountStore.shared.setUserID(credential.user)
+                signedInUserID = credential.user
+                if let fullName = credential.fullName {
+                    let parts = [fullName.givenName, fullName.familyName].compactMap { $0 }
+                    if !parts.isEmpty { signedInUserName = parts.joined(separator: " ") }
+                }
+                if let email = credential.email { signedInUserEmail = email }
+            }
+            finish()
+        case .failure:
+            break // user cancelled or error — stay on Welcome
+        }
+    }
+
+    private func skipSignIn() {
+        finish()
+    }
+
+    private func finish() {
+        hasSeenWelcomeV2 = true
+        onFinish()
+    }
+}

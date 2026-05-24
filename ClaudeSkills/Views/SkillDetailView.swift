@@ -1,0 +1,248 @@
+import SwiftUI
+import SwiftData
+import UIKit
+
+struct SkillDetailView: View {
+
+    let skill: Skill
+
+    @Environment(SkillStore.self) private var store
+    @Environment(\.modelContext) private var modelContext
+    @Query private var favorites: [Favorite]
+    @Query private var usages: [SkillUsage]
+
+    @State private var copied = false
+    @State private var showCopyFallbackAlert = false
+
+    private var isFavorited: Bool {
+        favorites.contains { $0.skillId == skill.id }
+    }
+
+    var body: some View {
+        scrollContent
+            .frame(maxWidth: 800)
+            .frame(maxWidth: .infinity)
+    }
+
+    private var scrollContent: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+
+                // Description
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("About", systemImage: "info.circle")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
+
+                    Text(skill.description)
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                }
+
+                Divider()
+
+                // Prompt
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Prompt", systemImage: "text.quote")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
+
+                    Text(skill.prompt)
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                        .textSelection(.enabled)
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .glassEffect(in: .rect(cornerRadius: 16))
+                }
+
+                // Tags
+                if !skill.tags.isEmpty {
+                    TagCloud(tags: skill.tags)
+                }
+            }
+            .padding(16)
+        }
+        .scrollContentBackground(.hidden)
+        .background { BrandBackground() }
+        .navigationTitle(skill.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    toggleFavorite()
+                } label: {
+                    Image(systemName: isFavorited ? "heart.fill" : "heart")
+                        .foregroundStyle(isFavorited ? Color(.systemRed) : .primary)
+                        .symbolEffect(.bounce, value: isFavorited)
+                }
+                .accessibilityLabel(isFavorited ? "Remove from favorites" : "Add to favorites")
+                .accessibilityHint(isFavorited ? "Removes this skill from your favorites" : "Saves this skill to your favorites tab")
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            ActionBar(
+                copied: copied,
+                onCopy: copyPrompt,
+                onOpenInClaude: openInClaude
+            )
+        }
+        .alert("Copied to Clipboard", isPresented: $showCopyFallbackAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Claude app wasn't found. The prompt has been copied to your clipboard.")
+        }
+        .onAppear(perform: recordUsage)
+    }
+
+    // MARK: - Usage tracking
+
+    private func recordUsage() {
+        store.recordUsage(
+            skill,
+            modelContext: modelContext,
+            existing: usages.first(where: { $0.skillId == skill.id })
+        )
+        // Tasteful review prompt after meaningful engagement.
+        if let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive })
+        {
+            ReviewPrompter.registerSkillOpen(in: scene)
+        }
+    }
+
+    // MARK: - Actions
+
+    private func copyPrompt() {
+        store.copyPrompt(skill)
+        withAnimation { copied = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            withAnimation { copied = false }
+        }
+    }
+
+    private func openInClaude() {
+        guard let encoded = skill.prompt.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "claude://chat?prompt=\(encoded)") else { return }
+
+        if UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url)
+        } else {
+            // Fallback: copy prompt and alert user
+            UIPasteboard.general.string = skill.prompt
+            showCopyFallbackAlert = true
+        }
+    }
+
+    private func toggleFavorite() {
+        store.toggleFavorite(
+            skill,
+            modelContext: modelContext,
+            existing: favorites.first(where: { $0.skillId == skill.id })
+        )
+    }
+}
+
+// MARK: - Action Bar
+
+private struct ActionBar: View {
+    let copied: Bool
+    let onCopy: () -> Void
+    let onOpenInClaude: () -> Void
+
+    var body: some View {
+        GlassEffectContainer(spacing: 12) {
+            HStack(spacing: 12) {
+                Button(action: onCopy) {
+                    Label(copied ? "Copied!" : "Copy Prompt", systemImage: copied ? "checkmark" : "doc.on.doc")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
+                .tint(copied ? Color(.systemGreen) : .primary)
+                .animation(.easeInOut(duration: 0.2), value: copied)
+                .accessibilityLabel(copied ? "Prompt copied to clipboard" : "Copy prompt")
+                .accessibilityHint("Copies the full prompt to your clipboard")
+
+                Button(action: onOpenInClaude) {
+                    Label("Open in Claude", systemImage: "arrow.up.right.square")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glassProminent)
+                .accessibilityLabel("Open in Claude")
+                .accessibilityHint("Opens this prompt in the Claude app")
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+    }
+}
+
+// MARK: - Tag Cloud
+
+private struct TagCloud: View {
+    let tags: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Tags", systemImage: "tag")
+                .font(.headline)
+                .foregroundStyle(.secondary)
+
+            FlowLayout(spacing: 8) {
+                ForEach(tags, id: \.self) { tag in
+                    Text(tag)
+                        .font(.caption)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .foregroundStyle(.secondary)
+                        .glassEffect(.regular, in: .capsule)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Simple Flow Layout
+
+private struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let result = FlowResult(in: proposal.replacingUnspecifiedDimensions().width, subviews: subviews, spacing: spacing)
+        return result.size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let result = FlowResult(in: bounds.width, subviews: subviews, spacing: spacing)
+        for (index, frame) in result.frames.enumerated() {
+            subviews[index].place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+        }
+    }
+
+    struct FlowResult {
+        var frames: [CGRect] = []
+        var size: CGSize = .zero
+
+        init(in maxWidth: CGFloat, subviews: Subviews, spacing: CGFloat) {
+            var x: CGFloat = 0
+            var y: CGFloat = 0
+            var lineHeight: CGFloat = 0
+            var maxX: CGFloat = 0
+
+            for subview in subviews {
+                let size = subview.sizeThatFits(.unspecified)
+                if x + size.width > maxWidth, x > 0 {
+                    y += lineHeight + spacing
+                    x = 0
+                    lineHeight = 0
+                }
+                frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+                lineHeight = max(lineHeight, size.height)
+                x += size.width + spacing
+                maxX = max(maxX, x - spacing)
+            }
+            self.size = CGSize(width: maxX, height: y + lineHeight)
+        }
+    }
+}
