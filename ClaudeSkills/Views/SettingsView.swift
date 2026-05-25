@@ -5,10 +5,12 @@ import UIKit
 struct SettingsView: View {
 
     @AppStorage(AppStorageKey.appearance)        private var appearanceRaw: String      = AppearanceMode.defaultRaw
+    @AppStorage(AppStorageKey.appLanguage)       private var languageRaw: String         = AppLanguage.defaultRaw
     @AppStorage(AppStorageKey.signedInUserID)    private var signedInUserID: String     = ""
     @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String   = ""
     @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String  = ""
-    @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2: Bool     = false
+    @AppStorage(AppStorageKey.hasSeenWelcomeV3)  private var hasSeenWelcomeV3: Bool     = false
+    @AppStorage(AppStorageKey.hasSeenOnboardingV1) private var hasSeenOnboardingV1: Bool = false
     @AppStorage(AppStorageKey.didIndexFullCorpus) private var didIndexFullCorpus: Bool  = false
 
     @Environment(\.modelContext) private var modelContext
@@ -18,11 +20,25 @@ struct SettingsView: View {
     @State private var showSignOutConfirm = false
     @State private var showDeleteAccountConfirm = false
     @State private var showContactSheet = false
+    @State private var showLanguageRestartAlert = false
 
     private var appearance: Binding<AppearanceMode> {
         Binding(
             get: { AppearanceMode(rawValue: appearanceRaw) ?? .dark },
             set: { appearanceRaw = $0.rawValue }
+        )
+    }
+
+    private var language: Binding<AppLanguage> {
+        Binding(
+            get: { AppLanguage(rawValue: languageRaw) ?? .system },
+            set: { newValue in
+                let old = AppLanguage(rawValue: languageRaw) ?? .system
+                guard old != newValue else { return }
+                languageRaw = newValue.rawValue
+                applyLanguageOverride(newValue)
+                showLanguageRestartAlert = true
+            }
         )
     }
 
@@ -39,6 +55,8 @@ struct SettingsView: View {
             Form {
                 accountSection
                 appearanceSection
+                languageSection
+                feedbackSection
                 aboutSection
                 legalSection
                 supportSection
@@ -69,6 +87,11 @@ struct SettingsView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("This permanently removes your favorites and history from this device and iCloud. This action cannot be undone.")
+            }
+            .alert("Restart required", isPresented: $showLanguageRestartAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Quit and reopen Claude Skills to apply the new language.")
             }
             .sheet(isPresented: $showContactSheet) {
                 ContactSupportSheet()
@@ -110,22 +133,14 @@ struct SettingsView: View {
                 if !signedInUserEmail.isEmpty {
                     Text(signedInUserEmail)
                         .font(.subheadline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.secondary)
                 }
-                HStack(spacing: 4) {
-                    Image(systemName: "icloud.fill")
-                        .font(.caption2)
-                    Text("iCloud sync active")
-                        .font(.caption)
-                }
-                .foregroundStyle(Color.brandAccent)
-                .padding(.top, 2)
             }
             Spacer(minLength: 0)
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Signed in as \(signedInUserName.isEmpty ? "Apple user" : signedInUserName). iCloud sync active.")
+        .accessibilityLabel("Signed in as \(signedInUserName.isEmpty ? "Apple user" : signedInUserName).")
     }
 
     private var signedOutProfileRow: some View {
@@ -144,15 +159,12 @@ struct SettingsView: View {
                 Text("Not signed in")
                     .font(.headline)
                     .foregroundStyle(.primary)
-                Text("Local-only mode")
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
             }
             Spacer(minLength: 0)
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Not signed in. Local-only mode.")
+        .accessibilityLabel("Not signed in.")
     }
 
     // MARK: - Appearance
@@ -175,6 +187,42 @@ struct SettingsView: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Theme")
             .accessibilityValue(appearance.wrappedValue.label)
+        }
+    }
+
+    // MARK: - Language
+
+    private var languageSection: some View {
+        Section("Language") {
+            HStack {
+                SettingsRow(icon: "globe", title: "App Language")
+                Spacer()
+                Picker("", selection: language) {
+                    ForEach(AppLanguage.allCases) { lang in
+                        Text(lang.label).tag(lang)
+                    }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .tint(Color.brandAccent)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("App Language")
+            .accessibilityValue(language.wrappedValue.label)
+        }
+    }
+
+    // MARK: - Feedback (Rate App)
+
+    private var feedbackSection: some View {
+        Section("Feedback") {
+            Button {
+                ReviewPrompter.requestRatingNow()
+            } label: {
+                SettingsRow(icon: "star", title: "Rate Claude Skills", trailingExternal: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the rating prompt or the App Store page")
         }
     }
 
@@ -296,6 +344,20 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - Language override
+
+    /// Writes the chosen language into `AppleLanguages` so iOS's
+    /// localization machinery picks it up on next launch. `nil` removes
+    /// the override and falls back to the user's system preferences.
+    private func applyLanguageOverride(_ lang: AppLanguage) {
+        let defaults = UserDefaults.standard
+        if let code = lang.localeCode {
+            defaults.set([code], forKey: "AppleLanguages")
+        } else {
+            defaults.removeObject(forKey: "AppleLanguages")
+        }
+    }
+
     // MARK: - Sign out / Delete
 
     private func signOut() {
@@ -303,6 +365,11 @@ struct SettingsView: View {
         signedInUserID = ""
         signedInUserName = ""
         signedInUserEmail = ""
+        // Bounce the user back to the Welcome screen so the next step is
+        // an explicit sign-in or "Continue without signing in" — matches
+        // the behavior of most iOS apps with optional accounts. Onboarding
+        // stays completed since the user has already seen those three pages.
+        hasSeenWelcomeV3 = false
     }
 
     /// Permanent account deletion — Apple Guideline 5.1.1(v).
@@ -323,7 +390,8 @@ struct SettingsView: View {
         signedInUserEmail = ""
 
         // 3. Reset onboarding so the next launch shows Welcome
-        hasSeenWelcomeV2 = false
+        hasSeenWelcomeV3 = false
+        hasSeenOnboardingV1 = false
 
         // 4. Force a fresh Spotlight reindex on next launch
         didIndexFullCorpus = false
@@ -340,7 +408,7 @@ struct SettingsView: View {
 
 private struct SettingsRow: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     var tint: Color = .brandAccent
     var titleColor: Color = .primary
     var trailingExternal: Bool = false

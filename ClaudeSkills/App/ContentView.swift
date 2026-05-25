@@ -13,13 +13,24 @@ struct ContentView: View {
     @Query private var favorites: [Favorite]
     @Query(sort: \SkillUsage.lastUsedAt, order: .reverse) private var usages: [SkillUsage]
 
-    @AppStorage(AppStorageKey.hasSeenWelcomeV2) private var hasSeenWelcomeV2 = false
+    @AppStorage(AppStorageKey.hasSeenWelcomeV3) private var hasSeenWelcomeV3 = false
+    @AppStorage(AppStorageKey.hasSeenOnboardingV1) private var hasSeenOnboardingV1 = false
     @AppStorage(AppStorageKey.appearance) private var appearanceRaw: String = AppearanceMode.defaultRaw
 
     @State private var deepLinkedSkill: Skill?
 
     private var appearance: AppearanceMode {
         AppearanceMode(rawValue: appearanceRaw) ?? .dark
+    }
+
+    /// True while EITHER the onboarding screen OR the welcome screen
+    /// should still be presented. Once both flags flip to true, the cover
+    /// dismisses and the main app appears.
+    private var gateBinding: Binding<Bool> {
+        Binding(
+            get: { !hasSeenOnboardingV1 || !hasSeenWelcomeV3 },
+            set: { _ in }
+        )
     }
 
     var body: some View {
@@ -33,11 +44,21 @@ struct ContentView: View {
         .environment(store)
         .tint(.brandAccent)
         .preferredColorScheme(appearance.colorScheme)
-        .fullScreenCover(isPresented: .constant(!hasSeenWelcomeV2)) {
-            WelcomeView {
-                hasSeenWelcomeV2 = true
+        .fullScreenCover(isPresented: gateBinding) {
+            // Single cover so SwiftUI only manages one presentation at a time.
+            // Onboarding plays first (fresh install), then Welcome takes over
+            // automatically when the onboarding flag flips to true.
+            if !hasSeenOnboardingV1 {
+                OnboardingView {
+                    hasSeenOnboardingV1 = true
+                }
+                .interactiveDismissDisabled(true)
+            } else if !hasSeenWelcomeV3 {
+                WelcomeView {
+                    hasSeenWelcomeV3 = true
+                }
+                .interactiveDismissDisabled(true)
             }
-            .interactiveDismissDisabled(true)
         }
         .task {
             store.dedupeIfNeeded(modelContext: modelContext)
@@ -45,6 +66,18 @@ struct ContentView: View {
                 favoriteIDs: favorites.map(\.skillId),
                 recentIDs: usages.prefix(20).map(\.skillId)
             )
+        }
+        // 4-second active-browsing fallback for the review prompt:
+        // once the onboarding + welcome covers are both gone, give the
+        // user a moment to settle in, then ask. `task(id:)` ties this to
+        // the welcome flag so it fires *after* the user dismisses welcome
+        // — not on a cold app launch where the user might still be in
+        // the gates.
+        .task(id: hasSeenWelcomeV3) {
+            guard hasSeenOnboardingV1, hasSeenWelcomeV3 else { return }
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled else { return }
+            ReviewPrompter.registerActiveBrowsing()
         }
         .onOpenURL { url in
             handleDeepLink(url)

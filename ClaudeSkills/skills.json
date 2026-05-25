@@ -8454,7 +8454,7 @@
   },
   {
     "id": "f470899d-850f-4266-833f-f3f1bccaeff7",
-    "title": "ChatGPT for Work",
+    "title": "AI Assistant for Work",
     "category": "Technology",
     "subcategory": "Artificial Intelligence",
     "tags": [
@@ -8462,8 +8462,8 @@
       "technology",
       "productivity"
     ],
-    "prompt": "Write 10 specific, high-value use cases for ChatGPT in [professional role]. For each: the exact prompt to use, the output format to request, and how to refine the first response. Make them immediately actionable.",
-    "description": "Artificial Intelligence: ChatGPT for Work"
+    "prompt": "Write 10 specific, high-value use cases for an AI assistant in [professional role]. For each: the exact prompt to use, the output format to request, and how to refine the first response. Make them immediately actionable.",
+    "description": "Artificial Intelligence: AI Assistant for Work"
   },
   {
     "id": "1b46d346-e08c-41b9-a020-9779f6a5bb82",
@@ -17388,15 +17388,15 @@
   },
   {
     "id": "431c9add-2b33-45b2-a220-030b96b2e8b7",
-    "title": "OpenAI API",
+    "title": "AI Chat API",
     "category": "Coding",
     "subcategory": "AI Integration",
     "tags": [
       "coding",
       "ai-integration"
     ],
-    "prompt": "Write code to integrate OpenAI API for {use case]. Cover: SDK setup, prompt construction, streaming response handling, token usage tracking, rate limit handling, error handling, and cost estimation.",
-    "description": "Integrate OpenAI API into an application"
+    "prompt": "Write code to integrate an AI chat API for {use case]. Cover: SDK setup, prompt construction, streaming response handling, token usage tracking, rate limit handling, error handling, and cost estimation.",
+    "description": "Integrate an AI chat API into an application"
   },
   {
     "id": "d469e1bf-0c27-4a6b-9fb8-756e8feb722e",
@@ -27321,7 +27321,6 @@
       "LLM",
       "AI",
       "Claude",
-      "GPT",
       "instructions"
     ],
     "prompt": "Help me write better prompts for {use_case} using {LLM}. My current prompt: {current_prompt}. What the output usually looks like: {current_output}. What I actually want: {desired_output}. Analyze my prompt's weaknesses and rewrite it using: (1) clear role/persona setting, (2) precise task specification, (3) output format instructions with examples, (4) chain-of-thought or step-by-step reasoning instructions, (5) constraints and guardrails, and (6) few-shot examples if helpful. Explain each change and why it improves the output.",
@@ -36317,7 +36316,7 @@
       "AI",
       "LLM"
     ],
-    "prompt": "Help me build a chatbot using {LLM_API} (OpenAI/Anthropic/Google/etc.) for {use_case}. Implement: API integration with proper error handling, conversation history management (context window), system prompt design for my use case, streaming responses for better UX, rate limiting and cost management, a simple UI, and how to handle cases where the AI gives wrong or harmful answers. Also: how to evaluate and improve the chatbot over time.",
+    "prompt": "Help me build a chatbot using {LLM_API} (Anthropic/Google/etc.) for {use_case}. Implement: API integration with proper error handling, conversation history management (context window), system prompt design for my use case, streaming responses for better UX, rate limiting and cost management, a simple UI, and how to handle cases where the AI gives wrong or harmful answers. Also: how to evaluate and improve the chatbot over time.",
     "description": "Build LLM-powered chatbots with conversation management, streaming, cost control, and quality evaluation."
   },
   {
@@ -52333,10 +52332,10 @@
     "tags": [
       "AI",
       "prompt engineering",
-      "ChatGPT",
+      "AI Assistant",
       "productivity"
     ],
-    "prompt": "Teach me prompt engineering techniques for getting better results from AI tools like ChatGPT and Claude for {use_case}. Cover: the anatomy of an effective prompt, role-prompting and persona assignments, chain-of-thought prompting for complex problems, few-shot prompting with examples, breaking complex tasks into steps, how to specify format and length of output, how to handle AI refusals or limitations, iterating and refining prompts, creating a prompt library for repeated tasks, and the difference between prompting strategies for different AI models. Include 5 before/after prompt examples in my use case.",
+    "prompt": "Teach me prompt engineering techniques for getting better results from AI assistants like Claude and other LLMs for {use_case}. Cover: the anatomy of an effective prompt, role-prompting and persona assignments, chain-of-thought prompting for complex problems, few-shot prompting with examples, breaking complex tasks into steps, how to specify format and length of output, how to handle AI refusals or limitations, iterating and refining prompts, creating a prompt library for repeated tasks, and the difference between prompting strategies for different AI models. Include 5 before/after prompt examples in my use case.",
     "description": "Practical prompt engineering guide with techniques, examples, and a framework for getting better AI outputs."
   },
   {
@@ -73720,7 +73719,7 @@
       "AI",
       "LLM"
     ],
-    "prompt": "Teach prompt engineering techniques for {use_case} using {ai_tool} (Claude, GPT-4, Gemini, etc.). Cover: clear instruction writing (role, context, task, format), few-shot examples and when to use them, chain-of-thought for complex reasoning, prompt chaining for multi-step tasks, system prompts and persona setting, temperature and parameter effects, handling hallucinations and verification strategies, iterative prompt refinement methodology, prompt templates for recurring tasks, and specific techniques for {task_type} (writing, analysis, coding, brainstorming).",
+    "prompt": "Teach prompt engineering techniques for {use_case} using {ai_tool} (Claude, Gemini, and other leading AI models). Cover: clear instruction writing (role, context, task, format), few-shot examples and when to use them, chain-of-thought for complex reasoning, prompt chaining for multi-step tasks, system prompts and persona setting, temperature and parameter effects, handling hallucinations and verification strategies, iterative prompt refinement methodology, prompt templates for recurring tasks, and specific techniques for {task_type} (writing, analysis, coding, brainstorming).",
     "description": "Teaches prompt engineering techniques for specific AI tools and use cases with iteration methods."
   },
   {

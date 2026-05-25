@@ -46,13 +46,51 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
 enum AppStorageKey {
     static let appearance             = "appearanceMode"
     static let hasCompletedOnboarding = "hasCompletedOnboarding"   // legacy v1 flag — kept for migration
-    static let hasSeenWelcomeV2       = "hasSeenWelcomeV2"         // v2 Welcome gate
+    static let hasSeenWelcomeV2       = "hasSeenWelcomeV2"         // legacy v2 flag — kept for migration
+    static let hasSeenWelcomeV3       = "hasSeenWelcomeV3"         // v3 Welcome gate — bumped so build 4 testers re-see the polished welcome
+    static let hasSeenOnboardingV1    = "hasSeenOnboardingV1"      // 3-page onboarding shown before Welcome on first install
     static let signedInUserName       = "signedInUserName"
     static let signedInUserEmail      = "signedInUserEmail"
     static let signedInUserID         = "signedInUserID"           // mirrored from Keychain for AppStorage observers
     static let recentSearches         = "recentSearches"           // JSON array of strings, capped at 8
     static let didIndexFullCorpus     = "didIndexFullCorpus"       // Spotlight: skip full reindex after first run
     static let lastSnapshotAt         = "lastSnapshotAt"           // AppGroup throttle marker
+    static let appLanguage            = "appLanguage"              // "system" / "en" / "ar"
+}
+
+// MARK: - AppLanguage
+
+/// User-selectable in-app language. When non-System, writes to the
+/// `AppleLanguages` UserDefaults key so the override applies on the next
+/// app launch. SwiftUI's automatic localization machinery picks this up
+/// the same way it would a Settings → Language override.
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case system
+    case english
+    case arabic
+
+    static let defaultRaw: String = AppLanguage.system.rawValue
+
+    var id: String { rawValue }
+
+    /// Native-language label so each option is readable in its own script.
+    var label: String {
+        switch self {
+        case .system:  "System"
+        case .english: "English"
+        case .arabic:  "العربية"
+        }
+    }
+
+    /// BCP-47 code written into `AppleLanguages`. `nil` for `.system`
+    /// means "let iOS resolve from the user's preferred languages".
+    var localeCode: String? {
+        switch self {
+        case .system:  nil
+        case .english: "en"
+        case .arabic:  "ar"
+        }
+    }
 }
 
 // MARK: - App Group identifier

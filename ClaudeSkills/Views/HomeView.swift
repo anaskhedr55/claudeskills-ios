@@ -30,8 +30,10 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 32) {
-                    GreetingHeader(name: signedInUserName)
+                    BrandTitleHeader()
                         .padding(.top, 8)
+
+                    GreetingHeader(name: signedInUserName)
 
                     if let resume = resumeSkill {
                         ContinueSection(skill: resume)
@@ -142,12 +144,28 @@ struct HomeView: View {
 
 }
 
+// MARK: - Brand title header
+//
+// Top-of-Home brand mark. Sits above the time-based greeting so the user
+// always sees "Claude Skills" as the dominant top-of-page title without
+// needing a UINavigationBar (which fights with the editorial scroll).
+
+private struct BrandTitleHeader: View {
+    var body: some View {
+        Text("Claude Skills")
+            .font(.system(.largeTitle, design: .default, weight: .bold))
+            .foregroundStyle(.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
 // MARK: - Greeting header
 
 private struct GreetingHeader: View {
     let name: String
 
-    private var greeting: String {
+    private var greetingKey: LocalizedStringKey {
         let hour = Calendar.current.component(.hour, from: .now)
         switch hour {
         case 5..<12:  return "Good morning"
@@ -159,14 +177,20 @@ private struct GreetingHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(greeting + (name.isEmpty ? "" : ","))
-                .font(.system(.largeTitle, design: .default, weight: .bold))
-                .foregroundStyle(.primary)
-
-            if !name.isEmpty {
-                Text(name)
-                    .font(.system(.largeTitle, design: .default, weight: .bold))
-                    .foregroundStyle(.tint)
+            HStack(spacing: 6) {
+                if name.isEmpty {
+                    Text(greetingKey)
+                        .font(.system(.title2, design: .default, weight: .semibold))
+                        .foregroundStyle(.primary)
+                } else {
+                    Text("\(Text(greetingKey)),")
+                        .font(.system(.title2, design: .default, weight: .semibold))
+                        .foregroundStyle(.primary)
+                    Text(name)
+                        .font(.system(.title2, design: .default, weight: .semibold))
+                        .foregroundStyle(.tint)
+                        .lineLimit(1)
+                }
             }
 
             Text("What would you like Claude to help with today?")

@@ -4,7 +4,7 @@ import AuthenticationServices
 // MARK: - WelcomeView
 //
 // Single-screen auth gate shown on first launch and any subsequent launch
-// where `hasSeenWelcomeV2 == false`. Strict Apple HIG: centered hero,
+// where `hasSeenWelcomeV3 == false`. Strict Apple HIG: centered hero,
 // quiet typography, two CTAs + a soft skip, small legal footer with
 // linked Terms / Privacy.
 
@@ -15,7 +15,7 @@ struct WelcomeView: View {
     @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String  = ""
     @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String = ""
     @AppStorage(AppStorageKey.signedInUserID)    private var signedInUserID: String    = ""
-    @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2 = false
+    @AppStorage(AppStorageKey.hasSeenWelcomeV3)  private var hasSeenWelcomeV3 = false
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.horizontalSizeClass) private var hSizeClass
@@ -52,25 +52,26 @@ struct WelcomeView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                Spacer(minLength: 24)
+                Spacer(minLength: 32)
 
                 hero
-                    .padding(.bottom, 36)
+                    .padding(.bottom, 32)
 
                 titleBlock
-                    .padding(.bottom, 40)
+                    .padding(.bottom, 36)
 
                 Spacer(minLength: 8)
 
                 ctaStack
-                    .padding(.bottom, 18)
+                    .padding(.bottom, 14)
 
                 legalFooter
-                    .padding(.bottom, 8)
+                    .padding(.bottom, 4)
             }
             .frame(maxWidth: maxContentWidth)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 28)
+            .safeAreaPadding(.top, 12)
         }
     }
 
@@ -217,7 +218,7 @@ struct WelcomeView: View {
     }
 
     private func finish() {
-        hasSeenWelcomeV2 = true
+        hasSeenWelcomeV3 = true
         onFinish()
     }
 }
