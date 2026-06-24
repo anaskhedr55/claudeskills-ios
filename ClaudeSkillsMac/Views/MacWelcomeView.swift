@@ -91,7 +91,7 @@ struct MacWelcomeView: View {
                 .font(.system(.title, design: .default, weight: .semibold))
                 .foregroundStyle(.secondary)
 
-            Text("Claude Skills")
+            Text("Prompts Pro")
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(.primary)
 

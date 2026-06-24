@@ -320,6 +320,7 @@ struct MacEditorialRail: View {
 struct MacFeaturedCard: View {
     let skill: Skill
 
+    @Environment(StoreManager.self) private var iap
     @State private var hovering = false
 
     var body: some View {
@@ -360,6 +361,7 @@ struct MacFeaturedCard: View {
                 .stroke(hovering ? Color.brandAccent.opacity(0.4) : Color.secondary.opacity(0.12),
                         lineWidth: hovering ? 1.5 : 1)
         )
+        .proBadge(iap.isLocked(skill.id))
         .shadow(color: .black.opacity(hovering ? 0.18 : 0), radius: hovering ? 10 : 0, y: hovering ? 4 : 0)
         .scaleEffect(hovering ? 1.015 : 1.0)
         .animation(.easeOut(duration: 0.15), value: hovering)
@@ -372,6 +374,7 @@ struct MacFeaturedCard: View {
 struct MacCompactCard: View {
     let skill: Skill
 
+    @Environment(StoreManager.self) private var iap
     @State private var hovering = false
 
     var body: some View {
@@ -405,6 +408,7 @@ struct MacCompactCard: View {
                 .stroke(hovering ? Color.brandAccent.opacity(0.4) : Color.secondary.opacity(0.12),
                         lineWidth: hovering ? 1.5 : 1)
         )
+        .proBadge(iap.isLocked(skill.id))
         .shadow(color: .black.opacity(hovering ? 0.15 : 0), radius: hovering ? 8 : 0, y: hovering ? 3 : 0)
         .scaleEffect(hovering ? 1.02 : 1.0)
         .animation(.easeOut(duration: 0.15), value: hovering)
@@ -511,6 +515,8 @@ private struct MacFavoritesPreviewSection: View {
 private struct MacFavoritePreviewCard: View {
     let skill: Skill
 
+    @Environment(StoreManager.self) private var iap
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
@@ -543,6 +549,7 @@ private struct MacFavoritePreviewCard: View {
             RoundedRectangle(cornerRadius: 12)
                 .stroke(Color.secondary.opacity(0.12))
         )
+        .proBadge(iap.isLocked(skill.id))
     }
 }
 

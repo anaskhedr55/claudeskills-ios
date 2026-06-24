@@ -18,7 +18,7 @@ struct LegalDocumentView: View {
                     sectionView(section)
                 }
 
-                Text("Effective \(LegalCopy.effectiveDate). © \(Calendar.current.component(.year, from: .now)) Claude Skills.")
+                Text("Effective \(LegalCopy.effectiveDate). © \(Calendar.current.component(.year, from: .now)) Prompts Pro.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.top, 24)
@@ -100,11 +100,11 @@ enum LegalCopy {
     static let effectiveDate = "May 24, 2026"
 
     static let privacyPolicy = """
-This Privacy Policy describes how Claude Skills ("we", "us", or "the App") handles your information. Claude Skills is an independent application and is not affiliated with, endorsed by, or sponsored by Anthropic PBC.
+This Privacy Policy describes how Prompts Pro ("we", "us", or "the App") handles your information. Prompts Pro is an independent application and is not affiliated with, endorsed by, or sponsored by Anthropic PBC.
 
 ## 1. What we collect
 
-Claude Skills is designed to collect as little information as possible. Specifically:
+Prompts Pro is designed to collect as little information as possible. Specifically:
 
 Sign in with Apple identifier. If you choose to sign in, Apple provides us with a stable, opaque user identifier and (optionally) your name and email. We store the identifier in the iOS Keychain on your device. We never transmit it to any server we control.
 
@@ -120,7 +120,7 @@ We do not collect analytics. We do not run an A/B testing framework. We do not c
 
 Apple processes Sign in with Apple under Apple's own privacy policy. Apple processes your iCloud sync data inside your private database — Anthropic, we, and any other third party cannot read it.
 
-If you tap "Open in Claude" on a skill, Claude Skills constructs a deep link that hands your selected prompt off to the official Claude app. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
+If you tap "Open in Claude" on a skill, Prompts Pro constructs a deep link that hands your selected prompt off to the official Claude app. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
 
 We do not include any other third-party SDKs.
 
@@ -130,15 +130,15 @@ You can remove favorites at any time from the Favorites tab.
 
 You can sign out from Settings → Account. Signing out clears the Keychain entry on this device. iCloud data remains on Apple's servers under your iCloud account until you delete it from Settings → Apple ID → iCloud → Manage Storage.
 
-Deleting the Claude Skills app from your device removes all locally-stored data on that device immediately.
+Deleting the Prompts Pro app from your device removes all locally-stored data on that device immediately.
 
 ## 5. Children's privacy
 
-Claude Skills is rated 4+ and is not directed at children under 13. We do not knowingly collect any information from children.
+Prompts Pro is rated 4+ and is not directed at children under 13. We do not knowingly collect any information from children.
 
 ## 6. International users
 
-Because Claude Skills stores all user data on your device or in your own Apple iCloud account, no information is transferred across borders by us. Apple's own data-residency rules govern iCloud storage.
+Because Prompts Pro stores all user data on your device or in your own Apple iCloud account, no information is transferred across borders by us. Apple's own data-residency rules govern iCloud storage.
 
 ## 7. Changes to this policy
 
@@ -150,17 +150,17 @@ Questions, requests, or complaints about this policy can be sent to a.m.khder.91
 """
 
     static let termsOfUse = """
-By installing or using Claude Skills ("the App") you agree to these Terms of Use. If you do not agree, do not install or use the App.
+By installing or using Prompts Pro ("the App") you agree to these Terms of Use. If you do not agree, do not install or use the App.
 
 ## 1. License
 
-Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use Claude Skills on devices you own or control, for personal or commercial work. You may use the prompts and workflows included in the App for any lawful purpose, including paid client work.
+Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use Prompts Pro on devices you own or control, for personal or commercial work. You may use the prompts and workflows included in the App for any lawful purpose, including paid client work.
 
 You may not: redistribute the bundled prompt library as your own product or service; sell, sublicense, or rent the App or any substantial portion of its content; reverse engineer, decompile, or disassemble the App except as expressly permitted by law; remove or alter copyright notices or attribution.
 
 ## 2. Independent app
 
-Claude Skills is an independent application. It is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
+Prompts Pro is an independent application. It is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
 
 ## 3. Output disclaimer
 
@@ -168,7 +168,7 @@ The App provides prompt templates. The output you receive after running a prompt
 
 ## 4. Acceptable use
 
-You agree not to use Claude Skills, or any prompts you obtain from it, to: create unlawful content, including content that infringes a third party's intellectual property or privacy rights; generate harmful, deceptive, or harassing material; circumvent any safety or content-moderation system of the Claude service; impersonate any person or entity in a way that misleads others.
+You agree not to use Prompts Pro, or any prompts you obtain from it, to: create unlawful content, including content that infringes a third party's intellectual property or privacy rights; generate harmful, deceptive, or harassing material; circumvent any safety or content-moderation system of the Claude service; impersonate any person or entity in a way that misleads others.
 
 ## 5. Account and sync
 
@@ -178,7 +178,7 @@ You are responsible for the security of the device and Apple ID you use to acces
 
 ## 6. Subscription and pricing
 
-Claude Skills is sold as a one-time purchase through the Apple App Store. Apple's standard payment, refund, and family-sharing policies apply.
+Prompts Pro is sold as a one-time purchase through the Apple App Store. Apple's standard payment, refund, and family-sharing policies apply.
 
 ## 7. Updates
 

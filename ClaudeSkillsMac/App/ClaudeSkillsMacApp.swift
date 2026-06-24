@@ -77,7 +77,7 @@ struct ClaudeSkillsMacApp: App {
             }
 
             CommandGroup(replacing: .help) {
-                Link("Claude Skills Help", destination: AppLinks.helpCenter)
+                Link("Prompts Pro Help", destination: AppLinks.helpCenter)
                 Link("Privacy Policy",     destination: AppLinks.privacyPolicy)
                 Link("Terms of Use",       destination: AppLinks.termsOfUse)
                 Link("Report a Bug",       destination: AppLinks.githubIssues)
@@ -87,6 +87,7 @@ struct ClaudeSkillsMacApp: App {
         Settings {
             MacSettingsView()
                 .modelContainer(modelContainer)
+                .environment(StoreManager.shared)
                 .frame(minWidth: 560, idealWidth: 640, minHeight: 480, idealHeight: 560)
         }
     }

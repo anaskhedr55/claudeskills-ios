@@ -117,7 +117,7 @@ struct WelcomeView: View {
                 .font(.system(.title, design: .default, weight: .semibold))
                 .foregroundStyle(.secondary)
 
-            Text("Claude Skills")
+            Text("Prompts Pro")
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(.primary)
 
@@ -129,7 +129,7 @@ struct WelcomeView: View {
                 .padding(.horizontal, 12)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Welcome to Claude Skills. Discover, save, and use powerful Claude workflows.")
+        .accessibilityLabel("Welcome to Prompts Pro. Discover, save, and use powerful Claude workflows.")
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -155,7 +155,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.secondary)
                 .frame(height: 38)
                 .padding(.top, 4)
-                .accessibilityHint("Use Claude Skills without an account")
+                .accessibilityHint("Use Prompts Pro without an account")
         }
     }
 
@@ -175,7 +175,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel("Claude Skills is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
+                .accessibilityLabel("Prompts Pro is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
 
             // Terms / Privacy links — open externally in Safari
             Text(try! AttributedString(

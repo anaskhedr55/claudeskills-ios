@@ -11,6 +11,7 @@ import SwiftData
 struct MacRootView: View {
 
     @State private var store = SkillStore.shared
+    @State private var iap = StoreManager.shared
     @StateObject private var nav = MacNav.shared
     @Environment(\.modelContext) private var modelContext
 
@@ -43,6 +44,7 @@ struct MacRootView: View {
         }
         .navigationSplitViewStyle(.balanced)
         .environment(store)
+        .environment(iap)
         .tint(.brandAccent)
         .preferredColorScheme(appearance.colorScheme)
         .onAppear {
@@ -101,7 +103,7 @@ struct MacRootView: View {
             }
         }
         .background(Color(nsColor: .underPageBackgroundColor))
-        .navigationTitle("Claude Skills")
+        .navigationTitle("Prompts Pro")
         .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
     }
 
@@ -277,7 +279,7 @@ private struct MacSidebarBrand: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("Claude Skills")
+                Text("Prompts Pro")
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Text("\(skillCount.formatted()) prompts")
@@ -288,7 +290,7 @@ private struct MacSidebarBrand: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Claude Skills, \(skillCount) prompts")
+        .accessibilityLabel("Prompts Pro, \(skillCount) prompts")
     }
 }
 

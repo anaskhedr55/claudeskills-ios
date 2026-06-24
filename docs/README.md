@@ -1,6 +1,6 @@
-# Claude Skills — GitHub Pages site
+# Prompts Pro — GitHub Pages site
 
-Public landing page + legal documents (Privacy, Terms) for the Claude Skills iOS app. Served from this `docs/` folder via **GitHub Pages**.
+Public landing page + legal documents (Privacy, Terms) for the Prompts Pro iOS app. Served from this `docs/` folder via **GitHub Pages**.
 
 ## Live URLs (after enabling Pages — see below)
 

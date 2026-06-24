@@ -18,12 +18,14 @@ struct MacSettingsView: View {
     @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2: Bool     = false
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(StoreManager.self) private var iap
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
     @State private var showSignOutConfirm = false
     @State private var showDeleteAccountConfirm = false
     @State private var showLegal: LegalSheet?
+    @State private var showPaywall = false
     @State private var selectedTab: SettingsTab = .general
 
     private enum LegalSheet: String, Identifiable {
@@ -94,6 +96,10 @@ struct MacSettingsView: View {
         .frame(minWidth: 540, minHeight: 480)
         .background { MacBrandBackground() }
         .navigationTitle("Settings")
+        .sheet(isPresented: $showPaywall) {
+            MacPaywallView()
+                .environment(iap)
+        }
         .sheet(item: $showLegal) { which in
             NavigationStack {
                 MacLegalDocumentView(
@@ -109,7 +115,7 @@ struct MacSettingsView: View {
             }
         }
         .confirmationDialog(
-            "Sign out of Claude Skills?",
+            "Sign out of Prompts Pro?",
             isPresented: $showSignOutConfirm,
             titleVisibility: .visible
         ) {
@@ -128,10 +134,64 @@ struct MacSettingsView: View {
         }
     }
 
+    // MARK: - Premium
+
+    @ViewBuilder
+    private var premiumGroup: some View {
+        if iap.isPremium {
+            SettingsGroup(title: "Premium") {
+                SettingsRowContainer {
+                    HStack(spacing: 14) {
+                        SettingsIcon(systemName: "crown.fill")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Premium unlocked")
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                            Text("Thanks for your support — you have unlimited access.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.title3)
+                            .foregroundStyle(Color.brandAccent)
+                    }
+                }
+            }
+        } else {
+            SettingsGroup(title: "Premium") {
+                SettingsRowContainer {
+                    HStack(spacing: 14) {
+                        SettingsIcon(systemName: "crown.fill")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Unlock the full library")
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                            Text("5,000+ premium prompts, unlimited access.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                }
+                Divider().padding(.leading, 56)
+                SettingsActionRow(icon: "crown", title: "Upgrade to Premium") {
+                    showPaywall = true
+                }
+                Divider().padding(.leading, 56)
+                SettingsActionRow(icon: "arrow.clockwise", title: "Restore Purchases") {
+                    Task { await iap.restorePurchases() }
+                }
+            }
+        }
+    }
+
     // MARK: - General tab
 
     private var generalTab: some View {
         VStack(alignment: .leading, spacing: 24) {
+            premiumGroup
+
             SettingsGroup(title: "Appearance") {
                 SettingsRowContainer {
                     HStack(spacing: 14) {
@@ -290,7 +350,7 @@ struct MacSettingsView: View {
                     .shadow(color: .black.opacity(0.25), radius: 8, y: 3)
 
                 VStack(spacing: 4) {
-                    Text("Claude Skills for Mac")
+                    Text("Prompts Pro for Mac")
                         .font(.title2.bold())
                     Text("Version \(appVersion)")
                         .font(.subheadline)
@@ -303,7 +363,7 @@ struct MacSettingsView: View {
 
             SettingsGroup(title: "About") {
                 SettingsRowContainer {
-                    Text("Claude Skills is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.")
+                    Text("Prompts Pro is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.")
                         .font(.body)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
@@ -320,7 +380,7 @@ struct MacSettingsView: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
-                Text("Claude Skills is not affiliated with, endorsed by, or sponsored by Anthropic PBC. \"Claude\" is a trademark of Anthropic PBC.")
+                Text("Prompts Pro is not affiliated with, endorsed by, or sponsored by Anthropic PBC. \"Claude\" is a trademark of Anthropic PBC.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

@@ -64,7 +64,7 @@ struct RecentlyUsedWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("Recently Used")
-        .description("Your most recently opened Claude Skills.")
+        .description("Your most recently opened Prompts Pro.")
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }

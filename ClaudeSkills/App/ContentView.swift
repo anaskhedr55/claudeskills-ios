@@ -164,7 +164,7 @@ private struct RootSplitView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Claude Skills")
+        .navigationTitle("Prompts Pro")
         .listStyle(.sidebar)
         .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
     }

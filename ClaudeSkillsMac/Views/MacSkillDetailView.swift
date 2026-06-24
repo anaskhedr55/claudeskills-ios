@@ -17,16 +17,21 @@ struct MacSkillDetailView: View {
     let skill: Skill
 
     @Environment(SkillStore.self) private var store
+    @Environment(StoreManager.self) private var iap
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
     @State private var copied = false
     @State private var openStatus: MacClaudeLauncher.Channel?
+    @State private var showPaywall = false
 
     private var isFavorited: Bool {
         favorites.contains { $0.skillId == skill.id }
     }
+
+    /// True when this prompt is behind the paywall for this user.
+    private var locked: Bool { iap.isLocked(skill.id) }
 
     var body: some View {
         ScrollView {
@@ -46,18 +51,7 @@ struct MacSkillDetailView: View {
 
                 // Prompt
                 section(title: "Prompt", systemImage: "text.quote") {
-                    Text(skill.prompt)
-                        .font(.system(.body, design: .default))
-                        .foregroundStyle(.primary)
-                        .textSelection(.enabled)
-                        .multilineTextAlignment(.leading)
-                        .padding(16)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.regularMaterial, in: .rect(cornerRadius: 12))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.secondary.opacity(0.12))
-                        )
+                    promptBody
                 }
 
                 // Tags
@@ -101,13 +95,100 @@ struct MacSkillDetailView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            MacSkillActionBar(
-                copied: copied,
-                onCopy: copyPrompt,
-                onOpenInClaude: openInClaude
-            )
+            if locked {
+                MacUnlockBar { showPaywall = true }
+            } else {
+                MacSkillActionBar(
+                    copied: copied,
+                    onCopy: copyPrompt,
+                    onOpenInClaude: openInClaude
+                )
+            }
         }
-        .onAppear(perform: recordUsage)
+        .sheet(isPresented: $showPaywall) {
+            MacPaywallView()
+                .environment(iap)
+        }
+        .onAppear(perform: onAppearGate)
+    }
+
+    // MARK: - Prompt body (gated)
+
+    @ViewBuilder
+    private var promptBody: some View {
+        if locked {
+            lockedPrompt
+        } else {
+            unlockedPrompt
+        }
+    }
+
+    private var unlockedPrompt: some View {
+        Text(skill.prompt)
+            .font(.system(.body, design: .default))
+            .foregroundStyle(.primary)
+            .textSelection(.enabled)
+            .multilineTextAlignment(.leading)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.regularMaterial, in: .rect(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.secondary.opacity(0.12))
+            )
+    }
+
+    private var lockedPrompt: some View {
+        Text(skill.prompt)
+            .font(.system(.body, design: .default))
+            .foregroundStyle(.primary)
+            .textSelection(.disabled)
+            .multilineTextAlignment(.leading)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.regularMaterial, in: .rect(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.secondary.opacity(0.12))
+            )
+            .blur(radius: 8)
+            .overlay { lockOverlay }
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Premium prompt. Unlock to view.")
+    }
+
+    private var lockOverlay: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "lock.fill")
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(Color.brandAccent)
+
+            Text("Premium prompt")
+                .font(.headline)
+                .foregroundStyle(.primary)
+
+            Text("You've used all 3 free prompts. Unlock the full library to view this one.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 320)
+
+            Button {
+                showPaywall = true
+            } label: {
+                Label("Unlock Premium", systemImage: "crown.fill")
+                    .font(.body.weight(.semibold))
+                    .padding(.horizontal, 8)
+            }
+            .controlSize(.large)
+            .buttonStyle(.borderedProminent)
+            .tint(.brandAccent)
+            .padding(.top, 2)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.ultraThinMaterial, in: .rect(cornerRadius: 12))
     }
 
     // MARK: - Header
@@ -154,6 +235,15 @@ struct MacSkillDetailView: View {
     }
 
     // MARK: - Actions
+
+    /// On appear: if the prompt is unlocked, consume a free slot (registerOpen
+    /// is a no-op for premium users / already-opened prompts) and record usage
+    /// for "Recent". If it's locked, do neither — the user must unlock first.
+    private func onAppearGate() {
+        guard !locked else { return }
+        iap.registerOpen(skill.id)
+        recordUsage()
+    }
 
     private func recordUsage() {
         store.recordUsageMac(
@@ -299,6 +389,69 @@ private struct MacSkillActionBar: View {
         .labelStyle(.titleAndIcon)
         .foregroundStyle(tint)
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Unlock bar (locked state)
+//
+// Replaces the Copy / Open action bar when the prompt is paywalled. A single
+// full-width brand-orange "Unlock Premium" pill that opens the paywall sheet.
+
+private struct MacUnlockBar: View {
+
+    let onUnlock: () -> Void
+
+    @State private var hovering = false
+
+    private let buttonHeight: CGFloat = 52
+    private let cornerRadius: CGFloat = 14
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Divider().opacity(0.6)
+
+            Button(action: onUnlock) {
+                Label {
+                    Text("Unlock Premium")
+                        .font(.body.weight(.semibold))
+                        .lineLimit(1)
+                } icon: {
+                    Image(systemName: "crown.fill")
+                        .font(.body.weight(.semibold))
+                }
+                .labelStyle(.titleAndIcon)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                .background(
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color.brandAccent,
+                                    Color.brandAccent.opacity(hovering ? 0.85 : 0.92)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                )
+                .shadow(color: Color.brandAccent.opacity(hovering ? 0.45 : 0.28),
+                        radius: hovering ? 10 : 6, y: 3)
+                .animation(.easeOut(duration: 0.15), value: hovering)
+                .contentShape(RoundedRectangle(cornerRadius: cornerRadius))
+            }
+            .buttonStyle(.plain)
+            .onHover { hovering = $0 }
+            .help("Unlock the full prompt library")
+            .accessibilityLabel("Unlock Premium")
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+        }
+        .background(.thinMaterial)
     }
 }
 
