@@ -11,12 +11,12 @@
         }
       }
     },
-    "About Claude Skills" : {
+    "About Prompts Pro" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حول Claude Skills"
+            "value" : "حول Prompts Pro"
           }
         }
       }
@@ -111,12 +111,12 @@
         }
       }
     },
-    "Claude Skills" : {
+    "Prompts Pro" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Skills"
+            "value" : "Prompts Pro"
           }
         }
       }
@@ -501,12 +501,12 @@
         }
       }
     },
-    "Rate Claude Skills" : {
+    "Rate Prompts Pro" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قيّم Claude Skills"
+            "value" : "قيّم Prompts Pro"
           }
         }
       }
@@ -571,12 +571,12 @@
         }
       }
     },
-    "Quit and reopen Claude Skills to apply the new language." : {
+    "Quit and reopen Prompts Pro to apply the new language." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أغلق Claude Skills تماماً من شاشة التطبيقات النشطة ثم افتحه مجدداً لتطبيق اللغة الجديدة."
+            "value" : "أغلق Prompts Pro تماماً من شاشة التطبيقات النشطة ثم افتحه مجدداً لتطبيق اللغة الجديدة."
           }
         }
       }
@@ -701,12 +701,12 @@
         }
       }
     },
-    "Sign out of Claude Skills?" : {
+    "Sign out of Prompts Pro?" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تسجيل الخروج من Claude Skills؟"
+            "value" : "تسجيل الخروج من Prompts Pro؟"
           }
         }
       }
@@ -931,12 +931,12 @@
         }
       }
     },
-    "Claude Skills Help" : {
+    "Prompts Pro Help" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مساعدة Claude Skills"
+            "value" : "مساعدة Prompts Pro"
           }
         }
       }
@@ -991,12 +991,12 @@
         }
       }
     },
-    "Discover Claude Skills" : {
+    "Discover Prompts Pro" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتشف Claude Skills"
+            "value" : "اكتشف Prompts Pro"
           }
         }
       }

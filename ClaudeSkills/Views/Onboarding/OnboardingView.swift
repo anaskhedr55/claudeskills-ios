@@ -27,7 +27,7 @@ struct OnboardingView: View {
     private let pages: [OnboardingPage] = [
         OnboardingPage(
             symbol: "sparkles",
-            headlineKey: "Discover Claude Skills",
+            headlineKey: "Discover Prompts Pro",
             bodyKey: "Thousands of ready-to-use AI prompts, organized by category and ready when you are."
         ),
         OnboardingPage(

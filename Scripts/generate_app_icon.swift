@@ -2,7 +2,7 @@
 
 // generate_app_icon.swift
 //
-// Renders the Claude Skills app icon as a 12-ray sunburst on a warm
+// Renders the Prompts Pro app icon as a 12-ray sunburst on a warm
 // terracotta gradient. Produces Light, Dark, and Tinted (monochrome)
 // variants at 1024×1024 each, then writes a single-size iOS 26
 // Contents.json that lets Xcode resize for every slot automatically.

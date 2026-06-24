@@ -1,156 +1,108 @@
-# Claude Skills — Final Production Report
-## Pre-Submission Checklist · May 24, 2026
+# Prompts Pro — Production Report
+## Rebrand + Freemium IAP + Upload · June 24, 2026
 
 ---
 
-## PRODUCTION READINESS: 92%
+## SUMMARY
+
+The app is now **Prompts Pro** (renamed from "Prompt Pro" → "Prompts Pro", which
+was itself renamed from "Claude Skills"). It was converted from a $19.99 paid app
+to a **free, freemium** model with a StoreKit 2 paywall, rebuilt, archived, and
+uploaded to App Store Connect as **build 15 (1.0.0)**. The build was **not**
+submitted for App Review.
 
 ---
 
-## ✅ COMPLETED (11/12 tasks)
+## NAME
 
-### Apple Developer Portal
-| Item | Status | Detail |
-|------|--------|--------|
-| Main App ID | ✅ Registered | `com.ClaudeSkills.app` |
-| Widget App ID | ✅ Registered | `com.ClaudeSkills.app.widget` |
-| App Group | ✅ Registered | `group.com.ClaudeSkills.app` |
-| iCloud Container | ✅ Registered | `iCloud.com.ClaudeSkills.app` |
-| Push Notification cert | ✅ Active | via Automatic Signing |
+`Prompts Pro` (plural) is the only official product name. All user-facing
+strings, `CFBundleDisplayName` (app + widget), localization keys, marketing,
+and legal copy use it. Nominative "Claude" references (the "Open in Claude"
+feature + trademark disclaimer) and immutable technical identifiers
+(`com.ClaudeSkills.app`, app group, scheme, target names, repo slug, SKU) are
+intentionally unchanged — see prior report sections in git history.
 
-### Xcode Signing
-| Item | Status | Detail |
-|------|--------|--------|
-| Main app signing | ✅ | Xcode Managed Profile, Team 9ZF5X2T9C4 |
-| Widget signing | ✅ | Xcode Managed Profile, same team |
-| Bundle ID match | ✅ | `com.ClaudeSkills.app` (mixed-case, exact) |
-| Widget prefix match | ✅ | `com.ClaudeSkills.app.widget` |
-| Code sign style | ✅ | Automatic |
+---
 
-### Capabilities (Signing & Capabilities tab)
-| Capability | Status |
-|-----------|--------|
-| App Groups (`group.com.ClaudeSkills.app`) | ✅ |
-| iCloud / CloudKit | ✅ |
-| Sign in with Apple | ✅ |
-| Push Notifications | ✅ |
-| Background Modes (remote-notification) | ✅ |
+## MONETIZATION (new this round)
 
-### Build
-| Item | Status | Detail |
-|------|--------|--------|
-| Build succeeded | ✅ | iOS 26.0 deployment target |
-| Installed on device | ✅ | Anas's iPhone |
-| SwiftData container | ✅ | App Group shared container confirmed |
-| Deep link (LSApplicationQueriesSchemes) | ✅ | `claude` in Info.plist |
-| App URL scheme | ✅ | `claudeskills://` for incoming links |
-| Marketing version | ✅ | 1.0.0 |
-| Build number | ✅ | 2 |
+Free download + freemium paywall, built with **StoreKit 2**:
 
-### App Store Screenshots
-| Device | Files | Resolution | Status |
-|--------|-------|-----------|--------|
-| iPhone 6.9" (English) | 6 files | 1320 × 2868 px | ✅ Generated |
-| iPhone 6.9" (Arabic) | 6 files | 1320 × 2868 px | ✅ Generated |
-| iPad 13" (English) | 6 files | 2064 × 2752 px | ✅ Generated |
-| iPad 13" (Arabic) | 6 files | 2064 × 2752 px | ✅ Generated |
-
-**Screenshot location**: `/Volumes/Elite 1 TB/Claude Skills/claude skills/screenshots/` (24 files)
-
-### App Store Metadata
-| Item | Status |
+| Item | Detail |
 |------|--------|
-| App name (English) | ✅ `Claude Skills` |
-| Subtitle (English) | ✅ `10,000 AI Prompts for Claude` |
-| Description (English) | ✅ Written, ~600 words |
-| Keywords (English) | ✅ 95/100 chars |
-| Promotional text | ✅ 156/170 chars |
-| App name (Arabic) | ✅ Written |
-| Subtitle (Arabic) | ✅ Written |
-| Description (Arabic) | ✅ Full RTL translation |
-| Keywords (Arabic) | ✅ 78/100 chars |
-| Primary category | ✅ Productivity |
-| Secondary category | ✅ Education |
-| Age rating | ✅ 4+ |
-| Pricing tier | ✅ Tier 20 ($19.99 USD) |
-| Privacy policy | ✅ anthropic.com/privacy |
-| App privacy (data collection) | ✅ No data collected |
-| Review notes for App Review | ✅ Written |
-| Copyright | ✅ © 2026 Anas Khder |
+| Free tier | Open the **first 3 prompts** free; search + browse always free |
+| Lifetime Access | Non-consumable · `com.promptspro.lifetime` · **$1.99** |
+| Weekly Premium | Auto-renewable (group "Prompts Pro Premium") · `com.promptspro.weekly` · **$0.99/week** |
+| Entitlement | Any owned product ⇒ `isPremium` ⇒ everything unlocked |
+| Restore | In the paywall and Settings → Premium (`AppStore.sync()`) |
 
-**Full metadata saved to**: `/Volumes/Elite 1 TB/Claude Skills/claude skills/APP_STORE_METADATA.md`
+**Code added**
+- `ClaudeSkills/Services/StoreManager.swift` — `@Observable` StoreKit 2 manager: product loading, purchase, restore, `Transaction.currentEntitlements`/`updates`, and the 3-free unlocked-set gate (persisted in `UserDefaults`).
+- `ClaudeSkills/Views/Components/PaywallView.swift` — paywall sheet (two products, restore, subscription disclosure + Terms/Privacy links), `PROBadge`, and the `.proBadge(_:)` overlay modifier.
+- `ClaudeSkills/Products.storekit` — local StoreKit config for simulator testing (attach via Edit Scheme → Run → Options → StoreKit Configuration).
+
+**Wiring**
+- `StoreManager` injected at `ContentView` (`.environment`).
+- `SkillDetailView` — locked prompts blur the body, disable selection, show a lock overlay + "Unlock Premium" bar, and present the paywall. First 3 opens consume a free slot.
+- `HomeView` — editorial cards show a **PRO** badge when locked; "Popular categories" rail renamed **"Explore Prompts"** and seeded with the marketing category order.
+- `SettingsView` — new **Premium** section (Upgrade to Premium / Restore Purchases). Sign Out + Delete Account remain at the bottom.
+- `WelcomeView` — hero subtitle replaced with the new positioning copy.
 
 ---
 
-## ⏳ REMAINING — Manual Steps Required (1-2 hours)
+## BUILD & VERIFICATION
 
-App Store Connect requires browser interaction. The domain is blocked via the automated Chrome extension in this session. You need to do these steps yourself:
+| Item | Result |
+|------|--------|
+| Xcode | 26.5 (17F42) |
+| iPhone 17 Pro build (Debug) | ✅ BUILD SUCCEEDED, 0 warnings |
+| iPad Pro 13" M5 build (Debug) | ✅ BUILD SUCCEEDED, 0 warnings |
+| Built display name (app + widget) | ✅ `Prompts Pro` |
+| Home (live sim) | ✅ title "Prompts Pro"; **PRO badges on locked prompts**; "Explore Prompts" rail |
+| Gating (live sim) | ✅ with 3 slots consumed, further prompts render locked (badge + lock) |
+| Brand scan (`Prompt Pro` singular / `Claude Skills` / `Cloud(e) Skill`) | ✅ 0 user-facing hits |
 
-### Step 1 — Create the App Record (~15 min)
-1. Open [appstoreconnect.apple.com](https://appstoreconnect.apple.com) in Safari
-2. **My Apps → + → New App**
-3. Name: `Claude Skills` | Bundle ID: `com.ClaudeSkills.app` | SKU: `claude-skills-001`
-4. Click Create
-
-### Step 2 — Enter Metadata (~20 min)
-Open `APP_STORE_METADATA.md` alongside App Store Connect and paste each field. All text is production-ready — just copy and paste.
-
-### Step 3 — Upload Screenshots (~20 min)
-1. In the Version page → Screenshots section
-2. Drag the 6 `iphone_*.png` files to the iPhone 6.9" slot (in numbered order)
-3. Drag the 6 `ipad_*.png` files to the iPad 13" slot
-4. Click **Add Localisation → Arabic** and repeat with the `*_ar_*.png` files
-
-### Step 4 — Set Pricing (~5 min)
-Pricing and Availability → Price: **Tier 20 ($19.99)**
-
-### Step 5 — App Privacy (~5 min)
-App Privacy → "Does this app collect data?" → **No** → Save
-
-### Step 6 — Submit Build (~10 min)
-1. Archive the app in Xcode: **Product → Archive**
-2. Distribute to App Store Connect (Automatic signing)
-3. Wait for build processing (~10 min)
-4. In App Store Connect, select the uploaded build
-
-### Step 7 — Final Save (DO NOT SUBMIT YET)
-Click **Save** in App Store Connect. The app is now production-ready but not submitted.
-
-When you're ready to submit: click **Submit for Review**.
+> The paywall sheet and locked-detail screens are compile-verified and the lock
+> state renders at runtime (PRO badges shown). Full tap-through of the paywall
+> purchase flow was not exercised because (a) Simulator-control approval timed
+> out and (b) live purchases need the IAP products to exist in App Store Connect.
+> The simulator showed an "Apple Account Verification" dialog on launch — a
+> sim-only StoreKit artifact (no sandbox account / no attached .storekit);
+> loading products on a real device with real products requires no sign-in.
 
 ---
 
-## IMPORTANT NOTES
+## RELEASE
 
-### Bundle ID Case Sensitivity
-The bundle ID registered in Apple Developer Portal and used in Xcode is **`com.ClaudeSkills.app`** (capital C, capital S). This is case-sensitive in Apple's systems. When creating the app in App Store Connect, select this exact bundle ID from the dropdown — do not type it manually.
-
-### iOS 26 Deployment Target
-The app targets iOS 26.0. This is a very recent iOS version (2026). App Review will verify this is valid. Ensure your test device is running iOS 26.
-
-### App Content Volume
-Current: **5,581 skills** in `skills.json`. Target was 10,000. You may want to add more content before submission, or update the subtitle/description to say "5,500+" instead of "10,000".
-
-### Screenshot Branding
-Screenshots use the dark mode design: `#0D0D0D` background, `#C96442` terracotta accent, `#1C1C1E` card surfaces. They do not show actual live device frames — they're clean marketing assets with simulated UI.
-
-### "Open in Claude" Deep Link
-The `claude://` URL scheme is already in `LSApplicationQueriesSchemes`. The deep link will only work if the Claude app is installed. The fallback (copy + alert) works without Claude installed.
+| Item | Detail |
+|------|--------|
+| Marketing version | 1.0.0 |
+| Build number | **15** (universal iOS binary — also runs on Apple Silicon Mac via Designed-for-iPad) |
+| Signing | Automatic · Team `9ZF5X2T9C4` · Apple Distribution: Anas Khedr |
+| Archive | ✅ ARCHIVE SUCCEEDED |
+| Upload | ✅ **UPLOAD SUCCEEDED with no errors** |
+| Delivery UUID | `23befee4-2708-4aca-b96d-d500916609a6` |
+| App Review | ⛔️ **Not submitted** |
+| Platforms | iPhone + iPad + **Mac (Apple Silicon, "Designed for iPad")** — one universal iOS binary; `SUPPORTS_MACCATALYST = NO`, `SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES`. No separate macOS build. |
 
 ---
 
-## FILE REFERENCE
+## BLOCKERS / RISKS — must be done in App Store Connect (web) before IAP works
 
-| File | Location | Purpose |
-|------|----------|---------|
-| `APP_STORE_METADATA.md` | `/Volumes/Elite 1 TB/Claude Skills/claude skills/` | All ASO copy, ready to paste |
-| `PRODUCTION_REPORT.md` | `/Volumes/Elite 1 TB/Claude Skills/claude skills/` | This report |
-| `screenshots/` folder | `/Volumes/Elite 1 TB/Claude Skills/claude skills/screenshots/` | 24 PNG files for ASC upload |
-| `ClaudeSkills.xcodeproj` | `/Volumes/Elite 1 TB/Claude Skills/claude skills/` | Xcode project (signing configured) |
-| `Info.plist` | `…/ClaudeSkills/Info.plist` | Deep link + URL schemes ✅ |
+These cannot be done from the build machine (they need ASC web access / the
+account agreements) and the paywall purchases will NOT function until they're done:
+
+1. **Paid Applications Agreement** — sign it (ASC → Business) and complete banking + tax. IAPs are inert until this is active.
+2. ~~Create the 2 IAP products~~ — **DONE** by the developer: `com.promptspro.lifetime` (Non-Consumable, $1.99) and `com.promptspro.weekly` (Auto-Renewable, $0.99/wk). Build 15 references these exact IDs. Still attach a paywall review screenshot to each, and set each product's state to "Ready to Submit".
+3. **Change the app price to Free** (Pricing and Availability). The old listing is $19.99 paid.
+4. **Update the listing text** from `APP_STORE_METADATA.md` (name, subtitle, description, keywords, What's New) — a binary upload does not change listing text.
+5. **Attach the IAPs to the version** (first submission) and pick **Build 15**.
+6. **Regenerate App Store screenshots** to show the Prompts Pro UI + paywall (the 24 existing PNGs are old branding). The paywall IAP-review screenshot is ready at `screenshots/paywall-iap-review.png`.
+7. **Mac availability** — this is a "Designed for iPad" app, so the SAME build 15 runs on Apple Silicon Macs. To publish on Mac, tick **Pricing and Availability → "Make this app available on Mac"** in App Store Connect (no separate Mac build/upload). Mac App Store screenshots can be added under the Apple Silicon Mac device family if desired.
+8. (Optional, for local testing) Attach `Products.storekit` to the Run scheme to exercise the purchase flow in the simulator.
 
 ---
 
-*Claude Skills v1.0.0 (build 2) · Team ID: 9ZF5X2T9C4*
-*Bundle: com.ClaudeSkills.app · Min iOS: 26.0*
-*Report generated: May 24, 2026*
+*Prompts Pro v1.0.0 (build 15) · Team ID: 9ZF5X2T9C4*
+*Bundle: com.ClaudeSkills.app · Min iOS: 26.0 · Model: Free + In-App Purchases*
+*Report generated: June 24, 2026*

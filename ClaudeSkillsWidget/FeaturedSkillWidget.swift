@@ -67,7 +67,7 @@ struct FeaturedSkillWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("Featured Skill")
-        .description("A handpicked Claude Skill, refreshed daily.")
+        .description("A handpicked prompt, refreshed daily.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -89,7 +89,7 @@ struct FeaturedSkillWidgetView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Image(systemName: "sparkles")
                     .foregroundStyle(.tint)
-                Text("Open Claude Skills")
+                Text("Open Prompts Pro")
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Spacer()

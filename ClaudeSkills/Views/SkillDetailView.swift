@@ -7,16 +7,21 @@ struct SkillDetailView: View {
     let skill: Skill
 
     @Environment(SkillStore.self) private var store
+    @Environment(StoreManager.self) private var iap
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
     @State private var copied = false
     @State private var showCopyFallbackAlert = false
+    @State private var showPaywall = false
 
     private var isFavorited: Bool {
         favorites.contains { $0.skillId == skill.id }
     }
+
+    /// True when this prompt is behind the paywall for the current user.
+    private var locked: Bool { iap.isLocked(skill.id) }
 
     var body: some View {
         scrollContent
@@ -42,19 +47,7 @@ struct SkillDetailView: View {
                 Divider()
 
                 // Prompt
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("Prompt", systemImage: "text.quote")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
-
-                    Text(skill.prompt)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .textSelection(.enabled)
-                        .padding(14)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .glassEffect(in: .rect(cornerRadius: 16))
-                }
+                promptSection
 
                 // Tags
                 if !skill.tags.isEmpty {
@@ -81,23 +74,78 @@ struct SkillDetailView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            ActionBar(
-                copied: copied,
-                onCopy: copyPrompt,
-                onOpenInClaude: openInClaude
-            )
+            if locked {
+                UnlockBar { showPaywall = true }
+            } else {
+                ActionBar(
+                    copied: copied,
+                    onCopy: copyPrompt,
+                    onOpenInClaude: openInClaude
+                )
+            }
         }
         .alert("Copied to Clipboard", isPresented: $showCopyFallbackAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text("The Claude app wasn't found on this device. The prompt has been copied to your clipboard so you can paste it anywhere.")
         }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
         .onAppear(perform: recordUsage)
+    }
+
+    // MARK: - Prompt section (split out so the type-checker stays fast)
+
+    @ViewBuilder
+    private var promptSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Prompt", systemImage: "text.quote")
+                .font(.headline)
+                .foregroundStyle(.secondary)
+
+            if locked {
+                lockedPromptCard
+            } else {
+                unlockedPromptCard
+            }
+        }
+    }
+
+    private var unlockedPromptCard: some View {
+        Text(skill.prompt)
+            .font(.body)
+            .foregroundStyle(.primary)
+            .textSelection(.enabled)
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassEffect(in: .rect(cornerRadius: 16))
+    }
+
+    // Locked: the real prompt is blurred behind an overlay and text selection
+    // is NOT enabled, so a free user cannot reveal or copy it.
+    private var lockedPromptCard: some View {
+        Text(skill.prompt)
+            .font(.body)
+            .foregroundStyle(.primary)
+            .lineLimit(8)
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassEffect(in: .rect(cornerRadius: 16))
+            .blur(radius: 8)
+            .overlay { LockedPromptOverlay { showPaywall = true } }
+            .clipShape(.rect(cornerRadius: 16))
+            .accessibilityHidden(true)
     }
 
     // MARK: - Usage tracking
 
     private func recordUsage() {
+        // Consume a free-tier slot the first time an accessible prompt is
+        // opened. No-op for premium users, already-opened prompts, or prompts
+        // that are locked (the user can't see those yet).
+        if !locked { iap.registerOpen(skill.id) }
+
         store.recordUsage(
             skill,
             modelContext: modelContext,
@@ -227,6 +275,71 @@ private struct ActionBar: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 4)
+    }
+}
+
+// MARK: - Locked prompt overlay
+//
+// Sits over the blurred prompt body for free users who have used their three
+// free prompts. A single tap (anywhere on the overlay or the button) opens the
+// paywall.
+
+private struct LockedPromptOverlay: View {
+    let onUnlock: () -> Void
+
+    var body: some View {
+        Button(action: onUnlock) {
+            VStack(spacing: 10) {
+                Image(systemName: "lock.fill")
+                    .font(.title)
+                    .foregroundStyle(Color.brandAccent)
+                Text("Premium prompt")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text("Unlock Premium")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 9)
+                    .background(Color.brandAccent, in: .capsule)
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Premium prompt. Unlock Premium to read it.")
+    }
+}
+
+// MARK: - Unlock bar (bottom CTA for locked prompts)
+
+private struct UnlockBar: View {
+    let onUnlock: () -> Void
+
+    var body: some View {
+        GlassEffectContainer(spacing: 10) {
+            Button(action: onUnlock) {
+                HStack(spacing: 8) {
+                    Image(systemName: "lock.open.fill")
+                        .font(.callout.weight(.semibold))
+                    Text("Unlock Premium")
+                        .font(.callout.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 4)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(.brandAccent)
+            .controlSize(.large)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .accessibilityHint("Opens the upgrade options")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 12)
     }
 }
 

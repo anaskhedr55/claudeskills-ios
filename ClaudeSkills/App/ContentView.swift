@@ -6,6 +6,7 @@ import SwiftData
 struct ContentView: View {
 
     @State private var store = SkillStore.shared
+    @State private var storeKit = StoreManager.shared
     @StateObject private var router = DeepLinkRouter.shared
     @Environment(\.horizontalSizeClass) private var hSizeClass
     @Environment(\.modelContext) private var modelContext
@@ -42,6 +43,7 @@ struct ContentView: View {
             }
         }
         .environment(store)
+        .environment(storeKit)
         .tint(.brandAccent)
         .preferredColorScheme(appearance.colorScheme)
         .fullScreenCover(isPresented: gateBinding) {
@@ -98,6 +100,7 @@ struct ContentView: View {
                     }
             }
             .environment(store)
+            .environment(storeKit)
             .tint(.brandAccent)
             .preferredColorScheme(appearance.colorScheme)
             .presentationDetents([.large])
@@ -197,7 +200,7 @@ private struct RootSplitView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Claude Skills")
+        .navigationTitle("Prompts Pro")
         .listStyle(.sidebar)
         .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
     }

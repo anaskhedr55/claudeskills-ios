@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage(AppStorageKey.didIndexFullCorpus) private var didIndexFullCorpus: Bool  = false
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(StoreManager.self) private var iap
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
@@ -21,6 +22,7 @@ struct SettingsView: View {
     @State private var showDeleteAccountConfirm = false
     @State private var showContactSheet = false
     @State private var showLanguageRestartAlert = false
+    @State private var showPaywall = false
 
     private var appearance: Binding<AppearanceMode> {
         Binding(
@@ -54,6 +56,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 accountSection
+                premiumSection
                 appearanceSection
                 languageSection
                 feedbackSection
@@ -71,7 +74,7 @@ struct SettingsView: View {
             .frame(maxWidth: 800)
             .frame(maxWidth: .infinity)
             .confirmationDialog(
-                "Sign out of Claude Skills?",
+                "Sign out of Prompts Pro?",
                 isPresented: $showSignOutConfirm,
                 titleVisibility: .visible
             ) {
@@ -91,13 +94,58 @@ struct SettingsView: View {
             .alert("Restart required", isPresented: $showLanguageRestartAlert) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Quit and reopen Claude Skills to apply the new language.")
+                Text("Quit and reopen Prompts Pro to apply the new language.")
             }
             .sheet(isPresented: $showContactSheet) {
                 ContactSupportSheet()
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
+        }
+    }
+
+    // MARK: - Premium
+
+    @ViewBuilder
+    private var premiumSection: some View {
+        Section("Premium") {
+            if iap.isPremium {
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.body)
+                        .frame(width: 26, height: 26)
+                        .foregroundStyle(Color.brandAccent)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Premium unlocked")
+                            .foregroundStyle(.primary)
+                        Text("You have full access to all prompts.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Premium unlocked. You have full access to all prompts.")
+            } else {
+                Button {
+                    showPaywall = true
+                } label: {
+                    SettingsRow(icon: "crown.fill", title: "Upgrade to Premium")
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens the upgrade options")
+            }
+
+            Button {
+                Task { await iap.restorePurchases() }
+            } label: {
+                SettingsRow(icon: "arrow.clockwise", title: "Restore Purchases")
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Restores a previous Lifetime or subscription purchase")
         }
     }
 
@@ -219,7 +267,7 @@ struct SettingsView: View {
             Button {
                 ReviewPrompter.requestRatingNow()
             } label: {
-                SettingsRow(icon: "star", title: "Rate Claude Skills", trailingExternal: true)
+                SettingsRow(icon: "star", title: "Rate Prompts Pro", trailingExternal: true)
             }
             .buttonStyle(.plain)
             .accessibilityHint("Opens the rating prompt or the App Store page")
@@ -233,7 +281,7 @@ struct SettingsView: View {
             NavigationLink {
                 AboutView()
             } label: {
-                SettingsRow(icon: "info.circle", title: "About Claude Skills")
+                SettingsRow(icon: "info.circle", title: "About Prompts Pro")
             }
         }
     }
@@ -278,7 +326,7 @@ struct SettingsView: View {
                 SettingsRow(icon: "safari", title: "Website", trailingExternal: true)
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Opens the Claude Skills website")
+            .accessibilityHint("Opens the Prompts Pro website")
         }
     }
 
@@ -295,11 +343,11 @@ struct SettingsView: View {
             .accessibilityLabel("App version \(appVersion)")
 
             LabeledContent("Made by") {
-                Text("Claude Skills")
+                Text("Prompts Pro")
                     .foregroundStyle(.primary)
             }
         } footer: {
-            Text("Claude Skills is an independent app. Not affiliated with, endorsed by, or sponsored by Anthropic.")
+            Text("Prompts Pro is an independent app. Not affiliated with, endorsed by, or sponsored by Anthropic.")
                 .font(.footnote)
         }
     }
@@ -447,7 +495,7 @@ private struct AboutView: View {
                 hero
                     .padding(.top, 8)
 
-                paragraph("Claude Skills is a curated library of more than five thousand ready-to-use AI prompts and workflows, designed for the way you actually work.")
+                paragraph("Prompts Pro is a curated library of more than five thousand ready-to-use AI prompts and workflows, designed for the way you actually work.")
 
                 paragraph("Every prompt is hand-organized into thirty-five categories — Writing, Coding, Marketing, Productivity, Design, and many more — and surfaced through editorial collections like Editor's Picks, Trending, Productivity, Coding, and Content Creation.")
 
@@ -461,7 +509,7 @@ private struct AboutView: View {
                 bullet("Sync favorites and history privately through iCloud across all your devices.")
 
                 sectionTitle("Privacy first")
-                paragraph("Your account and favorites live in your private iCloud database. Claude Skills makes no server-side requests of its own. Read the full Privacy Policy in Settings → Legal.")
+                paragraph("Your account and favorites live in your private iCloud database. Prompts Pro makes no server-side requests of its own. Read the full Privacy Policy in Settings → Legal.")
             }
             .padding(20)
             .frame(maxWidth: 720)
@@ -485,7 +533,7 @@ private struct AboutView: View {
             }
             .accessibilityHidden(true)
 
-            Text("Claude Skills")
+            Text("Prompts Pro")
                 .font(.title.bold())
 
             Text("The premium prompt library for Claude")
@@ -566,7 +614,7 @@ private struct ContactSupportSheet: View {
                         SettingsRow(icon: "questionmark.circle", title: "Help Center", trailingExternal: true)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint("Opens the Claude Skills help center")
+                    .accessibilityHint("Opens the Prompts Pro help center")
 
                     Button {
                         UIApplication.shared.open(AppLinks.releaseNotes)

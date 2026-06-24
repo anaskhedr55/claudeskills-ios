@@ -83,8 +83,8 @@ struct HomeView: View {
                         big: false
                     )
 
-                    if !popularCategories.isEmpty {
-                        PopularCategoriesSection(categories: popularCategories)
+                    if !exploreCategories.isEmpty {
+                        PopularCategoriesSection(categories: exploreCategories)
                     }
 
                     if !favoriteSkills.isEmpty {
@@ -136,6 +136,27 @@ struct HomeView: View {
         Array(store.categories.sorted { $0.count > $1.count }.prefix(8))
     }
 
+    /// "Explore Prompts" rail — leads with the marketing category order, then
+    /// fills with the app's most-populated categories. Filtered to categories
+    /// that actually exist so every tile navigates somewhere real.
+    private var exploreCategories: [SkillCategory] {
+        let preferred = ["Writing", "Coding", "Business", "Marketing", "SEO",
+                         "Design", "Education", "Productivity", "Social Media", "AI Tools"]
+        let byName = Dictionary(store.categories.map { ($0.name.lowercased(), $0) },
+                                uniquingKeysWith: { first, _ in first })
+        var result: [SkillCategory] = []
+        var used = Set<String>()
+        for name in preferred {
+            if let cat = byName[name.lowercased()], !used.contains(cat.id) {
+                result.append(cat); used.insert(cat.id)
+            }
+        }
+        for cat in store.categories.sorted(by: { $0.count > $1.count }) where result.count < 10 {
+            if !used.contains(cat.id) { result.append(cat); used.insert(cat.id) }
+        }
+        return result
+    }
+
     private var favoriteSkills: [Skill] {
         favorites.prefix(8).compactMap { fav in
             store.skills.first { $0.id == fav.skillId }
@@ -147,12 +168,12 @@ struct HomeView: View {
 // MARK: - Brand title header
 //
 // Top-of-Home brand mark. Sits above the time-based greeting so the user
-// always sees "Claude Skills" as the dominant top-of-page title without
+// always sees "Prompts Pro" as the dominant top-of-page title without
 // needing a UINavigationBar (which fights with the editorial scroll).
 
 private struct BrandTitleHeader: View {
     var body: some View {
-        Text("Claude Skills")
+        Text("Prompts Pro")
             .font(.system(.largeTitle, design: .default, weight: .bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -230,6 +251,8 @@ private struct EditorialSection: View {
     let size: (CGFloat, CGFloat)
     let big: Bool
 
+    @Environment(StoreManager.self) private var iap
+
     var body: some View {
         if skills.isEmpty {
             EmptyView()
@@ -241,11 +264,14 @@ private struct EditorialSection: View {
                     LazyHStack(spacing: big ? 14 : 12) {
                         ForEach(skills) { skill in
                             NavigationLink(value: skill) {
-                                if big {
-                                    FeaturedCard(skill: skill, width: size.0, height: size.1)
-                                } else {
-                                    CompactSkillCard(skill: skill, width: size.0, height: size.1)
+                                Group {
+                                    if big {
+                                        FeaturedCard(skill: skill, width: size.0, height: size.1)
+                                    } else {
+                                        CompactSkillCard(skill: skill, width: size.0, height: size.1)
+                                    }
                                 }
+                                .proBadge(iap.isLocked(skill.id))
                             }
                             .buttonStyle(.plain)
                             .contextMenu { SkillContextMenu(skill: skill) }
@@ -270,7 +296,7 @@ private struct PopularCategoriesSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "Popular categories")
+            SectionHeader(title: "Explore Prompts")
 
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(categories) { category in
