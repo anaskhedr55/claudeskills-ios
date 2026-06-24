@@ -7,9 +7,10 @@
 
 The app is now **Prompts Pro** (renamed from "Prompt Pro" → "Prompts Pro", which
 was itself renamed from "Claude Skills"). It was converted from a $19.99 paid app
-to a **free, freemium** model with a StoreKit 2 paywall, rebuilt, archived, and
-uploaded to App Store Connect as **build 15 (1.0.0)**. The build was **not**
-submitted for App Review.
+to a **free, freemium** model with a StoreKit 2 paywall. **Submitted to App
+Review on 2026-06-24:** iOS **build 15 (1.0.0)** + native macOS **build 17
+(1.0.0)**, both bundle id `com.ClaudeSkills.app`, free with the two IAPs
+(`com.promptspro.lifetime` $1.99, `com.promptspro.weekly` $0.99/wk).
 
 ---
 
@@ -82,7 +83,7 @@ Free download + freemium paywall, built with **StoreKit 2**:
 | Archive | ✅ ARCHIVE SUCCEEDED |
 | Upload | ✅ **UPLOAD SUCCEEDED with no errors** |
 | Delivery UUID | `23befee4-2708-4aca-b96d-d500916609a6` |
-| App Review | ⛔️ **Not submitted** |
+| App Review | ✅ **Submitted 2026-06-24** — iOS build 15 + macOS build 17 |
 | Platforms | iPhone + iPad + **Mac (Apple Silicon, "Designed for iPad")** — one universal iOS binary; `SUPPORTS_MACCATALYST = NO`, `SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES`. No separate macOS build. |
 
 ---
