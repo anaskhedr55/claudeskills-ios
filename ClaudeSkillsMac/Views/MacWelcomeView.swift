@@ -72,15 +72,10 @@ struct MacWelcomeView: View {
                     )
                 )
 
-            Image(systemName: "sparkles")
-                .font(.system(size: 52, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
+            Image("BrandLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 76, height: 76)
         }
         .accessibilityHidden(true)
     }

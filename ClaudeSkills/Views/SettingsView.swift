@@ -527,9 +527,10 @@ private struct AboutView: View {
                 Circle()
                     .fill(Color.brandAccent.opacity(0.18))
                     .frame(width: 96, height: 96)
-                Image(systemName: "sparkles")
-                    .font(.system(size: 44, weight: .semibold))
-                    .foregroundStyle(Color.brandAccent)
+                Image("BrandLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
             }
             .accessibilityHidden(true)
 

@@ -221,17 +221,27 @@ private struct OnboardingPageView: View {
                         )
                 )
 
-            Image(systemName: page.symbol)
-                .font(.system(size: 64, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
-                        startPoint: .top,
-                        endPoint: .bottom
+            if page.symbol == "sparkles" {
+                // Page 1 shows the Prompts Pro brand mark instead of an SF Symbol.
+                Image("BrandLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 96, height: 96)
+                    .scaleEffect(isActive ? 1.0 : 0.9)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.6), value: isActive)
+            } else {
+                Image(systemName: page.symbol)
+                    .font(.system(size: 64, weight: .semibold))
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
                     )
-                )
-                .symbolEffect(.bounce, options: .nonRepeating, value: isActive)
-                .symbolEffect(.pulse.byLayer, options: .repeat(.continuous), isActive: isActive)
+                    .symbolEffect(.bounce, options: .nonRepeating, value: isActive)
+                    .symbolEffect(.pulse.byLayer, options: .repeat(.continuous), isActive: isActive)
+            }
         }
         .accessibilityHidden(true)
     }
