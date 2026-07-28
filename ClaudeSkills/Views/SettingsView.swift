@@ -430,13 +430,13 @@ private struct AboutView: View {
 
                 paragraph("Every prompt is hand-organized into thirty-five categories — Writing, Coding, Marketing, Productivity, Design, and many more — and surfaced through editorial collections like Editor's Picks, Trending, Productivity, Coding, and Content Creation.")
 
-                paragraph("Open any skill, tap Copy, and paste it into the official Claude app. Or use the Open in Claude action to launch directly into a new conversation with the prompt pre-loaded.")
+                paragraph("Open any prompt, tap Copy, and paste it into the official Claude app. Or use the Open in Claude action to launch directly into a new conversation with the prompt pre-loaded.")
 
                 sectionTitle("What you can do")
                 bullet("Browse 5,000+ prompts by category, tag, or full-text search.")
                 bullet("Save favorites and pick up where you left off.")
-                bullet("Use system Spotlight to find a skill from anywhere on iPhone, iPad, and Mac.")
-                bullet("Add Home Screen widgets for your recently used skills and a daily Featured pick.")
+                bullet("Use system Spotlight to find a prompt from anywhere on iPhone, iPad, and Mac.")
+                bullet("Add Home Screen widgets for your recently used prompts and a daily Featured pick.")
                 bullet("Sync favorites and history privately through iCloud across all your devices.")
 
                 sectionTitle("Privacy first")

@@ -192,7 +192,7 @@ private struct RootSplitView: View {
                     Label("Search", systemImage: "magnifyingglass")
                 }
                 .keyboardShortcut("f", modifiers: .command)
-                .help("Search skills (⌘F)")
+                .help("Search prompts (⌘F)")
             }
             ToolbarItem(placement: .primaryAction) {
                 Menu {

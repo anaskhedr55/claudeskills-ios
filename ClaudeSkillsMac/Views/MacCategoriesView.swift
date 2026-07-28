@@ -18,7 +18,7 @@ struct MacCategoriesView: View {
             MacPageHeader(
                 icon: "square.grid.2x2",
                 title: selectedCategory?.name ?? "Categories",
-                subtitle: selectedCategory.map { "\($0.count) skills in \($0.name)" }
+                subtitle: selectedCategory.map { "\($0.count) prompts in \($0.name)" }
                     ?? "Browse \(store.categories.count) categories of curated prompts"
             )
 
@@ -38,7 +38,7 @@ struct MacCategoriesView: View {
         }
         .background { MacBrandBackground() }
         .navigationTitle(selectedCategory?.name ?? "Categories")
-        .navigationSubtitle(selectedCategory.map { "\($0.count) skills" } ?? "Browse \(store.categories.count) categories")
+        .navigationSubtitle(selectedCategory.map { "\($0.count) prompts" } ?? "Browse \(store.categories.count) categories")
     }
 
     // MARK: - Top: category grid
@@ -156,7 +156,7 @@ private struct MacCategoryCard: View {
                 .foregroundStyle(.primary)
                 .lineLimit(1)
 
-            Text("\(category.count) skills")
+            Text("\(category.count) prompts")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -173,8 +173,8 @@ private struct MacCategoryCard: View {
         .animation(.easeOut(duration: 0.18), value: isSelected)
         .onHover { hovering = $0 }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(category.name), \(category.count) skills")
-        .accessibilityHint("Show skills in \(category.name)")
+        .accessibilityLabel("\(category.name), \(category.count) prompts")
+        .accessibilityHint("Show prompts in \(category.name)")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 

@@ -108,7 +108,7 @@ We do not collect analytics. We do not run an A/B testing framework. We do not c
 
 Apple processes Sign in with Apple under Apple's own privacy policy. Apple processes your iCloud sync data inside your private database — Anthropic, we, and any other third party cannot read it.
 
-If you click "Open in Claude" on a skill, Prompt Mint tries to send your selected prompt to the official Claude desktop app, or to https://claude.ai in your default browser. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
+If you click "Open in Claude" on a prompt, Prompt Mint tries to send your selected prompt to the official Claude desktop app, or to https://claude.ai in your default browser. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
 
 **Purchases.** Prompt Mint is free to download. Optional in-app purchases (Lifetime Access and Weekly Premium) are processed entirely by Apple under Apple's own privacy policy. We never receive or store your payment card, billing address, or Apple Account credentials — only an anonymous signal from StoreKit that an entitlement is active.
 

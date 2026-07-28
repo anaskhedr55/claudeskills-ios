@@ -77,7 +77,7 @@ private struct FavoritesEmptyState: View {
                     .font(.title3.bold())
                     .foregroundStyle(.primary)
 
-                Text("Tap the heart on any skill to save it here.")
+                Text("Tap the heart on any prompt to save it here.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

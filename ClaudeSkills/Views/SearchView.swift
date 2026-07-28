@@ -45,7 +45,7 @@ struct SearchView: View {
             .searchable(
                 text: $store.searchQuery,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: Text("Search skills, prompts, tags…")
+                prompt: Text("Search prompts, tags…")
             )
             .onSubmit(of: .search) {
                 recordSearch(store.searchQuery)
@@ -307,7 +307,7 @@ private struct SearchEmptyState: View {
                     .foregroundStyle(.tint)
                     .accessibilityHidden(true)
 
-                Text("Search all skills")
+                Text("Search all prompts")
                     .font(.title3.bold())
                     .foregroundStyle(.primary)
 

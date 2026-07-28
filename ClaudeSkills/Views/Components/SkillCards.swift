@@ -203,7 +203,7 @@ struct PopularCategoryTile: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
 
-                Text("\(category.count) skills")
+                Text("\(category.count) prompts")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -214,7 +214,7 @@ struct PopularCategoryTile: View {
         .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
         .glassEffect(in: .rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(category.name), \(category.count) skills")
+        .accessibilityLabel("\(category.name), \(category.count) prompts")
         .accessibilityAddTraits(.isButton)
     }
 }

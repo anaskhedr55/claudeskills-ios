@@ -65,15 +65,13 @@ struct MacPaywallView: View {
 
     private var header: some View {
         VStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(Color.brandAccent.opacity(0.18))
-                    .frame(width: 88, height: 88)
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 40, weight: .semibold))
-                    .foregroundStyle(Color.brandAccent)
-            }
-            .accessibilityHidden(true)
+            Image("AppLogo")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 92, height: 92)
+                .clipShape(.rect(cornerRadius: 21, style: .continuous))
+                .shadow(color: .black.opacity(0.22), radius: 12, y: 6)
+                .accessibilityHidden(true)
 
             Text("Unlock 5,000+ Premium Prompts")
                 .font(.title.bold())

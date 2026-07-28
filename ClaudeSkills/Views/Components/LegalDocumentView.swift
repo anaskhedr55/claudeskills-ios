@@ -120,7 +120,7 @@ We do not collect analytics. We do not run an A/B testing framework. We do not c
 
 Apple processes Sign in with Apple under Apple's own privacy policy. Apple processes your iCloud sync data inside your private database — Anthropic, we, and any other third party cannot read it.
 
-If you tap "Open in Claude" on a skill, Prompt Mint constructs a deep link that hands your selected prompt off to the official Claude app. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
+If you tap "Open in Claude" on a prompt, Prompt Mint constructs a deep link that hands your selected prompt off to the official Claude app. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
 
 We do not include any other third-party SDKs.
 

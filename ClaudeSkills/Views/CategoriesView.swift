@@ -29,7 +29,7 @@ struct CategoriesView: View {
             }
             .scrollContentBackground(.hidden)
             .background { BrandBackground() }
-            .navigationTitle("Browse Skills")
+            .navigationTitle("Browse Prompts")
             .navigationBarTitleDisplayMode(.large)
             .navigationDestination(for: SkillCategory.self) { category in
                 CategoryDetailView(category: category)
@@ -60,7 +60,7 @@ struct CategoryCard: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
 
-                Text("\(category.count) skills")
+                Text("\(category.count) prompts")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -69,8 +69,8 @@ struct CategoryCard: View {
         .frame(maxWidth: .infinity, minHeight: 120, alignment: .leading)
         .glassEffect(in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(category.name), \(category.count) skills")
-        .accessibilityHint("Opens \(category.name) skills")
+        .accessibilityLabel("\(category.name), \(category.count) prompts")
+        .accessibilityHint("Opens \(category.name) prompts")
         .accessibilityAddTraits(.isButton)
     }
 }

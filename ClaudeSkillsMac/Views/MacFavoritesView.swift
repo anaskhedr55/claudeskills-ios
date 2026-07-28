@@ -27,7 +27,7 @@ struct MacFavoritesView: View {
                 icon: "heart.fill",
                 title: "Favorites",
                 subtitle: favoriteSkills.isEmpty
-                    ? "Tap the heart on any skill to save it here"
+                    ? "Tap the heart on any prompt to save it here"
                     : "\(favoriteSkills.count) saved · ready to pick up where you left off"
             )
 
@@ -103,7 +103,7 @@ private struct MacFavoritesEmpty: View {
                 Text("No favorites yet")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.primary)
-                Text("Open any skill from Home or Categories and click the heart\nin the toolbar to save it here.")
+                Text("Open any prompt from Home or Categories and click the heart\nin the toolbar to save it here.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -112,7 +112,7 @@ private struct MacFavoritesEmpty: View {
             Button {
                 MacNav.shared.go(.home)
             } label: {
-                Label("Browse skills", systemImage: "square.grid.2x2")
+                Label("Browse prompts", systemImage: "square.grid.2x2")
                     .padding(.horizontal, 6)
             }
             .controlSize(.large)

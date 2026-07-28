@@ -360,7 +360,7 @@ private struct MacEmptyDetail: View {
                     .accessibilityHidden(true)
 
                 VStack(spacing: 6) {
-                    Text("Select a skill to begin")
+                    Text("Select a prompt to begin")
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(.primary)
 

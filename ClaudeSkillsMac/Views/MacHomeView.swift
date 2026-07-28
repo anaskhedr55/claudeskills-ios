@@ -185,7 +185,7 @@ private struct MacContinueSection: View {
                 MacContinueCard(skill: skill)
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Resume reading this skill")
+            .accessibilityHint("Resume reading this prompt")
         }
     }
 }
@@ -463,7 +463,7 @@ struct MacPopularCategoryTile: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                Text("\(category.count) skills")
+                Text("\(category.count) prompts")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -478,7 +478,7 @@ struct MacPopularCategoryTile: View {
                 .stroke(Color.secondary.opacity(0.12))
         )
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(category.name), \(category.count) skills")
+        .accessibilityLabel("\(category.name), \(category.count) prompts")
         .accessibilityAddTraits(.isButton)
     }
 }

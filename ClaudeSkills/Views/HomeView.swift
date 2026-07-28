@@ -193,7 +193,7 @@ private struct ContinueSection: View {
                 ContinueCard(skill: skill)
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Resume reading this skill")
+            .accessibilityHint("Resume reading this prompt")
         }
     }
 }
