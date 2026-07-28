@@ -9,7 +9,7 @@
 
 ## 1. Readiness verdict
 
-**Status: NOT YET READY — 2 blockers remain, both outside the codebase.**
+**Status: code-complete. 2 blockers remain, both App Store Connect actions only you can perform.**
 
 Fixed in code this session:
 
@@ -29,12 +29,13 @@ Remaining blockers (you must do these in App Store Connect — I cannot):
 1. **Create the two IAP products** with the exact IDs below. Until they exist and are in *Ready to Submit*, `Product.products(for:)` returns empty and both buy buttons do nothing.
 2. **Enable Universal Purchase** on the iOS app record before uploading the Mac build — iOS and macOS share one bundle ID, so the Mac binary is rejected at upload without it.
 
-Also worth deciding before you submit (not hard blockers):
+Everything else previously listed here has been resolved:
 
-- **Mac App Store screenshots** — none exist yet. Required only if you submit the Mac app.
-- **Mac app icon** has one 1024×1024 PNG referenced by all 11 slots; macOS will scale it poorly at 16pt/32pt.
-- **Legal URLs** point at `https://anaskhedr55.github.io/claudeskills-ios/` — confirm `privacy.html` and `terms.html` are live before submitting.
-- **Copyright string mismatch:** `ClaudeSkillsMac/Info.plist` says "Prompt Mint", `PRODUCTION_REPORT.md` says "Anas Khder". Pick one.
+- **Mac App Store screenshots** — 16 captured (2880×1800, EN + AR) in `PromptMint-AppStore-RealFrames/Mac/`.
+- **Mac app icon** — real 16/32/128/256/512 @1x+2x variants rendered; the single-PNG-for-all-slots issue is gone.
+- **Legal URLs** — `privacy.html` and `terms.html` both verified returning 200.
+- **Copyright** — standardized on "Anas Khedr" in `ClaudeSkillsMac/Info.plist`.
+- **Mac Arabic localization** — page headers/nav titles were showing English; now localized.
 
 ---
 
