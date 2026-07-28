@@ -124,7 +124,7 @@ Deleting Prompt Mint from your Mac removes all locally-stored data on that devic
 
 ## 5. Children's privacy
 
-Prompt Mint is rated 4+ and is not directed at children under 13. We do not knowingly collect any information from children.
+Prompt Mint is rated 12+ and is not directed at children under 13. We do not knowingly collect any information from children.
 
 ## 6. International users
 
