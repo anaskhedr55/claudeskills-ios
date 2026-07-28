@@ -1,0 +1,137 @@
+import Foundation
+import StoreKit
+import Observation
+
+// MARK: - StoreManager
+//
+// Freemium entitlement + StoreKit 2 purchasing for Prompt Mint (iOS).
+//
+// Business model:
+//   • Free users may open up to `freeLimit` (3) distinct prompts.
+//   • Beyond that, prompts are gated behind:
+//       – Lifetime Access  (non-consumable)          productID = lifetimeID
+//       – Weekly Premium   (auto-renewable sub)       productID = weeklyID
+//   • Either owned product sets `isPremium = true`.
+
+@MainActor
+@Observable
+final class StoreManager {
+
+    static let shared = StoreManager()
+
+    static let lifetimeID = "com.promptspro.lifetime"
+    static let weeklyID   = "com.promptspro.weekly"
+    static let productIDs  = [lifetimeID, weeklyID]
+    static let freeLimit   = 3
+
+    private(set) var products: [Product] = []
+    private(set) var purchasedProductIDs: Set<String> = []
+    private(set) var unlockedSkillIDs: Set<String> = []
+    private(set) var isLoadingProducts = false
+    var purchaseInFlight = false
+    var lastErrorMessage: String?
+
+    private let unlockedDefaultsKey = "freeUnlockedSkillIDs"
+    private var updatesTask: Task<Void, Never>?
+
+    var isPremium: Bool { !purchasedProductIDs.isEmpty }
+    var lifetimeProduct: Product? { products.first { $0.id == Self.lifetimeID } }
+    var weeklyProduct:   Product? { products.first { $0.id == Self.weeklyID } }
+    var remainingFree: Int {
+        isPremium ? .max : max(0, Self.freeLimit - unlockedSkillIDs.count)
+    }
+
+    private init() {
+        if let saved = UserDefaults.standard.array(forKey: unlockedDefaultsKey) as? [String] {
+            unlockedSkillIDs = Set(saved)
+        }
+        updatesTask = listenForTransactions()
+        Task { await updateEntitlements() }
+    }
+
+    func loadProductsIfNeeded() async {
+        guard products.isEmpty, !isLoadingProducts else { return }
+        await loadProducts()
+    }
+
+    func loadProducts() async {
+        isLoadingProducts = true
+        defer { isLoadingProducts = false }
+        do {
+            let fetched = try await Product.products(for: Self.productIDs)
+            products = fetched.sorted { $0.price < $1.price }
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    func updateEntitlements() async {
+        var owned: Set<String> = []
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let transaction) = result else { continue }
+            if transaction.revocationDate == nil {
+                owned.insert(transaction.productID)
+            }
+        }
+        purchasedProductIDs = owned
+    }
+
+    @discardableResult
+    func purchase(_ product: Product) async -> Bool {
+        purchaseInFlight = true
+        defer { purchaseInFlight = false }
+        do {
+            let result = try await product.purchase()
+            switch result {
+            case .success(let verification):
+                guard case .verified(let transaction) = verification else {
+                    lastErrorMessage = "Purchase could not be verified."
+                    return false
+                }
+                await transaction.finish()
+                await updateEntitlements()
+                return isPremium
+            case .userCancelled:
+                return false
+            case .pending:
+                return false
+            @unknown default:
+                return false
+            }
+        } catch {
+            lastErrorMessage = error.localizedDescription
+            return false
+        }
+    }
+
+    func restorePurchases() async {
+        purchaseInFlight = true
+        defer { purchaseInFlight = false }
+        try? await AppStore.sync()
+        await updateEntitlements()
+    }
+
+    private func listenForTransactions() -> Task<Void, Never> {
+        Task(priority: .background) { [weak self] in
+            for await result in Transaction.updates {
+                guard case .verified(let transaction) = result else { continue }
+                await transaction.finish()
+                await self?.updateEntitlements()
+            }
+        }
+    }
+
+    func isLocked(_ skillID: String) -> Bool {
+        if isPremium { return false }
+        if unlockedSkillIDs.contains(skillID) { return false }
+        return unlockedSkillIDs.count >= Self.freeLimit
+    }
+
+    func registerOpen(_ skillID: String) {
+        guard !isPremium else { return }
+        guard !unlockedSkillIDs.contains(skillID) else { return }
+        guard unlockedSkillIDs.count < Self.freeLimit else { return }
+        unlockedSkillIDs.insert(skillID)
+        UserDefaults.standard.set(Array(unlockedSkillIDs), forKey: unlockedDefaultsKey)
+    }
+}

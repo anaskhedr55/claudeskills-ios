@@ -15,9 +15,12 @@ struct SettingsView: View {
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
+    @Environment(StoreManager.self) private var storeManager
+
     @State private var showSignOutConfirm = false
     @State private var showDeleteAccountConfirm = false
     @State private var showContactSheet = false
+    @State private var showPaywall = false
 
     private var appearance: Binding<AppearanceMode> {
         Binding(
@@ -38,6 +41,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 accountSection
+                upgradeSection
                 appearanceSection
                 aboutSection
                 legalSection
@@ -74,6 +78,11 @@ struct SettingsView: View {
                 ContactSupportSheet()
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
+            }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+                    .environment(storeManager)
+                    .presentationDetents([.large])
             }
         }
     }
@@ -153,6 +162,44 @@ struct SettingsView: View {
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Not signed in. Local-only mode.")
+    }
+
+    // MARK: - Premium upgrade
+
+    @ViewBuilder
+    private var upgradeSection: some View {
+        if !storeManager.isPremium {
+            Section {
+                Button {
+                    showPaywall = true
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "crown.fill")
+                            .font(.body)
+                            .frame(width: 26, height: 26)
+                            .foregroundStyle(Color.brandAccent)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Unlock All Prompts")
+                                .foregroundStyle(.primary)
+                                .font(.body)
+                            Text("Lifetime $1.99 · Weekly $0.99/wk")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.tertiary)
+                            .font(.subheadline)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens upgrade options for full access to all 5,000+ prompts")
+            } footer: {
+                Text("Free users can open 3 prompts. Upgrade for unlimited access.")
+                    .font(.footnote)
+            }
+        }
     }
 
     // MARK: - Appearance

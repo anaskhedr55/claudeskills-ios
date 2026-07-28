@@ -1,0 +1,235 @@
+import SwiftUI
+import StoreKit
+
+// MARK: - PaywallView
+//
+// Freemium upgrade sheet for iOS/iPadOS.
+// Apple Guideline 3.1.2(c): shows subscription title, length, price,
+// and functional links to Privacy Policy + Terms of Use (EULA).
+
+struct PaywallView: View {
+
+    @Environment(StoreManager.self) private var store
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 24) {
+                    header
+                    optionCards
+                    restoreButton
+                    legalFooter
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 24)
+                .frame(maxWidth: 540)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollContentBackground(.hidden)
+            .background { BrandBackground() }
+            .navigationTitle("Unlock Prompt Mint")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .overlay {
+                if store.purchaseInFlight {
+                    ZStack {
+                        Color.black.opacity(0.3).ignoresSafeArea()
+                        ProgressView().tint(.white).controlSize(.large)
+                    }
+                }
+            }
+        }
+        .task { await store.loadProductsIfNeeded() }
+        .onChange(of: store.isPremium) { _, premium in
+            if premium { dismiss() }
+        }
+        .tint(.brandAccent)
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        VStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(Color.brandAccent.opacity(0.18))
+                    .frame(width: 88, height: 88)
+                Image(systemName: "crown.fill")
+                    .font(.system(size: 40, weight: .semibold))
+                    .foregroundStyle(Color.brandAccent)
+            }
+            .accessibilityHidden(true)
+
+            Text("Unlock 5,000+ Prompts")
+                .font(.title.bold())
+                .multilineTextAlignment(.center)
+
+            Text("Get unlimited access to our complete prompt library for every task.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.top, 8)
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Purchase options
+
+    private var optionCards: some View {
+        VStack(spacing: 14) {
+            PurchaseOptionCard(
+                title: "Lifetime Access",
+                price: store.lifetimeProduct?.displayPrice ?? "$1.99",
+                cadence: nil,
+                subtitle: "Pay once, unlock forever.",
+                badge: "BEST VALUE",
+                highlighted: true
+            ) {
+                Task { await buy(store.lifetimeProduct) }
+            }
+
+            PurchaseOptionCard(
+                title: "Weekly Premium",
+                price: store.weeklyProduct?.displayPrice ?? "$0.99",
+                cadence: "/ week",
+                subtitle: "Unlimited access while subscribed.",
+                badge: nil,
+                highlighted: false
+            ) {
+                Task { await buy(store.weeklyProduct) }
+            }
+        }
+    }
+
+    private func buy(_ product: Product?) async {
+        guard let product else {
+            store.lastErrorMessage = "This purchase isn't available yet. Please try again."
+            return
+        }
+        await store.purchase(product)
+    }
+
+    // MARK: - Restore
+
+    private var restoreButton: some View {
+        Button {
+            Task { await store.restorePurchases() }
+        } label: {
+            Text("Restore Purchases")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.tint)
+        }
+        .buttonStyle(.plain)
+        .tint(.brandAccent)
+        .accessibilityHint("Restores a previous Lifetime or subscription purchase")
+    }
+
+    // MARK: - Legal / subscription disclosure (Apple 3.1.2(c))
+    //
+    // Must include: subscription name, length, price, privacy + EULA links.
+
+    private var legalFooter: some View {
+        VStack(spacing: 10) {
+            Text("Weekly Premium is an auto-renewable subscription billed at \(store.weeklyProduct?.displayPrice ?? "$0.99") per week. Payment is charged to your Apple Account at confirmation. It renews automatically each week unless cancelled at least 24 hours before the period ends. Manage or cancel in Settings → Apple Account → Subscriptions. Lifetime Access is a one-time purchase.")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(legalLinks)
+                .font(.caption2.weight(.semibold))
+                .tint(.brandAccent)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
+    }
+
+    private var legalLinks: AttributedString {
+        (try? AttributedString(
+            markdown: "[Terms of Use](\(AppLinks.termsOfUse.absoluteString)) · [Privacy Policy](\(AppLinks.privacyPolicy.absoluteString))"
+        )) ?? AttributedString("Terms of Use · Privacy Policy")
+    }
+}
+
+// MARK: - Purchase option card
+
+private struct PurchaseOptionCard: View {
+    let title: String
+    let price: String
+    let cadence: String?
+    let subtitle: String
+    let badge: String?
+    let highlighted: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    HStack(spacing: 2) {
+                        Text(price)
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                        if let cadence {
+                            Text(cadence)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                if let badge {
+                    Text(badge)
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(Color.brandAccent)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.brandAccent.opacity(0.16), in: .capsule)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassEffect(in: .rect(cornerRadius: 20))
+            .overlay {
+                RoundedRectangle(cornerRadius: 20)
+                    .strokeBorder(
+                        highlighted ? Color.brandAccent : Color.secondary.opacity(0.25),
+                        lineWidth: highlighted ? 2 : 1
+                    )
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - PRO badge (shared within iOS target)
+
+struct PROBadge: View {
+    var body: some View {
+        Text("PRO")
+            .font(.caption2.weight(.heavy))
+            .tracking(0.5)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Color.brandAccent, in: .capsule)
+            .accessibilityLabel("Premium")
+    }
+}

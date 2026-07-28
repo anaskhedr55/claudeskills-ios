@@ -6,22 +6,33 @@ struct SkillDetailView: View {
 
     let skill: Skill
 
-    @Environment(SkillStore.self) private var store
+    @Environment(SkillStore.self)   private var store
+    @Environment(StoreManager.self) private var storeManager
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
     @State private var copied = false
     @State private var showCopyFallbackAlert = false
+    @State private var showPaywall = false
 
     private var isFavorited: Bool {
         favorites.contains { $0.skillId == skill.id }
+    }
+
+    private var isLocked: Bool {
+        storeManager.isLocked(skill.id)
     }
 
     var body: some View {
         scrollContent
             .frame(maxWidth: 800)
             .frame(maxWidth: .infinity)
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+                    .environment(storeManager)
+                    .presentationDetents([.large])
+            }
     }
 
     private var scrollContent: some View {
@@ -41,24 +52,28 @@ struct SkillDetailView: View {
 
                 Divider()
 
-                // Prompt
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("Prompt", systemImage: "text.quote")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
+                if isLocked {
+                    lockedPromptPlaceholder
+                } else {
+                    // Prompt
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Prompt", systemImage: "text.quote")
+                            .font(.headline)
+                            .foregroundStyle(.secondary)
 
-                    Text(skill.prompt)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .textSelection(.enabled)
-                        .padding(14)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .glassEffect(in: .rect(cornerRadius: 16))
-                }
+                        Text(skill.prompt)
+                            .font(.body)
+                            .foregroundStyle(.primary)
+                            .textSelection(.enabled)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .glassEffect(in: .rect(cornerRadius: 16))
+                    }
 
-                // Tags
-                if !skill.tags.isEmpty {
-                    TagCloud(tags: skill.tags)
+                    // Tags
+                    if !skill.tags.isEmpty {
+                        TagCloud(tags: skill.tags)
+                    }
                 }
             }
             .padding(16)
@@ -81,11 +96,15 @@ struct SkillDetailView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            ActionBar(
-                copied: copied,
-                onCopy: copyPrompt,
-                onOpenInClaude: openInClaude
-            )
+            if isLocked {
+                UnlockBar { showPaywall = true }
+            } else {
+                ActionBar(
+                    copied: copied,
+                    onCopy: copyPrompt,
+                    onOpenInClaude: openInClaude
+                )
+            }
         }
         .alert("Copied to Clipboard", isPresented: $showCopyFallbackAlert) {
             Button("OK", role: .cancel) {}
@@ -95,9 +114,37 @@ struct SkillDetailView: View {
         .onAppear(perform: recordUsage)
     }
 
+    // MARK: - Locked prompt placeholder
+
+    private var lockedPromptPlaceholder: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "lock.fill")
+                .font(.system(size: 44, weight: .semibold))
+                .foregroundStyle(Color.brandAccent)
+
+            VStack(spacing: 6) {
+                Text("Premium Prompt")
+                    .font(.title3.bold())
+                Text("Unlock all 5,000+ prompts with Prompt Mint Premium.")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(32)
+        .glassEffect(in: .rect(cornerRadius: 20))
+        .padding(.horizontal, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Premium prompt. Unlock all 5,000+ prompts with Prompt Mint Premium.")
+    }
+
     // MARK: - Usage tracking
 
     private func recordUsage() {
+        // Register free open (no-op if locked or already premium).
+        storeManager.registerOpen(skill.id)
+
         store.recordUsage(
             skill,
             modelContext: modelContext,
@@ -209,6 +256,37 @@ private struct ActionBar: View {
         }
         .labelStyle(.titleAndIcon)
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Unlock Bar (shown when prompt is locked)
+
+private struct UnlockBar: View {
+    let onUnlock: () -> Void
+
+    var body: some View {
+        GlassEffectContainer(spacing: 0) {
+            Button(action: onUnlock) {
+                Label {
+                    Text("Unlock All Prompts")
+                        .font(.body.weight(.semibold))
+                        .lineLimit(1)
+                } icon: {
+                    Image(systemName: "crown.fill")
+                        .font(.body.weight(.semibold))
+                }
+                .labelStyle(.titleAndIcon)
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(.brandAccent)
+            .controlSize(.large)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .accessibilityLabel("Unlock all prompts")
+            .accessibilityHint("Opens the upgrade sheet to unlock full access")
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
     }
 }
 

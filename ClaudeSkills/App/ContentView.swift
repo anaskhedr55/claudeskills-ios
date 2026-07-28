@@ -31,6 +31,7 @@ struct ContentView: View {
             }
         }
         .environment(store)
+        .environment(StoreManager.shared)
         .tint(.brandAccent)
         .preferredColorScheme(appearance.colorScheme)
         .fullScreenCover(isPresented: .constant(!hasSeenWelcomeV2)) {
@@ -65,6 +66,7 @@ struct ContentView: View {
                     }
             }
             .environment(store)
+            .environment(StoreManager.shared)
             .tint(.brandAccent)
             .preferredColorScheme(appearance.colorScheme)
             .presentationDetents([.large])

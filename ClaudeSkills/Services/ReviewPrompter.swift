@@ -12,18 +12,23 @@ import SwiftUI
 
 enum ReviewPrompter {
 
-    private static let openThreshold = 8
-    private static let versionKey   = "lastReviewedAppVersion"
-    private static let openCountKey = "skillOpenCountForReview"
+    private static let openThreshold  = 20   // Apple 5.6.3: only after substantial engagement
+    private static let versionKey    = "lastReviewedAppVersion"
+    private static let openCountKey  = "skillOpenCountForReview"
+    private static let onboardingKey = AppStorageKey.hasSeenWelcomeV2
 
     /// Call from `SkillDetailView.onAppear` after `recordUsage()`. Counts
     /// opens, and once the threshold is hit (and the user hasn't been
     /// prompted in this major version), asks the system to show the
     /// native review sheet — which may or may not actually appear, at
-    /// Apple's discretion.
+    /// Apple's discretion. Never fires during or before onboarding.
     @MainActor
     static func registerSkillOpen(in scene: UIWindowScene?) {
         let defaults = UserDefaults.standard
+
+        // Never prompt before the user has seen and completed onboarding.
+        guard defaults.bool(forKey: onboardingKey) else { return }
+
         let newCount = defaults.integer(forKey: openCountKey) + 1
         defaults.set(newCount, forKey: openCountKey)
 
