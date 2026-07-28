@@ -1,25 +1,27 @@
 # App Store Connect — Metadata to paste
 
-Copy each block into the matching field in **App Store Connect → My Apps → Claude Skills → App Information / Version**.
+Copy each block into the matching field in **App Store Connect → My Apps → Prompt Mint → App Information / Version**.
+
+> **Model change (build 14):** Prompt Mint is now **FREE with In-App Purchases** (freemium). The previous $19.99 paid model is replaced. You must change the price to **Free** and create the two IAP products below.
 
 ---
 
 ## App Name (30 char max)
 
 ```
-Claude Skills
+Prompt Mint
 ```
 
 ## Subtitle (30 char max)
 
 ```
-Prompts for Claude · Synced
+5,000+ AI prompts, unlocked
 ```
 
 ## Promotional Text (170 char max — editable after release without re-review)
 
 ```
-5,000+ curated prompts for Claude. Browse, favorite, open in Claude — synced across iPhone, iPad, and Mac with iCloud. Native widgets and Spotlight.
+5,000+ professional AI prompts for writing, coding, business, marketing, and more. Try 3 free, then unlock the full library. Synced via iCloud, widgets, Spotlight.
 ```
 
 ---
@@ -27,11 +29,22 @@ Prompts for Claude · Synced
 ## Description (4000 char max)
 
 ```
-Claude Skills is the premium prompt library for the Claude app.
+Prompt Mint is a premium library of 5,000+ ready-to-use AI prompts for writing, coding, business, marketing, productivity, design, education, and more.
 
-Over 5,000 hand-curated AI prompts and workflows, hand-organized into 35 categories — Writing, Coding, Marketing, Productivity, Design, and many more — and surfaced through editorial collections like Editor's Picks, Trending, Productivity, Coding, and Content Creation.
+Search, save, and use professional prompts instantly. Open any prompt, copy it, and paste it into the Claude app — or tap Open in Claude to launch straight into a new conversation with the prompt pre-loaded.
 
-Open any skill, tap Copy, and paste it into the Claude app. Or tap Open in Claude to launch directly into a new conversation with the prompt pre-loaded.
+——
+
+FREE TO TRY
+
+• Browse the entire library and search every prompt for free.
+• Open your first 3 prompts at no charge.
+• Unlock the complete 5,000+ prompt collection any time.
+
+UNLOCK EVERYTHING
+
+• Lifetime Access — pay once, unlock all prompts forever.
+• Weekly Premium — unlimited access with a flexible weekly subscription.
 
 ——
 
@@ -39,8 +52,8 @@ WHAT YOU CAN DO
 
 • Browse 5,000+ prompts by category, tag, or full-text search.
 • Save favorites and pick up where you left off.
-• Use system Spotlight to find a skill from anywhere on iPhone, iPad, and Mac.
-• Add Home Screen widgets for your recently used skills and a daily Featured pick.
+• Use system Spotlight to find a prompt from anywhere on iPhone, iPad, and Mac.
+• Add Home Screen widgets for your recently used prompts and a daily Featured pick.
 • Sync favorites and history privately through iCloud across all your devices.
 
 ——
@@ -60,17 +73,12 @@ PRIVACY FIRST
 
 • Your account, favorites, and history live in your private CloudKit database.
 • Sign in with Apple is the only sign-in option — your real email stays yours.
+• Purchases are handled entirely by Apple; we never see your payment details.
 • Zero data collected by us. No third-party tracking.
 
 ——
 
-ONE-TIME PURCHASE
-
-No subscriptions. No in-app purchases. Pay once, use forever, sync across all your Apple devices.
-
-——
-
-Claude Skills is an independent app and is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
+Prompt Mint is an independent app and is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
 ```
 
 ---
@@ -78,28 +86,52 @@ Claude Skills is an independent app and is not made by, affiliated with, endorse
 ## Keywords (100 char max, comma-separated)
 
 ```
-claude,prompts,ai,prompt library,workflow,productivity,chatgpt,writing,coding,marketing
+claude,prompts,ai,prompt library,chatgpt,writing,coding,marketing,productivity,workflow
 ```
 
 ---
 
-## Support URL
+## Support / Marketing / Privacy URLs
 
 ```
-https://anaskhedr55.github.io/claudeskills-ios/
+Support:   https://anaskhedr55.github.io/claudeskills-ios/
+Marketing: https://anaskhedr55.github.io/claudeskills-ios/
+Privacy:   https://anaskhedr55.github.io/claudeskills-ios/privacy.html
 ```
 
-## Marketing URL (optional)
+---
 
-```
-https://anaskhedr55.github.io/claudeskills-ios/
-```
+## Price
 
-## Privacy Policy URL (REQUIRED)
+**Free** (the app download is free). Set in App Store Connect → Pricing and Availability → Price → **USD 0 (Free)**.
 
-```
-https://anaskhedr55.github.io/claudeskills-ios/privacy.html
-```
+---
+
+## In-App Purchases (create these BEFORE selecting the build for review)
+
+Create under **App Store Connect → (your app) → Monetization → In-App Purchases / Subscriptions**. The Product IDs MUST match the app exactly:
+
+### 1. Lifetime Access — Non-Consumable
+| Field | Value |
+|-------|-------|
+| Reference Name | Lifetime Access |
+| Product ID | `com.promptspro.lifetime` |
+| Price | **$1.99** (USD Tier 2) |
+| Display Name | Lifetime Access |
+| Description | Pay once. Unlock all prompts forever. |
+
+### 2. Weekly Premium — Auto-Renewable Subscription
+| Field | Value |
+|-------|-------|
+| Subscription Group | `Prompt Mint Premium` (create the group first) |
+| Reference Name | Weekly Premium |
+| Product ID | `com.promptspro.weekly` |
+| Duration | 1 Week |
+| Price | **$0.99 / week** (USD) |
+| Display Name | Weekly Premium |
+| Description | Unlimited access with a flexible weekly subscription. |
+
+Both products need: a localized display name + description, a review screenshot (screenshot the in-app paywall), and the subscription needs the group + the standard subscription terms (the app's paywall already shows the required disclosure and links to Terms & Privacy).
 
 ---
 
@@ -110,80 +142,65 @@ https://anaskhedr55.github.io/claudeskills-ios/privacy.html
 
 ## Age Rating
 
-Answer **No** to every question in the Age Rating questionnaire → result is **4+**.
-
-## Price
-
-**Tier 20** = **$19.99 USD** one-time purchase. Save in App Store Connect → Pricing and Availability.
+Answer **No** to every question → **4+**.
 
 ---
 
-## App Privacy questionnaire (mirror what `PrivacyInfo.xcprivacy` declares)
+## App Privacy questionnaire (mirrors `PrivacyInfo.xcprivacy`)
 
-### Data Used to Track You
-**None**
+- **Data Used to Track You:** None
+- **Data Linked to You:** User ID (Sign in with Apple identifier) — used for App Functionality only, stored in Keychain + private CloudKit. Not used for tracking or advertising.
+- **Data Not Linked to You:** None
+- **Tracking:** No
 
-### Data Linked to You
-- **User ID** — Apple's Sign in with Apple identifier. Used for: **App Functionality** (to maintain the user's signed-in state). Stored in Keychain on device + private CloudKit. Not linked to advertising or third parties.
-
-### Data Not Linked to You
-**None**
-
-### Tracking
-**No, we do not track**
-
----
+> Purchases: payment processing is handled by Apple. Prompt Mint does not collect or receive payment information, so no Purchases data type needs to be declared as collected by the developer.
 
 ## Export Compliance
 
-Question: "Does your app use encryption?"
-Answer: **Yes**, then check the second box: **"Your app uses encryption that is exempt from US export compliance documentation requirements (e.g. only uses standard HTTPS, iCloud, Keychain — all built into iOS/macOS)."**
-
-This applies once and is inherited by every subsequent build.
+"Does your app use encryption?" → **Yes** → check **"…exempt (only standard HTTPS, iCloud, Keychain)."** Applies to every build.
 
 ---
 
-## What's New in This Version (4000 char max — for each version)
-
-For 1.0.0 (first release):
+## What's New (for 1.0.0)
 
 ```
-Welcome to Claude Skills.
+Welcome to Prompt Mint.
 
-• 5,000+ curated prompts for the Claude app
-• Native iPhone, iPad, and Mac layouts
-• iCloud sync for favorites and history
-• Home Screen widgets
-• Sign in with Apple
-• Privacy-first: no tracking, no analytics
+• 5,000+ professional AI prompts across writing, coding, business, marketing, and more
+• Free to try — open your first 3 prompts at no charge
+• Unlock everything: Lifetime Access or flexible Weekly Premium
+• iCloud sync, Home Screen widgets, and Spotlight
+• Sign in with Apple · Privacy-first: no tracking, no analytics
 ```
 
 ---
 
 ## Review-time notes (only if Apple asks)
 
-If the reviewer questions the "Claude" name in the title:
+If the reviewer questions the nominative use of "Claude":
 
-> Claude Skills is an independent app providing prompt templates designed to be used with the official Claude app made by Anthropic PBC. The name uses "Claude" nominatively — to describe interoperability — in the same way "Calculator for Excel" or "Notes for Reminders" use other companies' product names descriptively. Our Terms of Use, Privacy Policy, App Store description, and the app's Welcome screen all explicitly disclaim that Claude Skills is not affiliated with, endorsed by, or sponsored by Anthropic PBC.
+> Prompt Mint is an independent app providing prompt templates designed to be used with the official Claude app by Anthropic PBC. References to "Claude" are nominative (describing interoperability), like "Calculator for Excel." The app name "Prompt Mint" contains no third-party trademark. Terms, Privacy, the App Store description, and the Welcome screen all disclaim any affiliation with Anthropic PBC.
 
-If the reviewer questions the prompt library provenance:
+If the reviewer questions the in-app purchases:
 
-> All 5,581 prompts in the bundled library are original templates written or curated specifically for Claude Skills. No prompts were scraped or copied from any third-party prompt library, website, or commercial pack. We own the rights to all bundled content.
+> Prompt Mint is free to download. Users may open 3 prompts free, then unlock the full library via a one-time Lifetime purchase or an auto-renewable Weekly subscription. The paywall discloses the subscription title, duration, price, auto-renewal terms, and links to our Terms of Use and Privacy Policy. "Restore Purchases" is provided in the paywall and in Settings → Premium.
 
 If the reviewer questions Sign in with Apple as the only sign-in:
 
-> Sign in with Apple is offered as our exclusive sign-in option. Per App Store Guideline 4.8, when offering only one sign-in service, Sign in with Apple is allowed as that sole option. We do not offer any third-party sign-in services that would require us to additionally offer Sign in with Apple.
+> Per Guideline 4.8, when offering a single sign-in service, Sign in with Apple is permitted as that sole option. We offer no third-party sign-in.
 
 ---
 
 ## Final pre-submission checklist
 
-- [ ] Set price to Tier 20 ($19.99) in Pricing and Availability
+- [ ] Sign the **Paid Applications Agreement** (App Store Connect → Business) and add banking/tax — required before IAPs work
+- [ ] Set price to **Free** (Pricing and Availability)
+- [ ] Create the 2 IAP products above (exact Product IDs)
+- [ ] Add the paywall screenshot to each IAP for review
 - [ ] Fill all metadata fields above
-- [ ] Upload 5+ screenshots for iPhone 6.9" (from `screenshots/appstore-iphone-6.9/`)
-- [ ] Upload 5+ screenshots for iPad 13" (from `screenshots/appstore-ipad-13/`)
-- [ ] Pick "Build 2 (1.0.0)" as the build for this version
-- [ ] Answer App Privacy questionnaire (see above)
-- [ ] Answer Export Compliance (see above)
-- [ ] Pick Age Rating: 4+
-- [ ] Tap **Add for Review** → **Submit for Review**
+- [ ] Upload 5+ screenshots for iPhone 6.9" and iPad 13" (regenerate with the new Prompt Mint UI / paywall)
+- [ ] Pick **Build 14 (1.0.0)** once it finishes processing
+- [ ] In the version page, attach the two IAPs to this version (first submission only)
+- [ ] Answer App Privacy + Export Compliance + Age Rating (4+)
+- [ ] **Add for Review → Submit for Review** (only when you're ready)
+```

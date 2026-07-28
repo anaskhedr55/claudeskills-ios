@@ -4,7 +4,7 @@ import AuthenticationServices
 // MARK: - WelcomeView
 //
 // Single-screen auth gate shown on first launch and any subsequent launch
-// where `hasSeenWelcomeV2 == false`. Strict Apple HIG: centered hero,
+// where `hasSeenWelcomeV3 == false`. Strict Apple HIG: centered hero,
 // quiet typography, two CTAs + a soft skip, small legal footer with
 // linked Terms / Privacy.
 
@@ -15,7 +15,7 @@ struct WelcomeView: View {
     @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String  = ""
     @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String = ""
     @AppStorage(AppStorageKey.signedInUserID)    private var signedInUserID: String    = ""
-    @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2 = false
+    @AppStorage(AppStorageKey.hasSeenWelcomeV3)  private var hasSeenWelcomeV3 = false
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.horizontalSizeClass) private var hSizeClass
@@ -52,25 +52,26 @@ struct WelcomeView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                Spacer(minLength: 24)
+                Spacer(minLength: 32)
 
                 hero
-                    .padding(.bottom, 36)
+                    .padding(.bottom, 32)
 
                 titleBlock
-                    .padding(.bottom, 40)
+                    .padding(.bottom, 36)
 
                 Spacer(minLength: 8)
 
                 ctaStack
-                    .padding(.bottom, 18)
+                    .padding(.bottom, 14)
 
                 legalFooter
-                    .padding(.bottom, 8)
+                    .padding(.bottom, 4)
             }
             .frame(maxWidth: maxContentWidth)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 28)
+            .safeAreaPadding(.top, 12)
         }
     }
 
@@ -96,15 +97,10 @@ struct WelcomeView: View {
                         )
                 )
 
-            Image(systemName: "sparkles")
-                .font(.system(size: 52, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
+            Image("BrandLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 78, height: 78)
         }
         .accessibilityHidden(true)
     }
@@ -117,11 +113,11 @@ struct WelcomeView: View {
                 .font(.system(.title, design: .default, weight: .semibold))
                 .foregroundStyle(.secondary)
 
-            Text("Claude Skills")
+            Text("Prompt Mint")
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(.primary)
 
-            Text("Discover, save, and use powerful Claude workflows.")
+            Text("Discover thousands of high-quality AI prompts for writing, coding, business, marketing, productivity, design, education, and more.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -129,7 +125,7 @@ struct WelcomeView: View {
                 .padding(.horizontal, 12)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Welcome to Claude Skills. Discover, save, and use powerful Claude workflows.")
+        .accessibilityLabel("Welcome to Prompt Mint. Discover thousands of high-quality AI prompts for writing, coding, business, marketing, productivity, design, education, and more.")
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -155,7 +151,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.secondary)
                 .frame(height: 38)
                 .padding(.top, 4)
-                .accessibilityHint("Use Claude Skills without an account")
+                .accessibilityHint("Use Prompt Mint without an account")
         }
     }
 
@@ -175,7 +171,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel("Claude Skills is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
+                .accessibilityLabel("Prompt Mint is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
 
             // Terms / Privacy links — open externally in Safari
             Text(try! AttributedString(
@@ -217,7 +213,7 @@ struct WelcomeView: View {
     }
 
     private func finish() {
-        hasSeenWelcomeV2 = true
+        hasSeenWelcomeV3 = true
         onFinish()
     }
 }

@@ -88,7 +88,7 @@ struct ClaudeSkillsApp: App {
 
             // Help menu link
             CommandGroup(replacing: .help) {
-                Link("Claude Skills Help", destination: AppLinks.helpCenter)
+                Link("Prompt Mint Help", destination: AppLinks.helpCenter)
                 Link("Privacy Policy",     destination: AppLinks.privacyPolicy)
                 Link("Terms of Use",       destination: AppLinks.termsOfUse)
                 Link("Report a Bug",       destination: AppLinks.githubIssues)

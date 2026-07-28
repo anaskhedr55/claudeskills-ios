@@ -1,4 +1,4 @@
-# Claude Skills — iOS App
+# Prompt Mint — iOS App
 
 Offline iOS app with 5,500+ ready-to-use prompts ("skills") for Claude AI. Users browse by category, search, copy prompts, open directly in the Claude app, and save favorites.
 

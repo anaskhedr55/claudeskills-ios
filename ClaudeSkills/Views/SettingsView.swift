@@ -5,24 +5,42 @@ import UIKit
 struct SettingsView: View {
 
     @AppStorage(AppStorageKey.appearance)        private var appearanceRaw: String      = AppearanceMode.defaultRaw
+    @AppStorage(AppStorageKey.appLanguage)       private var languageRaw: String         = AppLanguage.defaultRaw
     @AppStorage(AppStorageKey.signedInUserID)    private var signedInUserID: String     = ""
     @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String   = ""
     @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String  = ""
-    @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2: Bool     = false
+    @AppStorage(AppStorageKey.hasSeenWelcomeV3)  private var hasSeenWelcomeV3: Bool     = false
+    @AppStorage(AppStorageKey.hasSeenOnboardingV1) private var hasSeenOnboardingV1: Bool = false
     @AppStorage(AppStorageKey.didIndexFullCorpus) private var didIndexFullCorpus: Bool  = false
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(StoreManager.self) private var iap
     @Query private var favorites: [Favorite]
     @Query private var usages: [SkillUsage]
 
     @State private var showSignOutConfirm = false
     @State private var showDeleteAccountConfirm = false
     @State private var showContactSheet = false
+    @State private var showLanguageRestartAlert = false
+    @State private var showPaywall = false
 
     private var appearance: Binding<AppearanceMode> {
         Binding(
             get: { AppearanceMode(rawValue: appearanceRaw) ?? .dark },
             set: { appearanceRaw = $0.rawValue }
+        )
+    }
+
+    private var language: Binding<AppLanguage> {
+        Binding(
+            get: { AppLanguage(rawValue: languageRaw) ?? .system },
+            set: { newValue in
+                let old = AppLanguage(rawValue: languageRaw) ?? .system
+                guard old != newValue else { return }
+                languageRaw = newValue.rawValue
+                applyLanguageOverride(newValue)
+                showLanguageRestartAlert = true
+            }
         )
     }
 
@@ -38,7 +56,10 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 accountSection
+                premiumSection
                 appearanceSection
+                languageSection
+                feedbackSection
                 aboutSection
                 legalSection
                 supportSection
@@ -53,7 +74,7 @@ struct SettingsView: View {
             .frame(maxWidth: 800)
             .frame(maxWidth: .infinity)
             .confirmationDialog(
-                "Sign out of Claude Skills?",
+                "Sign out of Prompt Mint?",
                 isPresented: $showSignOutConfirm,
                 titleVisibility: .visible
             ) {
@@ -70,11 +91,61 @@ struct SettingsView: View {
             } message: {
                 Text("This permanently removes your favorites and history from this device and iCloud. This action cannot be undone.")
             }
+            .alert("Restart required", isPresented: $showLanguageRestartAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Quit and reopen Prompt Mint to apply the new language.")
+            }
             .sheet(isPresented: $showContactSheet) {
                 ContactSupportSheet()
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
+        }
+    }
+
+    // MARK: - Premium
+
+    @ViewBuilder
+    private var premiumSection: some View {
+        Section("Premium") {
+            if iap.isPremium {
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.body)
+                        .frame(width: 26, height: 26)
+                        .foregroundStyle(Color.brandAccent)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Premium unlocked")
+                            .foregroundStyle(.primary)
+                        Text("You have full access to all prompts.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Premium unlocked. You have full access to all prompts.")
+            } else {
+                Button {
+                    showPaywall = true
+                } label: {
+                    SettingsRow(icon: "crown.fill", title: "Upgrade to Premium")
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens the upgrade options")
+            }
+
+            Button {
+                Task { await iap.restorePurchases() }
+            } label: {
+                SettingsRow(icon: "arrow.clockwise", title: "Restore Purchases")
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Restores a previous Lifetime or subscription purchase")
         }
     }
 
@@ -110,22 +181,14 @@ struct SettingsView: View {
                 if !signedInUserEmail.isEmpty {
                     Text(signedInUserEmail)
                         .font(.subheadline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.secondary)
                 }
-                HStack(spacing: 4) {
-                    Image(systemName: "icloud.fill")
-                        .font(.caption2)
-                    Text("iCloud sync active")
-                        .font(.caption)
-                }
-                .foregroundStyle(Color.brandAccent)
-                .padding(.top, 2)
             }
             Spacer(minLength: 0)
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Signed in as \(signedInUserName.isEmpty ? "Apple user" : signedInUserName). iCloud sync active.")
+        .accessibilityLabel("Signed in as \(signedInUserName.isEmpty ? "Apple user" : signedInUserName).")
     }
 
     private var signedOutProfileRow: some View {
@@ -144,15 +207,12 @@ struct SettingsView: View {
                 Text("Not signed in")
                     .font(.headline)
                     .foregroundStyle(.primary)
-                Text("Local-only mode")
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
             }
             Spacer(minLength: 0)
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Not signed in. Local-only mode.")
+        .accessibilityLabel("Not signed in.")
     }
 
     // MARK: - Appearance
@@ -178,6 +238,42 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - Language
+
+    private var languageSection: some View {
+        Section("Language") {
+            HStack {
+                SettingsRow(icon: "globe", title: "App Language")
+                Spacer()
+                Picker("", selection: language) {
+                    ForEach(AppLanguage.allCases) { lang in
+                        Text(lang.label).tag(lang)
+                    }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .tint(Color.brandAccent)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("App Language")
+            .accessibilityValue(language.wrappedValue.label)
+        }
+    }
+
+    // MARK: - Feedback (Rate App)
+
+    private var feedbackSection: some View {
+        Section("Feedback") {
+            Button {
+                ReviewPrompter.requestRatingNow()
+            } label: {
+                SettingsRow(icon: "star", title: "Rate Prompt Mint", trailingExternal: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the rating prompt or the App Store page")
+        }
+    }
+
     // MARK: - About
 
     private var aboutSection: some View {
@@ -185,7 +281,7 @@ struct SettingsView: View {
             NavigationLink {
                 AboutView()
             } label: {
-                SettingsRow(icon: "info.circle", title: "About Claude Skills")
+                SettingsRow(icon: "info.circle", title: "About Prompt Mint")
             }
         }
     }
@@ -230,7 +326,7 @@ struct SettingsView: View {
                 SettingsRow(icon: "safari", title: "Website", trailingExternal: true)
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Opens the Claude Skills website")
+            .accessibilityHint("Opens the Prompt Mint website")
         }
     }
 
@@ -247,11 +343,11 @@ struct SettingsView: View {
             .accessibilityLabel("App version \(appVersion)")
 
             LabeledContent("Made by") {
-                Text("Claude Skills")
+                Text("Prompt Mint")
                     .foregroundStyle(.primary)
             }
         } footer: {
-            Text("Claude Skills is an independent app. Not affiliated with, endorsed by, or sponsored by Anthropic.")
+            Text("Prompt Mint is an independent app. Not affiliated with, endorsed by, or sponsored by Anthropic.")
                 .font(.footnote)
         }
     }
@@ -296,6 +392,20 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - Language override
+
+    /// Writes the chosen language into `AppleLanguages` so iOS's
+    /// localization machinery picks it up on next launch. `nil` removes
+    /// the override and falls back to the user's system preferences.
+    private func applyLanguageOverride(_ lang: AppLanguage) {
+        let defaults = UserDefaults.standard
+        if let code = lang.localeCode {
+            defaults.set([code], forKey: "AppleLanguages")
+        } else {
+            defaults.removeObject(forKey: "AppleLanguages")
+        }
+    }
+
     // MARK: - Sign out / Delete
 
     private func signOut() {
@@ -303,6 +413,11 @@ struct SettingsView: View {
         signedInUserID = ""
         signedInUserName = ""
         signedInUserEmail = ""
+        // Bounce the user back to the Welcome screen so the next step is
+        // an explicit sign-in or "Continue without signing in" — matches
+        // the behavior of most iOS apps with optional accounts. Onboarding
+        // stays completed since the user has already seen those three pages.
+        hasSeenWelcomeV3 = false
     }
 
     /// Permanent account deletion — Apple Guideline 5.1.1(v).
@@ -323,7 +438,8 @@ struct SettingsView: View {
         signedInUserEmail = ""
 
         // 3. Reset onboarding so the next launch shows Welcome
-        hasSeenWelcomeV2 = false
+        hasSeenWelcomeV3 = false
+        hasSeenOnboardingV1 = false
 
         // 4. Force a fresh Spotlight reindex on next launch
         didIndexFullCorpus = false
@@ -340,7 +456,7 @@ struct SettingsView: View {
 
 private struct SettingsRow: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     var tint: Color = .brandAccent
     var titleColor: Color = .primary
     var trailingExternal: Bool = false
@@ -379,7 +495,7 @@ private struct AboutView: View {
                 hero
                     .padding(.top, 8)
 
-                paragraph("Claude Skills is a curated library of more than five thousand ready-to-use AI prompts and workflows, designed for the way you actually work.")
+                paragraph("Prompt Mint is a curated library of more than five thousand ready-to-use AI prompts and workflows, designed for the way you actually work.")
 
                 paragraph("Every prompt is hand-organized into thirty-five categories — Writing, Coding, Marketing, Productivity, Design, and many more — and surfaced through editorial collections like Editor's Picks, Trending, Productivity, Coding, and Content Creation.")
 
@@ -393,7 +509,7 @@ private struct AboutView: View {
                 bullet("Sync favorites and history privately through iCloud across all your devices.")
 
                 sectionTitle("Privacy first")
-                paragraph("Your account and favorites live in your private iCloud database. Claude Skills makes no server-side requests of its own. Read the full Privacy Policy in Settings → Legal.")
+                paragraph("Your account and favorites live in your private iCloud database. Prompt Mint makes no server-side requests of its own. Read the full Privacy Policy in Settings → Legal.")
             }
             .padding(20)
             .frame(maxWidth: 720)
@@ -411,13 +527,14 @@ private struct AboutView: View {
                 Circle()
                     .fill(Color.brandAccent.opacity(0.18))
                     .frame(width: 96, height: 96)
-                Image(systemName: "sparkles")
-                    .font(.system(size: 44, weight: .semibold))
-                    .foregroundStyle(Color.brandAccent)
+                Image("BrandLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
             }
             .accessibilityHidden(true)
 
-            Text("Claude Skills")
+            Text("Prompt Mint")
                 .font(.title.bold())
 
             Text("The premium prompt library for Claude")
@@ -498,7 +615,7 @@ private struct ContactSupportSheet: View {
                         SettingsRow(icon: "questionmark.circle", title: "Help Center", trailingExternal: true)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint("Opens the Claude Skills help center")
+                    .accessibilityHint("Opens the Prompt Mint help center")
 
                     Button {
                         UIApplication.shared.open(AppLinks.releaseNotes)

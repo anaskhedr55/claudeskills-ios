@@ -7,6 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		037A6D5DB206041EA11A734F /* skills.json in Resources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000E /* skills.json */; };
+		0C828B27C84740BE4A542A95 /* MacWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 503575A401A8112442F596EB /* MacWelcomeView.swift */; };
+		142F2F7884E805CBFE56D112 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 998AA3C1F04C8EF2815256E3 /* StoreManager.swift */; };
+		1A4B7FB4329CBBBD7C99D89C /* MacSkillDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 891512AF45DDED19008C94B2 /* MacSkillDetailView.swift */; };
+		22129430A6F34A4AD1C69402 /* SkillUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000013 /* SkillUsage.swift */; };
+		343D08B0FF893FDECC4A285C /* MacRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713E56014CC361F683711161 /* MacRootView.swift */; };
+		36CC370EBC29E5F5BE711EB7 /* MacSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60342BFC638F4D961BF4CCD /* MacSearchView.swift */; };
+		39E0B80FE596698725FEE754 /* ClaudeSkillsMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0888397715A36FAB724775E9 /* ClaudeSkillsMacApp.swift */; };
+		40C6D688E635EA9F53FA0593 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000030 /* AppLinks.swift */; };
+		4231B262F455A5BC0CC7B31A /* MacCategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 867F4091DEB0852DB0EC6A4A /* MacCategoriesView.swift */; };
+		4BEAB8D34BF67C7AD3AA6906 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2D17928846E59F0FEDB5514 /* Assets.xcassets */; };
+		5DA63129D06FC53581149050 /* MacLegalDocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4305683A73C92A730379ACCB /* MacLegalDocumentView.swift */; };
+		5F185A1FF6A15E16F88F5FDE /* MacCuratedFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581EAD033DA8A761AF94BBF8 /* MacCuratedFeed.swift */; };
+		6AFF8037B804E29DD844B0E6 /* SkillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000006 /* SkillStore.swift */; };
+		6BC86C09CFC52FA0066B9B7C /* MacFavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36967EC705BF3AAA32555BD4 /* MacFavoritesView.swift */; };
+		6F9A4713B757BEACEBE824D2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */; };
+		7357A4102D64AE8355FCD5BA /* MacSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37276DE135D63ADB944C8BC9 /* MacSettingsView.swift */; };
+		7B7BCBFA0E299F02BFCA7AF1 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000016 /* KeychainStore.swift */; };
+		7FD448B01ED0DC5D05534F69 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4083DF33DA02BA35FA7BC997 /* PrivacyInfo.xcprivacy */; };
+		80EAF3C26E01052E07EE97A9 /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000017 /* AccountStore.swift */; };
 		8A0000000000000000000002 /* ClaudeSkillsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000002 /* ClaudeSkillsApp.swift */; };
 		8A0000000000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000003 /* ContentView.swift */; };
 		8A0000000000000000000004 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000004 /* Skill.swift */; };
@@ -37,23 +57,35 @@
 		8A000000000000000000001E /* AppGroupSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001E /* AppGroupSnapshot.swift */; };
 		8A000000000000000000002F /* ReviewPrompter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000002F /* ReviewPrompter.swift */; };
 		8A0000000000000000000030 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000030 /* AppLinks.swift */; };
-		8A0000000000000000000040 /* ClaudeSkillsWidget.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000040 /* ClaudeSkillsWidget.swift */; };
-		8A0000000000000000000041 /* RecentlyUsedWidget.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000041 /* RecentlyUsedWidget.swift */; };
-		8A0000000000000000000042 /* FeaturedSkillWidget.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000042 /* FeaturedSkillWidget.swift */; };
-		8A0000000000000000000043 /* Skill.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000004 /* Skill.swift */; };
-		8A0000000000000000000044 /* Favorite.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000005 /* Favorite.swift */; };
-		8A0000000000000000000045 /* SkillUsage.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000013 /* SkillUsage.swift */; };
-		8A0000000000000000000046 /* AppearanceMode.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000F /* AppearanceMode.swift */; };
-		8A0000000000000000000047 /* AppLinks.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000030 /* AppLinks.swift */; };
-		8A0000000000000000000048 /* AppGroupSnapshot.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001E /* AppGroupSnapshot.swift */; };
-		8A0000000000000000000049 /* SkillStore.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000006 /* SkillStore.swift */; };
-		8A000000000000000000004A /* CuratedFeed.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000015 /* CuratedFeed.swift */; };
-		8A000000000000000000004B /* SkillEntity.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001B /* SkillEntity.swift */; };
-		8A000000000000000000004C /* CopyPromptIntent.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001D /* CopyPromptIntent.swift */; };
-		8A000000000000000000004D /* OpenSkillIntent.swift in Sources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001C /* OpenSkillIntent.swift */; };
-		8A000000000000000000004E /* Assets.xcassets in Resources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000D /* Assets.xcassets */; };
-		8A000000000000000000004F /* skills.json in Resources (widget) */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000E /* skills.json */; };
+		8A0000000000000000000040 /* ClaudeSkillsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000040 /* ClaudeSkillsWidget.swift */; };
+		8A0000000000000000000041 /* RecentlyUsedWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000041 /* RecentlyUsedWidget.swift */; };
+		8A0000000000000000000042 /* FeaturedSkillWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000042 /* FeaturedSkillWidget.swift */; };
+		8A0000000000000000000043 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000004 /* Skill.swift */; };
+		8A0000000000000000000044 /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000005 /* Favorite.swift */; };
+		8A0000000000000000000045 /* SkillUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000013 /* SkillUsage.swift */; };
+		8A0000000000000000000046 /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000F /* AppearanceMode.swift */; };
+		8A0000000000000000000047 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000030 /* AppLinks.swift */; };
+		8A0000000000000000000048 /* AppGroupSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001E /* AppGroupSnapshot.swift */; };
+		8A0000000000000000000049 /* SkillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000006 /* SkillStore.swift */; };
+		8A000000000000000000004A /* CuratedFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000015 /* CuratedFeed.swift */; };
+		8A000000000000000000004B /* SkillEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001B /* SkillEntity.swift */; };
+		8A000000000000000000004C /* CopyPromptIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001D /* CopyPromptIntent.swift */; };
+		8A000000000000000000004D /* OpenSkillIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000001C /* OpenSkillIntent.swift */; };
+		8A000000000000000000004E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000D /* Assets.xcassets */; };
+		8A000000000000000000004F /* skills.json in Resources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000E /* skills.json */; };
 		8A0000000000000000000050 /* ClaudeSkillsWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000099 /* ClaudeSkillsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8A0000000000000000000061 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000061 /* Localizable.xcstrings */; };
+		8A0000000000000000000070 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000070 /* OnboardingView.swift */; };
+		9076BE79D4E80060077366E0 /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000F /* AppearanceMode.swift */; };
+		9AE74B24B505A3F0945EE3B1 /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000005 /* Favorite.swift */; };
+		9EA0DC0615D96EC3ECDB5974 /* MacClaudeLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58497242A55833E04A0BA628 /* MacClaudeLauncher.swift */; };
+		A103CD98CEF64B14EC4BC979 /* MacHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B947CF554F32700EB474442B /* MacHomeView.swift */; };
+		AC70B48970B230DA391AE4DF /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC745C394DC63A896F26BCA /* PaywallView.swift */; };
+		B753EF978B6BAE17F69E9646 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */; };
+		E5EC54CBFF3CB7E060A16568 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC25D1D3F9050550FC1B12D /* StoreManager.swift */; };
+		EA3DDD296C8D3E73727DC264 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000004 /* Skill.swift */; };
+		ECC9430BFCD0672C53BAE01D /* MacPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB8D1298AD5ABE81DD817B4 /* MacPaywallView.swift */; };
+		FBB3BE687BBCB3E4FE5DFB0E /* MacSkillActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF472A4C4EB51283F2EA03F8 /* MacSkillActions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +114,19 @@
 
 /* Begin PBXFileReference section */
 		07F5580E2FC2A69E00420C5E /* ClaudeSkills.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClaudeSkills.entitlements; sourceTree = "<group>"; };
+		0888397715A36FAB724775E9 /* ClaudeSkillsMacApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClaudeSkillsMacApp.swift; sourceTree = "<group>"; };
+		0C4C6C78B9993D6FD83FB682 /* ClaudeSkillsMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ClaudeSkillsMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2BC745C394DC63A896F26BCA /* PaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		36967EC705BF3AAA32555BD4 /* MacFavoritesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacFavoritesView.swift; sourceTree = "<group>"; };
+		37276DE135D63ADB944C8BC9 /* MacSettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacSettingsView.swift; sourceTree = "<group>"; };
+		4083DF33DA02BA35FA7BC997 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4305683A73C92A730379ACCB /* MacLegalDocumentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacLegalDocumentView.swift; sourceTree = "<group>"; };
+		460AE02C0FA2AB05CE23EB01 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		503575A401A8112442F596EB /* MacWelcomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacWelcomeView.swift; sourceTree = "<group>"; };
+		581EAD033DA8A761AF94BBF8 /* MacCuratedFeed.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacCuratedFeed.swift; sourceTree = "<group>"; };
+		58497242A55833E04A0BA628 /* MacClaudeLauncher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacClaudeLauncher.swift; sourceTree = "<group>"; };
+		6EC25D1D3F9050550FC1B12D /* StoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
+		713E56014CC361F683711161 /* MacRootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacRootView.swift; sourceTree = "<group>"; };
 		7A0000000000000000000001 /* ClaudeSkills.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeSkills.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A0000000000000000000002 /* ClaudeSkillsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeSkillsApp.swift; sourceTree = "<group>"; };
 		7A0000000000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -117,12 +162,32 @@
 		7A0000000000000000000040 /* ClaudeSkillsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeSkillsWidget.swift; sourceTree = "<group>"; };
 		7A0000000000000000000041 /* RecentlyUsedWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyUsedWidget.swift; sourceTree = "<group>"; };
 		7A0000000000000000000042 /* FeaturedSkillWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturedSkillWidget.swift; sourceTree = "<group>"; };
-		7A0000000000000000000043 /* Info.plist (widget) */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7A0000000000000000000043 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7A0000000000000000000044 /* ClaudeSkillsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClaudeSkillsWidget.entitlements; sourceTree = "<group>"; };
+		7A0000000000000000000061 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		7A0000000000000000000070 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		7A0000000000000000000099 /* ClaudeSkillsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeSkillsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		867F4091DEB0852DB0EC6A4A /* MacCategoriesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacCategoriesView.swift; sourceTree = "<group>"; };
+		891512AF45DDED19008C94B2 /* MacSkillDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacSkillDetailView.swift; sourceTree = "<group>"; };
+		998AA3C1F04C8EF2815256E3 /* StoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
+		A2D17928846E59F0FEDB5514 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B947CF554F32700EB474442B /* MacHomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacHomeView.swift; sourceTree = "<group>"; };
+		BCB8D1298AD5ABE81DD817B4 /* MacPaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacPaywallView.swift; sourceTree = "<group>"; };
+		BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		C60342BFC638F4D961BF4CCD /* MacSearchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacSearchView.swift; sourceTree = "<group>"; };
+		E17F4B51E7E21AFAB9901391 /* Products.storekit */ = {isa = PBXFileReference; includeInIndex = 1; path = Products.storekit; sourceTree = "<group>"; };
+		F58552269894347752F7C368 /* ClaudeSkillsMac.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ClaudeSkillsMac.entitlements; sourceTree = "<group>"; };
+		FF472A4C4EB51283F2EA03F8 /* MacSkillActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacSkillActions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1D99F8CCA78EA82ABF7EC384 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4A0000000000000000000003 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -130,7 +195,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4A0000000000000000000005 /* Frameworks (widget) */ = {
+		4A0000000000000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -146,6 +211,8 @@
 				2A0000000000000000000002 /* ClaudeSkills */,
 				2A000000000000000000000C /* ClaudeSkillsWidget */,
 				2A0000000000000000000007 /* Products */,
+				866783F46A3F2D20F013C6AA /* ClaudeSkillsMac */,
+				BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */,
 			);
 			sourceTree = "<group>";
 		};
@@ -162,7 +229,9 @@
 				7A000000000000000000000D /* Assets.xcassets */,
 				7A000000000000000000000C /* Info.plist */,
 				7A0000000000000000000018 /* PrivacyInfo.xcprivacy */,
+				7A0000000000000000000061 /* Localizable.xcstrings */,
 				7A000000000000000000000E /* skills.json */,
+				E17F4B51E7E21AFAB9901391 /* Products.storekit */,
 			);
 			path = ClaudeSkills;
 			sourceTree = "<group>";
@@ -196,24 +265,16 @@
 				7A000000000000000000002F /* ReviewPrompter.swift */,
 				7A0000000000000000000006 /* SkillStore.swift */,
 				7A000000000000000000001A /* SpotlightIndexer.swift */,
+				998AA3C1F04C8EF2815256E3 /* StoreManager.swift */,
 			);
 			path = Services;
-			sourceTree = "<group>";
-		};
-		2A000000000000000000000B /* Intents */ = {
-			isa = PBXGroup;
-			children = (
-				7A000000000000000000001D /* CopyPromptIntent.swift */,
-				7A000000000000000000001C /* OpenSkillIntent.swift */,
-				7A000000000000000000001B /* SkillEntity.swift */,
-			);
-			path = Intents;
 			sourceTree = "<group>";
 		};
 		2A0000000000000000000006 /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				2A0000000000000000000009 /* Components */,
+				2A000000000000000000000D /* Onboarding */,
 				2A000000000000000000000A /* Welcome */,
 				7A0000000000000000000007 /* CategoriesView.swift */,
 				7A0000000000000000000008 /* CategoryDetailView.swift */,
@@ -231,6 +292,7 @@
 			children = (
 				7A0000000000000000000001 /* ClaudeSkills.app */,
 				7A0000000000000000000099 /* ClaudeSkillsWidget.appex */,
+				0C4C6C78B9993D6FD83FB682 /* ClaudeSkillsMac.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -249,6 +311,7 @@
 			children = (
 				7A0000000000000000000019 /* LegalDocumentView.swift */,
 				7A0000000000000000000014 /* SkillCards.swift */,
+				2BC745C394DC63A896F26BCA /* PaywallView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -261,16 +324,88 @@
 			path = Welcome;
 			sourceTree = "<group>";
 		};
+		2A000000000000000000000B /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				7A000000000000000000001D /* CopyPromptIntent.swift */,
+				7A000000000000000000001C /* OpenSkillIntent.swift */,
+				7A000000000000000000001B /* SkillEntity.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		2A000000000000000000000C /* ClaudeSkillsWidget */ = {
 			isa = PBXGroup;
 			children = (
 				7A0000000000000000000044 /* ClaudeSkillsWidget.entitlements */,
 				7A0000000000000000000040 /* ClaudeSkillsWidget.swift */,
 				7A0000000000000000000042 /* FeaturedSkillWidget.swift */,
-				7A0000000000000000000043 /* Info.plist (widget) */,
+				7A0000000000000000000043 /* Info.plist */,
 				7A0000000000000000000041 /* RecentlyUsedWidget.swift */,
 			);
 			path = ClaudeSkillsWidget;
+			sourceTree = "<group>";
+		};
+		2A000000000000000000000D /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				7A0000000000000000000070 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		866783F46A3F2D20F013C6AA /* ClaudeSkillsMac */ = {
+			isa = PBXGroup;
+			children = (
+				A789E53BE1725A27D77B544C /* App */,
+				94860307EB911B2A6ED2162F /* Services */,
+				CF47281D792E9C6815DAF7A7 /* Views */,
+				F58552269894347752F7C368 /* ClaudeSkillsMac.entitlements */,
+				460AE02C0FA2AB05CE23EB01 /* Info.plist */,
+				4083DF33DA02BA35FA7BC997 /* PrivacyInfo.xcprivacy */,
+				A2D17928846E59F0FEDB5514 /* Assets.xcassets */,
+			);
+			name = ClaudeSkillsMac;
+			path = ClaudeSkillsMac;
+			sourceTree = "<group>";
+		};
+		94860307EB911B2A6ED2162F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				58497242A55833E04A0BA628 /* MacClaudeLauncher.swift */,
+				581EAD033DA8A761AF94BBF8 /* MacCuratedFeed.swift */,
+				FF472A4C4EB51283F2EA03F8 /* MacSkillActions.swift */,
+				6EC25D1D3F9050550FC1B12D /* StoreManager.swift */,
+			);
+			name = Services;
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A789E53BE1725A27D77B544C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0888397715A36FAB724775E9 /* ClaudeSkillsMacApp.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		CF47281D792E9C6815DAF7A7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				867F4091DEB0852DB0EC6A4A /* MacCategoriesView.swift */,
+				36967EC705BF3AAA32555BD4 /* MacFavoritesView.swift */,
+				B947CF554F32700EB474442B /* MacHomeView.swift */,
+				4305683A73C92A730379ACCB /* MacLegalDocumentView.swift */,
+				BCB8D1298AD5ABE81DD817B4 /* MacPaywallView.swift */,
+				713E56014CC361F683711161 /* MacRootView.swift */,
+				C60342BFC638F4D961BF4CCD /* MacSearchView.swift */,
+				37276DE135D63ADB944C8BC9 /* MacSettingsView.swift */,
+				891512AF45DDED19008C94B2 /* MacSkillDetailView.swift */,
+				503575A401A8112442F596EB /* MacWelcomeView.swift */,
+			);
+			name = Views;
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -300,7 +435,7 @@
 			buildConfigurationList = 5A0000000000000000000003 /* Build configuration list for PBXNativeTarget "ClaudeSkillsWidgetExtension" */;
 			buildPhases = (
 				4A0000000000000000000004 /* Sources */,
-				4A0000000000000000000005 /* Frameworks (widget) */,
+				4A0000000000000000000005 /* Frameworks */,
 				4A0000000000000000000006 /* Resources */,
 			);
 			buildRules = (
@@ -311,6 +446,23 @@
 			productName = ClaudeSkillsWidget;
 			productReference = 7A0000000000000000000099 /* ClaudeSkillsWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		A24E1BB51AC3CDE9F1F41FC5 /* ClaudeSkillsMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 462A6CEE4F134C9E91774E90 /* Build configuration list for PBXNativeTarget "ClaudeSkillsMac" */;
+			buildPhases = (
+				6A48CD18D1536E3921F5E961 /* Sources */,
+				C709300D64BF706D8A804638 /* Resources */,
+				1D99F8CCA78EA82ABF7EC384 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClaudeSkillsMac;
+			productName = ClaudeSkillsMac;
+			productReference = 0C4C6C78B9993D6FD83FB682 /* ClaudeSkillsMac.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -328,6 +480,9 @@
 					3A0000000000000000000002 = {
 						CreatedOnToolsVersion = 16.0;
 					};
+					A24E1BB51AC3CDE9F1F41FC5 = {
+						CreatedOnToolsVersion = 16.0;
+					};
 				};
 			};
 			buildConfigurationList = 5A0000000000000000000001 /* Build configuration list for PBXProject "ClaudeSkills" */;
@@ -336,6 +491,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ar,
 				Base,
 			);
 			mainGroup = 2A0000000000000000000001;
@@ -345,6 +501,7 @@
 			targets = (
 				3A0000000000000000000001 /* ClaudeSkills */,
 				3A0000000000000000000002 /* ClaudeSkillsWidgetExtension */,
+				A24E1BB51AC3CDE9F1F41FC5 /* ClaudeSkillsMac */,
 			);
 		};
 /* End PBXProject section */
@@ -356,7 +513,9 @@
 			files = (
 				8A000000000000000000000D /* Assets.xcassets in Resources */,
 				8A0000000000000000000018 /* PrivacyInfo.xcprivacy in Resources */,
+				8A0000000000000000000061 /* Localizable.xcstrings in Resources */,
 				8A000000000000000000000E /* skills.json in Resources */,
+				B753EF978B6BAE17F69E9646 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -364,8 +523,19 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8A000000000000000000004E /* Assets.xcassets in Resources (widget) */,
-				8A000000000000000000004F /* skills.json in Resources (widget) */,
+				8A000000000000000000004E /* Assets.xcassets in Resources */,
+				8A000000000000000000004F /* skills.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C709300D64BF706D8A804638 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BEAB8D34BF67C7AD3AA6906 /* Assets.xcassets in Resources */,
+				037A6D5DB206041EA11A734F /* skills.json in Resources */,
+				7FD448B01ED0DC5D05534F69 /* PrivacyInfo.xcprivacy in Resources */,
+				6F9A4713B757BEACEBE824D2 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -389,6 +559,7 @@
 				8A000000000000000000000F /* AppearanceMode.swift in Sources */,
 				8A0000000000000000000010 /* SettingsView.swift in Sources */,
 				8A0000000000000000000011 /* WelcomeView.swift in Sources */,
+				8A0000000000000000000070 /* OnboardingView.swift in Sources */,
 				8A0000000000000000000019 /* LegalDocumentView.swift in Sources */,
 				8A0000000000000000000012 /* HomeView.swift in Sources */,
 				8A0000000000000000000013 /* SkillUsage.swift in Sources */,
@@ -403,6 +574,8 @@
 				8A000000000000000000001E /* AppGroupSnapshot.swift in Sources */,
 				8A000000000000000000002F /* ReviewPrompter.swift in Sources */,
 				8A0000000000000000000030 /* AppLinks.swift in Sources */,
+				142F2F7884E805CBFE56D112 /* StoreManager.swift in Sources */,
+				AC70B48970B230DA391AE4DF /* PaywallView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -410,20 +583,50 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8A0000000000000000000040 /* ClaudeSkillsWidget.swift in Sources (widget) */,
-				8A0000000000000000000041 /* RecentlyUsedWidget.swift in Sources (widget) */,
-				8A0000000000000000000042 /* FeaturedSkillWidget.swift in Sources (widget) */,
-				8A0000000000000000000043 /* Skill.swift in Sources (widget) */,
-				8A0000000000000000000044 /* Favorite.swift in Sources (widget) */,
-				8A0000000000000000000045 /* SkillUsage.swift in Sources (widget) */,
-				8A0000000000000000000046 /* AppearanceMode.swift in Sources (widget) */,
-				8A0000000000000000000047 /* AppLinks.swift in Sources (widget) */,
-				8A0000000000000000000048 /* AppGroupSnapshot.swift in Sources (widget) */,
-				8A0000000000000000000049 /* SkillStore.swift in Sources (widget) */,
-				8A000000000000000000004A /* CuratedFeed.swift in Sources (widget) */,
-				8A000000000000000000004B /* SkillEntity.swift in Sources (widget) */,
-				8A000000000000000000004C /* CopyPromptIntent.swift in Sources (widget) */,
-				8A000000000000000000004D /* OpenSkillIntent.swift in Sources (widget) */,
+				8A0000000000000000000040 /* ClaudeSkillsWidget.swift in Sources */,
+				8A0000000000000000000041 /* RecentlyUsedWidget.swift in Sources */,
+				8A0000000000000000000042 /* FeaturedSkillWidget.swift in Sources */,
+				8A0000000000000000000043 /* Skill.swift in Sources */,
+				8A0000000000000000000044 /* Favorite.swift in Sources */,
+				8A0000000000000000000045 /* SkillUsage.swift in Sources */,
+				8A0000000000000000000046 /* AppearanceMode.swift in Sources */,
+				8A0000000000000000000047 /* AppLinks.swift in Sources */,
+				8A0000000000000000000048 /* AppGroupSnapshot.swift in Sources */,
+				8A0000000000000000000049 /* SkillStore.swift in Sources */,
+				8A000000000000000000004A /* CuratedFeed.swift in Sources */,
+				8A000000000000000000004B /* SkillEntity.swift in Sources */,
+				8A000000000000000000004C /* CopyPromptIntent.swift in Sources */,
+				8A000000000000000000004D /* OpenSkillIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A48CD18D1536E3921F5E961 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39E0B80FE596698725FEE754 /* ClaudeSkillsMacApp.swift in Sources */,
+				9EA0DC0615D96EC3ECDB5974 /* MacClaudeLauncher.swift in Sources */,
+				5F185A1FF6A15E16F88F5FDE /* MacCuratedFeed.swift in Sources */,
+				FBB3BE687BBCB3E4FE5DFB0E /* MacSkillActions.swift in Sources */,
+				E5EC54CBFF3CB7E060A16568 /* StoreManager.swift in Sources */,
+				4231B262F455A5BC0CC7B31A /* MacCategoriesView.swift in Sources */,
+				6BC86C09CFC52FA0066B9B7C /* MacFavoritesView.swift in Sources */,
+				A103CD98CEF64B14EC4BC979 /* MacHomeView.swift in Sources */,
+				5DA63129D06FC53581149050 /* MacLegalDocumentView.swift in Sources */,
+				ECC9430BFCD0672C53BAE01D /* MacPaywallView.swift in Sources */,
+				343D08B0FF893FDECC4A285C /* MacRootView.swift in Sources */,
+				36CC370EBC29E5F5BE711EB7 /* MacSearchView.swift in Sources */,
+				7357A4102D64AE8355FCD5BA /* MacSettingsView.swift in Sources */,
+				1A4B7FB4329CBBBD7C99D89C /* MacSkillDetailView.swift in Sources */,
+				0C828B27C84740BE4A542A95 /* MacWelcomeView.swift in Sources */,
+				EA3DDD296C8D3E73727DC264 /* Skill.swift in Sources */,
+				9AE74B24B505A3F0945EE3B1 /* Favorite.swift in Sources */,
+				22129430A6F34A4AD1C69402 /* SkillUsage.swift in Sources */,
+				6AFF8037B804E29DD844B0E6 /* SkillStore.swift in Sources */,
+				7B7BCBFA0E299F02BFCA7AF1 /* KeychainStore.swift in Sources */,
+				80EAF3C26E01052E07EE97A9 /* AccountStore.swift in Sources */,
+				9076BE79D4E80060077366E0 /* AppearanceMode.swift in Sources */,
+				40C6D688E635EA9F53FA0593 /* AppLinks.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -438,6 +641,41 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		2EEEBE583310174B7841C649 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClaudeSkillsMac/ClaudeSkillsMac.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 17;
+				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClaudeSkillsMac/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Prompt Mint.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ClaudeSkills.app;
+				PRODUCT_NAME = "Prompt Mint";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		6A0000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -564,7 +802,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkills/ClaudeSkills.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 15;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -593,7 +831,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkills/ClaudeSkills.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 15;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -621,12 +859,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkillsWidget/ClaudeSkillsWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 15;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ClaudeSkillsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Claude Skills";
+				INFOPLIST_KEY_CFBundleDisplayName = "Prompt Mint";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -652,12 +890,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkillsWidget/ClaudeSkillsWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 15;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ClaudeSkillsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Claude Skills";
+				INFOPLIST_KEY_CFBundleDisplayName = "Prompt Mint";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -677,9 +915,53 @@
 			};
 			name = Release;
 		};
+		7AAF24888E504C387013CF34 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClaudeSkillsMac/ClaudeSkillsMac.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 17;
+				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClaudeSkillsMac/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Prompt Mint.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ClaudeSkills.app;
+				PRODUCT_NAME = "Prompt Mint";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		462A6CEE4F134C9E91774E90 /* Build configuration list for PBXNativeTarget "ClaudeSkillsMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2EEEBE583310174B7841C649 /* Release */,
+				7AAF24888E504C387013CF34 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		5A0000000000000000000001 /* Build configuration list for PBXProject "ClaudeSkills" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

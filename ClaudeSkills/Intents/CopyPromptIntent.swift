@@ -10,7 +10,7 @@ struct CopyPromptIntent: AppIntent {
 
     static var title: LocalizedStringResource = "Copy Prompt"
     static var description = IntentDescription(
-        "Copies the prompt text of a Claude Skill to your clipboard.",
+        "Copies the prompt text of a skill to your clipboard.",
         categoryName: "Skills"
     )
 

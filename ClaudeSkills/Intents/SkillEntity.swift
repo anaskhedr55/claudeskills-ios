@@ -8,7 +8,7 @@ import AppIntents
 struct SkillEntity: AppEntity, Identifiable {
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        "Claude Skill"
+        "Prompt"
     }
 
     static var defaultQuery = SkillEntityQuery()

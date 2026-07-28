@@ -30,8 +30,10 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 32) {
-                    GreetingHeader(name: signedInUserName)
+                    BrandTitleHeader()
                         .padding(.top, 8)
+
+                    GreetingHeader(name: signedInUserName)
 
                     if let resume = resumeSkill {
                         ContinueSection(skill: resume)
@@ -81,8 +83,8 @@ struct HomeView: View {
                         big: false
                     )
 
-                    if !popularCategories.isEmpty {
-                        PopularCategoriesSection(categories: popularCategories)
+                    if !exploreCategories.isEmpty {
+                        PopularCategoriesSection(categories: exploreCategories)
                     }
 
                     if !favoriteSkills.isEmpty {
@@ -134,6 +136,27 @@ struct HomeView: View {
         Array(store.categories.sorted { $0.count > $1.count }.prefix(8))
     }
 
+    /// "Explore Prompts" rail — leads with the marketing category order, then
+    /// fills with the app's most-populated categories. Filtered to categories
+    /// that actually exist so every tile navigates somewhere real.
+    private var exploreCategories: [SkillCategory] {
+        let preferred = ["Writing", "Coding", "Business", "Marketing", "SEO",
+                         "Design", "Education", "Productivity", "Social Media", "AI Tools"]
+        let byName = Dictionary(store.categories.map { ($0.name.lowercased(), $0) },
+                                uniquingKeysWith: { first, _ in first })
+        var result: [SkillCategory] = []
+        var used = Set<String>()
+        for name in preferred {
+            if let cat = byName[name.lowercased()], !used.contains(cat.id) {
+                result.append(cat); used.insert(cat.id)
+            }
+        }
+        for cat in store.categories.sorted(by: { $0.count > $1.count }) where result.count < 10 {
+            if !used.contains(cat.id) { result.append(cat); used.insert(cat.id) }
+        }
+        return result
+    }
+
     private var favoriteSkills: [Skill] {
         favorites.prefix(8).compactMap { fav in
             store.skills.first { $0.id == fav.skillId }
@@ -142,12 +165,28 @@ struct HomeView: View {
 
 }
 
+// MARK: - Brand title header
+//
+// Top-of-Home brand mark. Sits above the time-based greeting so the user
+// always sees "Prompt Mint" as the dominant top-of-page title without
+// needing a UINavigationBar (which fights with the editorial scroll).
+
+private struct BrandTitleHeader: View {
+    var body: some View {
+        Text("Prompt Mint")
+            .font(.system(.largeTitle, design: .default, weight: .bold))
+            .foregroundStyle(.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
 // MARK: - Greeting header
 
 private struct GreetingHeader: View {
     let name: String
 
-    private var greeting: String {
+    private var greetingKey: LocalizedStringKey {
         let hour = Calendar.current.component(.hour, from: .now)
         switch hour {
         case 5..<12:  return "Good morning"
@@ -159,14 +198,20 @@ private struct GreetingHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(greeting + (name.isEmpty ? "" : ","))
-                .font(.system(.largeTitle, design: .default, weight: .bold))
-                .foregroundStyle(.primary)
-
-            if !name.isEmpty {
-                Text(name)
-                    .font(.system(.largeTitle, design: .default, weight: .bold))
-                    .foregroundStyle(.tint)
+            HStack(spacing: 6) {
+                if name.isEmpty {
+                    Text(greetingKey)
+                        .font(.system(.title2, design: .default, weight: .semibold))
+                        .foregroundStyle(.primary)
+                } else {
+                    Text("\(Text(greetingKey)),")
+                        .font(.system(.title2, design: .default, weight: .semibold))
+                        .foregroundStyle(.primary)
+                    Text(name)
+                        .font(.system(.title2, design: .default, weight: .semibold))
+                        .foregroundStyle(.tint)
+                        .lineLimit(1)
+                }
             }
 
             Text("What would you like Claude to help with today?")
@@ -206,6 +251,8 @@ private struct EditorialSection: View {
     let size: (CGFloat, CGFloat)
     let big: Bool
 
+    @Environment(StoreManager.self) private var iap
+
     var body: some View {
         if skills.isEmpty {
             EmptyView()
@@ -217,11 +264,14 @@ private struct EditorialSection: View {
                     LazyHStack(spacing: big ? 14 : 12) {
                         ForEach(skills) { skill in
                             NavigationLink(value: skill) {
-                                if big {
-                                    FeaturedCard(skill: skill, width: size.0, height: size.1)
-                                } else {
-                                    CompactSkillCard(skill: skill, width: size.0, height: size.1)
+                                Group {
+                                    if big {
+                                        FeaturedCard(skill: skill, width: size.0, height: size.1)
+                                    } else {
+                                        CompactSkillCard(skill: skill, width: size.0, height: size.1)
+                                    }
                                 }
+                                .proBadge(iap.isLocked(skill.id))
                             }
                             .buttonStyle(.plain)
                             .contextMenu { SkillContextMenu(skill: skill) }
@@ -246,7 +296,7 @@ private struct PopularCategoriesSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "Popular categories")
+            SectionHeader(title: "Explore Prompts")
 
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(categories) { category in
