@@ -89,7 +89,7 @@ struct OnboardingPagerView: View {
 
     private var valuePage: some View {
         OnboardingPage(
-            hero: heroIcon("sparkles", tint: .brandAccent, bg: .white.opacity(0.06)),
+            hero: PromptConstellation(),
             title: "5,500+ AI Prompts",
             subtitle: "Expert-crafted, ready to use.",
             titleColor: .brandAccent,
@@ -346,6 +346,116 @@ struct OnboardingPagerView: View {
         }
         UserDefaults.standard.set(true, forKey: AppStorageKey.hasSeenWelcomeV2)
         onFinish()
+    }
+}
+
+// MARK: - Prompt constellation (page 1 hero)
+//
+// The library rendered as a system: a glowing core with real category
+// icons orbiting it on two counter-rotating rings. Uses the app's own
+// `SkillCategory.iconMap` symbols, so the hero is literally made of the
+// content it's advertising. Pure SwiftUI — no bundled artwork.
+
+private struct PromptConstellation: View {
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var spin = false
+
+    // Drawn from the real category icon map.
+    private let inner = ["pencil.and.outline", "chevron.left.forwardslash.chevron.right",
+                         "megaphone", "briefcase"]
+    private let outer = ["paintbrush", "heart", "airplane", "checklist",
+                         "graduationcap", "dollarsign.circle"]
+
+    private let size: CGFloat = 230
+
+    var body: some View {
+        ZStack {
+            glow
+            ring(radius: size * 0.30, opacity: 0.16)
+            ring(radius: size * 0.46, opacity: 0.11)
+
+            orbit(inner, radius: size * 0.30, badge: 34, icon: 14, clockwise: true,  period: 34)
+            orbit(outer, radius: size * 0.46, badge: 30, icon: 12, clockwise: false, period: 46)
+
+            core
+        }
+        .frame(width: size, height: size)
+        .onAppear { if !reduceMotion { spin = true } }
+        .accessibilityElement()
+        .accessibilityLabel("A library of prompts across every category")
+    }
+
+    // MARK: Core
+
+    private var core: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    RadialGradient(
+                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.72)],
+                        center: .topLeading, startRadius: 2, endRadius: 88
+                    )
+                )
+                .frame(width: 84, height: 84)
+                .shadow(color: .brandAccent.opacity(0.55), radius: 22, y: 6)
+
+            Image(systemName: "sparkles")
+                .font(.system(size: 36, weight: .semibold))
+                .foregroundStyle(.white)
+        }
+    }
+
+    private var glow: some View {
+        Circle()
+            .fill(Color.brandAccent.opacity(0.22))
+            .frame(width: size * 0.78, height: size * 0.78)
+            .blur(radius: 46)
+    }
+
+    private func ring(radius: CGFloat, opacity: Double) -> some View {
+        Circle()
+            .strokeBorder(Color.white.opacity(opacity), lineWidth: 1)
+            .frame(width: radius * 2, height: radius * 2)
+    }
+
+    // MARK: Orbit
+
+    private func orbit(_ symbols: [String], radius: CGFloat, badge: CGFloat,
+                       icon: CGFloat, clockwise: Bool, period: Double) -> some View {
+        let dir: Double = clockwise ? 1 : -1
+        let turn: Animation? = reduceMotion ? nil
+            : .linear(duration: period).repeatForever(autoreverses: false)
+
+        return ZStack {
+            ForEach(Array(symbols.enumerated()), id: \.offset) { i, name in
+                let angle = Double(i) / Double(symbols.count) * 360
+                // Order matters (innermost first): cancel the ring's spin so
+                // the glyph never tilts, cancel its placement angle, push out
+                // to the radius, then rotate into its slot on the ring.
+                chip(name, badge: badge, icon: icon)
+                    .rotationEffect(.degrees(spin ? -dir * 360 : 0))
+                    .animation(turn, value: spin)
+                    .rotationEffect(.degrees(-angle))
+                    .offset(y: -radius)
+                    .rotationEffect(.degrees(angle))
+            }
+        }
+        .rotationEffect(.degrees(spin ? dir * 360 : 0))
+        .animation(turn, value: spin)
+    }
+
+    private func chip(_ name: String, badge: CGFloat, icon: CGFloat) -> some View {
+        ZStack {
+            Circle()
+                .fill(Color(white: 0.13))
+                .overlay(Circle().strokeBorder(Color.white.opacity(0.10), lineWidth: 1))
+                .frame(width: badge, height: badge)
+            Image(systemName: name)
+                .font(.system(size: icon, weight: .semibold))
+                .foregroundStyle(Color.brandAccent)
+        }
+        .shadow(color: .black.opacity(0.35), radius: 6, y: 3)
     }
 }
 
