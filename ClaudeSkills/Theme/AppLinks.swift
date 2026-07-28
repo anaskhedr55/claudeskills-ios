@@ -8,9 +8,9 @@ import Foundation
 
 enum AppLinks {
 
-    // Where the public site lives. Swap this to a custom domain once
-    // claudeskills.app DNS points at GitHub Pages.
-    static let baseURL = URL(string: "https://anaskhedr55.github.io/claudeskills-ios")!
+    // Where the public site lives. Swap this to a custom domain once DNS
+    // points at the Netlify project (promptmint-990).
+    static let baseURL = URL(string: "https://promptmint-990.netlify.app")!
 
     // MARK: - Public pages
 
