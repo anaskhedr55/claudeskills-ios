@@ -17,9 +17,17 @@ struct OnboardingPagerView: View {
     let onFinish: () -> Void
 
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(StoreManager.self) private var store
     @State private var currentPage: Int = 0
+    @State private var showPaywall = false
 
     private let pageCount = 4
+
+    /// Live App Store price, falling back to the shipping price if StoreKit
+    /// hasn't answered yet (or the product isn't approved).
+    private var lifetimePrice: String {
+        store.lifetimeProduct?.displayPrice ?? "$1.99"
+    }
 
     var body: some View {
         ZStack {
@@ -46,6 +54,15 @@ struct OnboardingPagerView: View {
             }
         }
         .preferredColorScheme(currentPage == 1 ? .light : .dark)
+        .task { await store.loadProductsIfNeeded() }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
+        // A purchase completed anywhere (paywall sheet, or a restore) ends
+        // onboarding — there is nothing left to upsell.
+        .onChange(of: store.isPremium) { _, premium in
+            if premium { finish() }
+        }
     }
 
     // MARK: - Background
@@ -134,13 +151,13 @@ struct OnboardingPagerView: View {
             VStack(spacing: 10) {
                 priceCard(
                     title: "Lifetime",
-                    price: "$1.99",
+                    price: lifetimePrice,
                     subtitle: "One-time. Best value.",
                     highlighted: true
                 )
                 priceCard(
                     title: "Weekly",
-                    price: "$0.99",
+                    price: store.weeklyProduct?.displayPrice ?? "$0.99",
                     subtitle: "Auto-renews. Cancel anytime.",
                     highlighted: false
                 )
@@ -237,13 +254,13 @@ struct OnboardingPagerView: View {
             // Primary CTA
             HStack(spacing: 12) {
                 if currentPage == 2 {
-                    // Paywall page: two buttons stacked handled via full block below
+                    // Opens the real paywall rather than purchasing inline, so
+                    // there is exactly one place that runs StoreKit and carries
+                    // the 3.1.2(c) disclosure, restore, and legal links.
                     Button {
-                        // For MVP: skip paywall for now — go to sign in
-                        // TODO: hook into StoreManager.purchase(.lifetime)
-                        advance()
+                        showPaywall = true
                     } label: {
-                        Text("Get Lifetime — $1.99")
+                        Text("Get Lifetime — \(lifetimePrice)")
                             .font(.body.weight(.bold))
                             .frame(maxWidth: .infinity)
                             .frame(height: 52)

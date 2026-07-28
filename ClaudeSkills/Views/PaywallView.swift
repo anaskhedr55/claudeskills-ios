@@ -48,7 +48,23 @@ struct PaywallView: View {
         .onChange(of: store.isPremium) { _, premium in
             if premium { dismiss() }
         }
+        // StoreManager records failures in `lastErrorMessage`; without this the
+        // user taps Buy, nothing happens, and there is no way to tell why.
+        .alert("Purchase Failed", isPresented: errorAlertBinding) {
+            Button("OK", role: .cancel) { store.lastErrorMessage = nil }
+        } message: {
+            Text(store.lastErrorMessage ?? "")
+        }
         .tint(.brandAccent)
+    }
+
+    /// Presents whenever the store records an error, and clears it on dismiss
+    /// so the same message can't reappear.
+    private var errorAlertBinding: Binding<Bool> {
+        Binding(
+            get: { store.lastErrorMessage != nil },
+            set: { if !$0 { store.lastErrorMessage = nil } }
+        )
     }
 
     // MARK: - Header
