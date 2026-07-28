@@ -25,10 +25,10 @@ struct MacFavoritesView: View {
         VStack(spacing: 0) {
             MacPageHeader(
                 icon: "heart.fill",
-                title: "Favorites",
+                title: String(localized: "Favorites"),
                 subtitle: favoriteSkills.isEmpty
-                    ? "Tap the heart on any prompt to save it here"
-                    : "\(favoriteSkills.count) saved · ready to pick up where you left off"
+                    ? String(localized: "Tap the heart on any prompt to save it here")
+                    : String(localized: "\(favoriteSkills.count) saved · ready to pick up where you left off")
             )
 
             if favoriteSkills.isEmpty {
@@ -75,8 +75,8 @@ struct MacFavoritesView: View {
             }
         }
         .background { MacBrandBackground() }
-        .navigationTitle("Favorites")
-        .navigationSubtitle(favoriteSkills.isEmpty ? "Nothing saved yet" : "\(favoriteSkills.count) saved")
+        .navigationTitle(Text("Favorites"))
+        .navigationSubtitle(favoriteSkills.isEmpty ? String(localized: "Nothing saved yet") : String(localized: "\(favoriteSkills.count) saved"))
     }
 
     private func removeFavorite(_ skill: Skill) {

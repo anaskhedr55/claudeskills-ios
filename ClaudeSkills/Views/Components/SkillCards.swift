@@ -42,7 +42,7 @@ struct ContinueCard: View {
                 Text(skill.category.uppercased())
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
-                    .tracking(0.6)
+                    .ltrTracking(0.6)
                 Spacer()
                 Image(systemName: "arrow.right")
                     .font(.subheadline.weight(.semibold))
@@ -91,7 +91,7 @@ struct FeaturedCard: View {
             Text(skill.category.uppercased())
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
-                .tracking(0.5)
+                .ltrTracking(0.5)
 
             Text(skill.title)
                 .font(.headline)

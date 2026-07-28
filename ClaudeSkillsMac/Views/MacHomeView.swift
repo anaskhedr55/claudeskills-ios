@@ -98,7 +98,7 @@ struct MacHomeView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background { MacBrandBackground() }
-        .navigationTitle("Home")
+        .navigationTitle(Text("Home"))
     }
 
     // MARK: - Derived
@@ -219,7 +219,7 @@ private struct MacContinueCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(skill.category.uppercased())
                     .font(.caption2.weight(.semibold))
-                    .tracking(0.6)
+                    .ltrTracking(0.6)
                     .foregroundStyle(.secondary)
                 Text(skill.title)
                     .font(.title3.weight(.semibold))
@@ -339,7 +339,7 @@ struct MacFeaturedCard: View {
             Text(skill.category.uppercased())
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
-                .tracking(0.5)
+                .ltrTracking(0.5)
 
             Text(skill.title)
                 .font(.headline)

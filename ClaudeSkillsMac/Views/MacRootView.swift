@@ -14,6 +14,7 @@ struct MacRootView: View {
     @State private var iap = StoreManager.shared
     @StateObject private var nav = MacNav.shared
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.layoutDirection) private var layoutDirection
 
     @Query private var favorites: [Favorite]
 
@@ -110,9 +111,11 @@ struct MacRootView: View {
     private func sidebarSection(title: String, destinations: [MacDestination]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(LocalizedStringKey(title))
-                .textCase(.uppercase)
+                // Both uppercasing and letter-spacing break Arabic shaping
+                // ("المكتبة" renders as "ا لمكتبة"), so apply neither in RTL.
+                .textCase(layoutDirection == .rightToLeft ? nil : .uppercase)
                 .font(.caption2.weight(.semibold))
-                .tracking(0.6)
+                .ltrTracking(0.6)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
                 .padding(.bottom, 2)
@@ -472,7 +475,7 @@ struct MacSkillCardRow: View {
                         .lineLimit(1)
                     Text(skill.category)
                         .font(.caption2.weight(.semibold))
-                        .tracking(0.4)
+                        .ltrTracking(0.4)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)

@@ -71,8 +71,8 @@ struct MacSettingsView: View {
         VStack(spacing: 0) {
             MacPageHeader(
                 icon: "gearshape",
-                title: "Settings",
-                subtitle: "Theme, account, and app preferences"
+                title: String(localized: "Settings"),
+                subtitle: String(localized: "Theme, account, and app preferences")
             )
 
             SettingsSegmentedPicker(selection: $selectedTab)
@@ -95,7 +95,7 @@ struct MacSettingsView: View {
         }
         .frame(minWidth: 540, minHeight: 480)
         .background { MacBrandBackground() }
-        .navigationTitle("Settings")
+        .navigationTitle(Text("Settings"))
         .sheet(isPresented: $showPaywall) {
             MacPaywallView()
                 .environment(iap)
@@ -425,7 +425,7 @@ private struct SettingsGroup<Content: View>: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title.uppercased())
                 .font(.caption.weight(.semibold))
-                .tracking(0.6)
+                .ltrTracking(0.6)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
 

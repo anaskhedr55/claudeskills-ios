@@ -223,7 +223,7 @@ struct PROBadge: View {
     var body: some View {
         Text("PRO")
             .font(.caption2.weight(.heavy))
-            .tracking(0.5)
+            .ltrTracking(0.5)
             .foregroundStyle(.white)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)

@@ -34,9 +34,9 @@ struct MacSearchView: View {
         VStack(spacing: 0) {
             MacPageHeader(
                 icon: "magnifyingglass",
-                title: "Search",
+                title: String(localized: "Search"),
                 subtitle: store.searchQuery.isEmpty
-                    ? "Search across \(store.skills.count.formatted()) titles, prompts, categories, and tags"
+                    ? String(localized: "Search across \(store.skills.count.formatted()) titles, prompts, categories, and tags")
                     : "\(filteredResults.count.formatted()) result\(filteredResults.count == 1 ? "" : "s") for \"\(store.searchQuery)\""
             )
 
@@ -81,7 +81,7 @@ struct MacSearchView: View {
             }
         }
         .background { MacBrandBackground() }
-        .navigationTitle("Search")
+        .navigationTitle(Text("Search"))
         .navigationSubtitle(store.searchQuery.isEmpty
                             ? "Search all \(store.skills.count) prompts"
                             : "\(filteredResults.count) result\(filteredResults.count == 1 ? "" : "s")")

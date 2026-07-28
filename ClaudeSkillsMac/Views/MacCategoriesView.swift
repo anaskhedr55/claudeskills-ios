@@ -17,9 +17,9 @@ struct MacCategoriesView: View {
         VStack(spacing: 0) {
             MacPageHeader(
                 icon: "square.grid.2x2",
-                title: selectedCategory?.name ?? "Categories",
-                subtitle: selectedCategory.map { "\($0.count) prompts in \($0.name)" }
-                    ?? "Browse \(store.categories.count) categories of curated prompts"
+                title: selectedCategory?.name ?? String(localized: "Categories"),
+                subtitle: selectedCategory.map { String(localized: "\($0.count) prompts in \($0.name)") }
+                    ?? String(localized: "Browse \(store.categories.count) categories of curated prompts")
             )
 
             // When nothing is selected, the grid takes the full column. As
@@ -37,8 +37,8 @@ struct MacCategoriesView: View {
             }
         }
         .background { MacBrandBackground() }
-        .navigationTitle(selectedCategory?.name ?? "Categories")
-        .navigationSubtitle(selectedCategory.map { "\($0.count) prompts" } ?? "Browse \(store.categories.count) categories")
+        .navigationTitle(selectedCategory?.name ?? String(localized: "Categories"))
+        .navigationSubtitle(selectedCategory.map { String(localized: "\($0.count) prompts") } ?? String(localized: "Browse \(store.categories.count) categories"))
     }
 
     // MARK: - Top: category grid
@@ -88,7 +88,7 @@ struct MacCategoriesView: View {
                         ForEach(subcategories, id: \.self) { sub in
                             Text(sub.uppercased())
                                 .font(.caption.weight(.semibold))
-                                .tracking(0.5)
+                                .ltrTracking(0.5)
                                 .foregroundStyle(.secondary)
                                 .padding(.top, 8)
                             ForEach(store.skills(in: category.name, subcategory: sub)) { skill in

@@ -1,142 +1,67 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%lld prompts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld برومبت"
+          }
+        }
+      }
+    },
+    "%lld prompts in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld برومبت في %@"
+          }
+        }
+      }
+    },
+    "%lld saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld محفوظة"
+          }
+        }
+      }
+    },
+    "%lld saved · ready to pick up where you left off": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld محفوظة · تابع من حيث توقفت"
+          }
+        }
+      }
+    },
+    "5,000+ premium prompts, unlimited access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+5,000 برومبت مميّز، وصول غير محدود."
+          }
+        }
+      }
+    },
     "5,500+ AI Prompts": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "أكثر من 5,500 برومبت"
-          }
-        }
-      }
-    },
-    "Expert-crafted, ready to use.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "من إعداد الخبراء، جاهزة للاستخدام."
-          }
-        }
-      }
-    },
-    "Copy or open in Claude.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انسخ أو افتح في Claude."
-          }
-        }
-      }
-    },
-    "One tap. Prompt in hand.\nWorks with the Claude app.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بضغطة واحدة. البرومبت جاهز.\nيعمل مع تطبيق Claude."
-          }
-        }
-      }
-    },
-    "Unlock Everything": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح كل شيء"
-          }
-        }
-      }
-    },
-    "Get all 5,500+ prompts, all categories,\nunlimited copies. No ads. Forever.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احصل على أكثر من 5,500 برومبت، جميع الفئات،\nنسخ غير محدودة. بدون إعلانات. للأبد."
-          }
-        }
-      }
-    },
-    "Lifetime": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مدى الحياة"
-          }
-        }
-      }
-    },
-    "One-time. Best value.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دفعة واحدة. أفضل قيمة."
-          }
-        }
-      }
-    },
-    "Weekly": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أسبوعي"
-          }
-        }
-      }
-    },
-    "Auto-renews. Cancel anytime.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يتجدد تلقائياً. ألغِ في أي وقت."
-          }
-        }
-      }
-    },
-    "Free users can open 3 prompts.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المستخدمون المجانيون يمكنهم فتح 3 برومبتات."
-          }
-        }
-      }
-    },
-    "Get Lifetime — $1.99": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احصل على مدى الحياة — ‏$1.99"
-          }
-        }
-      }
-    },
-    "Continue with free version": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المتابعة بالنسخة المجانية"
-          }
-        }
-      }
-    },
-    "Sign in to sync your favorites\nacross all your devices.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سجّل الدخول لمزامنة مفضلاتك\nعبر جميع أجهزتك."
           }
         }
       }
@@ -171,12 +96,53 @@
         }
       }
     },
+    "Account Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات الحساب"
+          }
+        }
+      }
+    },
+    "Add Home Screen widgets for your recently used skills and a daily Featured pick.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف أدوات الشاشة الرئيسية للبرومبتات المستخدمة مؤخراً واختيار اليوم."
+          }
+        }
+      }
+    },
     "Add to favorites": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "إضافة إلى المفضلة"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكل"
+          }
+        }
+      }
+    },
+    "App": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطبيق"
           }
         }
       }
@@ -201,22 +167,109 @@
         }
       }
     },
-    "App": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التطبيق"
-          }
-        }
-      }
-    },
     "Appearance": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "المظهر"
+          }
+        }
+      }
+    },
+    "Auto-renews. Cancel anytime.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجدد تلقائياً. ألغِ في أي وقت."
+          }
+        }
+      }
+    },
+    "Browse %@ prompts in the sidebar,\nor press ⌘F to search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح %@ برومبت في الشريط الجانبي،\nأو اضغط ⌘F للبحث."
+          }
+        }
+      }
+    },
+    "Browse %lld categories": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح %lld فئة"
+          }
+        }
+      }
+    },
+    "Browse %lld categories of curated prompts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح %lld فئة من البرومبتات المنسّقة"
+          }
+        }
+      }
+    },
+    "Browse 5,000+ prompts by category, tag, or full-text search.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح أكثر من 5,000 برومبت حسب الفئة أو الوسم أو البحث في النص الكامل."
+          }
+        }
+      }
+    },
+    "Browse Prompts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح البرومبتات"
+          }
+        }
+      }
+    },
+    "Browse prompts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح البرومبتات"
+          }
+        }
+      }
+    },
+    "Business": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأعمال"
+          }
+        }
+      }
+    },
+    "By continuing, you agree to our Terms of Use and Privacy Policy. Tap the links to read each, in Safari.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالمتابعة، فإنك توافق على شروط الاستخدام وسياسة الخصوصية. اضغط على الروابط لقراءة كلٍّ منها في Safari."
           }
         }
       }
@@ -231,6 +284,17 @@
         }
       }
     },
+    "Career": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المهنة"
+          }
+        }
+      }
+    },
     "Categories": {
       "localizations": {
         "ar": {
@@ -241,22 +305,13 @@
         }
       }
     },
-    "Skills for Claude": {
+    "Choose a category above": {
+      "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "برومبتات لـ Claude"
-          }
-        }
-      }
-    },
-    "The premium prompt library for Claude": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مكتبة البرومبتات المميزة لـ Claude"
+            "value": "اختر فئة من الأعلى"
           }
         }
       }
@@ -271,12 +326,76 @@
         }
       }
     },
+    "Claude Skills Help": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساعدة Claude Skills"
+          }
+        }
+      }
+    },
+    "Claude app wasn't found. The prompt has been copied to your clipboard.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم العثور على تطبيق Claude. تم نسخ البرومبت إلى الحافظة."
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        }
+      }
+    },
+    "Clear search": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح البحث"
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
+        }
+      }
+    },
     "Coding": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "البرمجة"
+          }
+        }
+      }
+    },
+    "Communication": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التواصل"
           }
         }
       }
@@ -321,12 +440,44 @@
         }
       }
     },
+    "Continue with Apple": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتابعة باستخدام Apple"
+          }
+        }
+      }
+    },
+    "Continue with free version": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتابعة بالنسخة المجانية"
+          }
+        }
+      }
+    },
     "Continue without signing in": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "المتابعة دون تسجيل الدخول"
+          }
+        }
+      }
+    },
+    "Cooking": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطبخ"
           }
         }
       }
@@ -351,12 +502,97 @@
         }
       }
     },
+    "Copies the full prompt to your clipboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينسخ البرومبت كاملاً إلى الحافظة"
+          }
+        }
+      }
+    },
     "Copy Prompt": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "نسخ البرومبت"
+          }
+        }
+      }
+    },
+    "Copy Prompts & Open in Claude": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انسخ البرومبتات وافتحها في Claude"
+          }
+        }
+      }
+    },
+    "Copy or open in Claude.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انسخ أو افتح في Claude."
+          }
+        }
+      }
+    },
+    "Copy prompt (⇧⌘C)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ البرومبت (⇧⌘C)"
+          }
+        }
+      }
+    },
+    "Creative Writing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكتابة الإبداعية"
+          }
+        }
+      }
+    },
+    "Culture": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الثقافة"
+          }
+        }
+      }
+    },
+    "Customer Support": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعم العملاء"
+          }
+        }
+      }
+    },
+    "Daily prompt reminder": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير البرومبت اليومي"
           }
         }
       }
@@ -391,6 +627,49 @@
         }
       }
     },
+    "Design": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التصميم"
+          }
+        }
+      }
+    },
+    "Discover Claude Skills": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتشف Claude Skills"
+          }
+        }
+      }
+    },
+    "Discover, save, and use powerful AI prompts — now on your Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتشف واحفظ واستخدم برومبتات ذكاء اصطناعي قوية — الآن على الـ Mac."
+          }
+        }
+      }
+    },
+    "Discover, save, and use powerful AI prompts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتشف واحفظ واستخدم برومبتات ذكاء اصطناعي قوية."
+          }
+        }
+      }
+    },
     "Discover, save, and use powerful Claude workflows.": {
       "localizations": {
         "ar": {
@@ -421,12 +700,55 @@
         }
       }
     },
+    "Education": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التعليم"
+          }
+        }
+      }
+    },
+    "Email": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البريد الإلكتروني"
+          }
+        }
+      }
+    },
     "Email Support": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "البريد الإلكتروني للدعم"
+          }
+        }
+      }
+    },
+    "Entrepreneurship": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ريادة الأعمال"
+          }
+        }
+      }
+    },
+    "Expert-crafted, ready to use.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من إعداد الخبراء، جاهزة للاستخدام."
           }
         }
       }
@@ -451,12 +773,147 @@
         }
       }
     },
+    "Film & TV": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأفلام والتلفزيون"
+          }
+        }
+      }
+    },
+    "Finance": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المال"
+          }
+        }
+      }
+    },
+    "Free users can open 3 prompts.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستخدمون المجانيون يمكنهم فتح 3 برومبتات."
+          }
+        }
+      }
+    },
+    "Free users can open 3 prompts. Upgrade for unlimited access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن للمستخدمين المجانيين فتح 3 برومبتات. قم بالترقية للوصول غير المحدود."
+          }
+        }
+      }
+    },
+    "Get Lifetime — $1.99": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على مدى الحياة — ‏$1.99"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ"
+          }
+        }
+      }
+    },
+    "Get all 5,500+ prompts, all categories,\nunlimited copies. No ads. Forever.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على أكثر من 5,500 برومبت، جميع الفئات،\nنسخ غير محدودة. بدون إعلانات. للأبد."
+          }
+        }
+      }
+    },
     "Get in touch": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "تواصل معنا"
+          }
+        }
+      }
+    },
+    "Get unlimited access to our complete prompt library and discover powerful prompts for every task.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة، واكتشف برومبتات قوية لأفضل النتائج."
+          }
+        }
+      }
+    },
+    "Get unlimited access to our complete prompt library for every task.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة لأفضل النتائج."
+          }
+        }
+      }
+    },
+    "Go to Categories": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذهب إلى الفئات"
+          }
+        }
+      }
+    },
+    "Go to Favorites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذهب إلى المفضلة"
+          }
+        }
+      }
+    },
+    "Go to Home": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذهب إلى الرئيسية"
+          }
+        }
+      }
+    },
+    "Go to Search": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذهب إلى البحث"
           }
         }
       }
@@ -491,6 +948,38 @@
         }
       }
     },
+    "HR": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموارد البشرية"
+          }
+        }
+      }
+    },
+    "Health": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصحة"
+          }
+        }
+      }
+    },
+    "Heart the prompts you love. Sync across iPhone, iPad, and Mac with private iCloud.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضع قلب على البرومبتات التي تحبّها. زامنها عبر iPhone وiPad وMac من خلال iCloud الخاص بك."
+          }
+        }
+      }
+    },
     "Hello": {
       "localizations": {
         "ar": {
@@ -511,12 +1000,34 @@
         }
       }
     },
+    "History": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ"
+          }
+        }
+      }
+    },
     "Home": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الرئيسية"
+          }
+        }
+      }
+    },
+    "Independent app": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق مستقل"
           }
         }
       }
@@ -541,6 +1052,17 @@
         }
       }
     },
+    "Language Learning": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعلّم اللغات"
+          }
+        }
+      }
+    },
     "Legal": {
       "localizations": {
         "ar": {
@@ -561,921 +1083,12 @@
         }
       }
     },
-    "Light": {
+    "Lifetime": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "فاتح"
-          }
-        }
-      }
-    },
-    "Made by": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صنع بواسطة"
-          }
-        }
-      }
-    },
-    "Not signed in": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "غير مسجل الدخول"
-          }
-        }
-      }
-    },
-    "Notifications": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإشعارات"
-          }
-        }
-      }
-    },
-    "Daily prompt reminder": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تذكير البرومبت اليومي"
-          }
-        }
-      }
-    },
-    "Your daily prompt": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برومبت اليوم"
-          }
-        }
-      }
-    },
-    "Tap to discover today's featured prompt.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط لاكتشاف برومبت اليوم المميز."
-          }
-        }
-      }
-    },
-    "OK": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "موافق"
-          }
-        }
-      }
-    },
-    "Open in Claude": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح في Claude"
-          }
-        }
-      }
-    },
-    "Popular categories": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الفئات الشائعة"
-          }
-        }
-      }
-    },
-    "Privacy Policy": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سياسة الخصوصية"
-          }
-        }
-      }
-    },
-    "Productivity": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإنتاجية"
-          }
-        }
-      }
-    },
-    "Prompt": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البرومبت"
-          }
-        }
-      }
-    },
-    "Rate Claude Skills": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قيّم Claude Skills"
-          }
-        }
-      }
-    },
-    "Recently used": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المستخدمة مؤخراً"
-          }
-        }
-      }
-    },
-    "Release Notes": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ملاحظات الإصدار"
-          }
-        }
-      }
-    },
-    "Remove from favorites": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إزالة من المفضلة"
-          }
-        }
-      }
-    },
-    "Report a Bug": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإبلاغ عن خطأ"
-          }
-        }
-      }
-    },
-    "Resources": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المصادر"
-          }
-        }
-      }
-    },
-    "Restart required": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة التشغيل مطلوبة"
-          }
-        }
-      }
-    },
-    "Quit and reopen Claude Skills to apply the new language.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أغلق Claude Skills تماماً من شاشة التطبيقات النشطة ثم افتحه مجدداً لتطبيق اللغة الجديدة."
-          }
-        }
-      }
-    },
-    "What you can do": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما الذي يمكنك فعله"
-          }
-        }
-      }
-    },
-    "Privacy first": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخصوصية أولاً"
-          }
-        }
-      }
-    },
-    "Browse 5,000+ prompts by category, tag, or full-text search.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفّح أكثر من 5,000 برومبت حسب الفئة أو الوسم أو البحث في النص الكامل."
-          }
-        }
-      }
-    },
-    "Save favorites and pick up where you left off.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احفظ المفضلات وتابع من حيث توقفت."
-          }
-        }
-      }
-    },
-    "Use system Spotlight to find a skill from anywhere on iPhone, iPad, and Mac.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استخدم Spotlight للعثور على أي برومبت من أي مكان على iPhone وiPad وMac."
-          }
-        }
-      }
-    },
-    "Add Home Screen widgets for your recently used skills and a daily Featured pick.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف أدوات الشاشة الرئيسية للبرومبتات المستخدمة مؤخراً واختيار اليوم."
-          }
-        }
-      }
-    },
-    "Sync favorites and history privately through iCloud across all your devices.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "زامن المفضلات والسجل بخصوصية عبر iCloud على جميع أجهزتك."
-          }
-        }
-      }
-    },
-    "Search": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بحث"
-          }
-        }
-      }
-    },
-    "Settings": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإعدادات"
-          }
-        }
-      }
-    },
-    "Sign in with Apple": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل الدخول عبر Apple"
-          }
-        }
-      }
-    },
-    "Signed in with Apple": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسجل عبر Apple"
-          }
-        }
-      }
-    },
-    "Sign Out": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل الخروج"
-          }
-        }
-      }
-    },
-    "Sign out of Claude Skills?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل الخروج من Claude Skills؟"
-          }
-        }
-      }
-    },
-    "Support": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الدعم"
-          }
-        }
-      }
-    },
-    "System": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النظام"
-          }
-        }
-      }
-    },
-    "Tags": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوسوم"
-          }
-        }
-      }
-    },
-    "Terms of Use": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شروط الاستخدام"
-          }
-        }
-      }
-    },
-    "The Claude app wasn't found on this device. The prompt has been copied to your clipboard so you can paste it anywhere.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يتم العثور على تطبيق Claude على هذا الجهاز. تم نسخ البرومبت إلى الحافظة لتلصقه أينما تشاء."
-          }
-        }
-      }
-    },
-    "Theme": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السمة"
-          }
-        }
-      }
-    },
-    "This permanently removes your favorites and history from this device and iCloud. This action cannot be undone.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سيؤدي هذا إلى إزالة المفضلات والسجل بشكل دائم من هذا الجهاز ومن iCloud. لا يمكن التراجع عن هذا الإجراء."
-          }
-        }
-      }
-    },
-    "Trending": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الرائجة"
-          }
-        }
-      }
-    },
-    "Website": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الموقع الإلكتروني"
-          }
-        }
-      }
-    },
-    "Welcome to": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مرحباً بك في"
-          }
-        }
-      }
-    },
-    "What would you like Claude to help with today?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بماذا تود أن يساعدك Claude اليوم؟"
-          }
-        }
-      }
-    },
-    "Your favorites": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مفضّلاتك"
-          }
-        }
-      }
-    },
-    "Search skills, prompts, tags…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابحث عن برومبتات أو برومبتات أو وسوم…"
-          }
-        }
-      }
-    },
-    "Recent searches": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عمليات البحث الأخيرة"
-          }
-        }
-      }
-    },
-    "Clear": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسح"
-          }
-        }
-      }
-    },
-    "Suggested": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مقترحات"
-          }
-        }
-      }
-    },
-    "Search all skills": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابحث في جميع البرومبتات"
-          }
-        }
-      }
-    },
-    "Search across titles, prompts, categories, and tags.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابحث في العناوين والبرومبتات والفئات والوسوم."
-          }
-        }
-      }
-    },
-    "Try a different keyword or browse categories.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جرّب كلمة مفتاحية أخرى أو تصفّح الفئات."
-          }
-        }
-      }
-    },
-    "All": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكل"
-          }
-        }
-      }
-    },
-    "No favorites yet": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد مفضلات بعد"
-          }
-        }
-      }
-    },
-    "Tap the heart on any skill to save it here.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط على القلب في أي برومبت لحفظها هنا."
-          }
-        }
-      }
-    },
-    "Claude Skills Help": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مساعدة Claude Skills"
-          }
-        }
-      }
-    },
-    "Go to Home": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اذهب إلى الرئيسية"
-          }
-        }
-      }
-    },
-    "Go to Categories": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اذهب إلى الفئات"
-          }
-        }
-      }
-    },
-    "Go to Favorites": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اذهب إلى المفضلة"
-          }
-        }
-      }
-    },
-    "Go to Search": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اذهب إلى البحث"
-          }
-        }
-      }
-    },
-    "Settings…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإعدادات…"
-          }
-        }
-      }
-    },
-    "Discover Claude Skills": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اكتشف Claude Skills"
-          }
-        }
-      }
-    },
-    "Thousands of ready-to-use AI prompts, organized by category and ready when you are.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آلاف البرومبتات الجاهزة للاستخدام، منظّمة حسب الفئة وجاهزة في أي وقت."
-          }
-        }
-      }
-    },
-    "Save & Organize Favorites": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احفظ ونظّم المفضلات"
-          }
-        }
-      }
-    },
-    "Heart the prompts you love. Sync across iPhone, iPad, and Mac with private iCloud.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ضع قلب على البرومبتات التي تحبّها. زامنها عبر iPhone وiPad وMac من خلال iCloud الخاص بك."
-          }
-        }
-      }
-    },
-    "Copy Prompts & Open in Claude": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انسخ البرومبتات وافتحها في Claude"
-          }
-        }
-      }
-    },
-    "One tap puts the prompt on your clipboard and sends you straight to the Claude app.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نقرة واحدة تنسخ البرومبت إلى الحافظة وتفتح تطبيق Claude مباشرة."
-          }
-        }
-      }
-    },
-    "Next": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التالي"
-          }
-        }
-      }
-    },
-    "Get Started": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابدأ"
-          }
-        }
-      }
-    },
-    "Skip": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تخطّي"
-          }
-        }
-      }
-    },
-    "5,000+ premium prompts, unlimited access.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+5,000 برومبت مميّز، وصول غير محدود."
-          }
-        }
-      }
-    },
-    "Account Settings": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعدادات الحساب"
-          }
-        }
-      }
-    },
-    "Browse %@ prompts in the sidebar,\nor press ⌘F to search.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفّح %@ برومبت في الشريط الجانبي،\nأو اضغط ⌘F للبحث."
-          }
-        }
-      }
-    },
-    "Browse Prompts": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفّح البرومبتات"
-          }
-        }
-      }
-    },
-    "Browse prompts": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفّح البرومبتات"
-          }
-        }
-      }
-    },
-    "By continuing, you agree to our Terms of Use and Privacy Policy. Tap the links to read each, in Safari.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بالمتابعة، فإنك توافق على شروط الاستخدام وسياسة الخصوصية. اضغط على الروابط لقراءة كلٍّ منها في Safari."
-          }
-        }
-      }
-    },
-    "Choose a category above": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر فئة من الأعلى"
-          }
-        }
-      }
-    },
-    "Claude app wasn't found. The prompt has been copied to your clipboard.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يتم العثور على تطبيق Claude. تم نسخ البرومبت إلى الحافظة."
-          }
-        }
-      }
-    },
-    "Clear search": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسح البحث"
-          }
-        }
-      }
-    },
-    "Close": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إغلاق"
-          }
-        }
-      }
-    },
-    "Continue with Apple": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المتابعة باستخدام Apple"
-          }
-        }
-      }
-    },
-    "Copies the full prompt to your clipboard": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ينسخ البرومبت كاملاً إلى الحافظة"
-          }
-        }
-      }
-    },
-    "Copy prompt (⇧⌘C)": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسخ البرومبت (⇧⌘C)"
-          }
-        }
-      }
-    },
-    "Discover, save, and use powerful AI prompts — now on your Mac.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اكتشف واحفظ واستخدم برومبتات ذكاء اصطناعي قوية — الآن على الـ Mac."
-          }
-        }
-      }
-    },
-    "Discover, save, and use powerful AI prompts.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اكتشف واحفظ واستخدم برومبتات ذكاء اصطناعي قوية."
-          }
-        }
-      }
-    },
-    "Free users can open 3 prompts. Upgrade for unlimited access.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يمكن للمستخدمين المجانيين فتح 3 برومبتات. قم بالترقية للوصول غير المحدود."
-          }
-        }
-      }
-    },
-    "Get unlimited access to our complete prompt library and discover powerful prompts for every task.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة، واكتشف برومبتات قوية لأفضل النتائج."
-          }
-        }
-      }
-    },
-    "Get unlimited access to our complete prompt library for every task.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة لأفضل النتائج."
-          }
-        }
-      }
-    },
-    "Independent app": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تطبيق مستقل"
+            "value": "مدى الحياة"
           }
         }
       }
@@ -1487,6 +1100,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مدى الحياة $1.99 · أسبوعي $0.99/أسبوع"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فاتح"
           }
         }
       }
@@ -1513,6 +1136,68 @@
         }
       }
     },
+    "Made by": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صنع بواسطة"
+          }
+        }
+      }
+    },
+    "Marketing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التسويق"
+          }
+        }
+      }
+    },
+    "Music": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموسيقى"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
+        }
+      }
+    },
+    "No favorites yet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مفضلات بعد"
+          }
+        }
+      }
+    },
+    "Not signed in": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مسجل الدخول"
+          }
+        }
+      }
+    },
     "Not signed in. Local-only mode.": {
       "extractionState": "manual",
       "localizations": {
@@ -1524,6 +1209,67 @@
         }
       }
     },
+    "Nothing saved yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء محفوظ بعد"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موافق"
+          }
+        }
+      }
+    },
+    "One tap puts the prompt on your clipboard and sends you straight to the Claude app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقرة واحدة تنسخ البرومبت إلى الحافظة وتفتح تطبيق Claude مباشرة."
+          }
+        }
+      }
+    },
+    "One tap. Prompt in hand.\nWorks with the Claude app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بضغطة واحدة. البرومبت جاهز.\nيعمل مع تطبيق Claude."
+          }
+        }
+      }
+    },
+    "One-time. Best value.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة واحدة. أفضل قيمة."
+          }
+        }
+      }
+    },
     "Open": {
       "extractionState": "manual",
       "localizations": {
@@ -1531,6 +1277,27 @@
           "stringUnit": {
             "state": "translated",
             "value": "فتح"
+          }
+        }
+      }
+    },
+    "Open any prompt from Home or Categories and click the heart\nin the toolbar to save it here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح أي برومبت من الرئيسية أو الفئات واضغط على القلب\nفي شريط الأدوات لحفظه هنا."
+          }
+        }
+      }
+    },
+    "Open in Claude": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح في Claude"
           }
         }
       }
@@ -1678,6 +1445,17 @@
         }
       }
     },
+    "Parenting": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تربية الأبناء"
+          }
+        }
+      }
+    },
     "Permanently delete your account and all data from this device and iCloud": {
       "extractionState": "manual",
       "localizations": {
@@ -1689,6 +1467,17 @@
         }
       }
     },
+    "Personal Development": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطوير الشخصي"
+          }
+        }
+      }
+    },
     "Pick a category to see the prompts inside.": {
       "extractionState": "manual",
       "localizations": {
@@ -1696,6 +1485,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختر فئة لعرض البرومبتات بداخلها."
+          }
+        }
+      }
+    },
+    "Popular categories": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفئات الشائعة"
           }
         }
       }
@@ -1766,6 +1565,57 @@
         }
       }
     },
+    "Privacy Policy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الخصوصية"
+          }
+        }
+      }
+    },
+    "Privacy first": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية أولاً"
+          }
+        }
+      }
+    },
+    "Product Management": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة المنتجات"
+          }
+        }
+      }
+    },
+    "Productivity": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنتاجية"
+          }
+        }
+      }
+    },
+    "Prompt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البرومبت"
+          }
+        }
+      }
+    },
     "Prompt Mint": {
       "extractionState": "manual",
       "localizations": {
@@ -1784,6 +1634,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prompt Mint للـ Mac"
+          }
+        }
+      }
+    },
+    "Prompt Mint is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt Mint مكتبة منسّقة تضم أكثر من خمسة آلاف برومبت وسير عمل جاهزة للاستخدام. افتح أي برومبت، واضغط ⇧⌘C للنسخ، أو ⌘O لإرساله مباشرةً إلى تطبيق Claude على سطح المكتب."
           }
         }
       }
@@ -1810,6 +1671,89 @@
         }
       }
     },
+    "Prompt Mint is not affiliated with, endorsed by, or sponsored by Anthropic PBC. \"Claude\" is a trademark of Anthropic PBC.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt Mint ليس تابعاً لشركة Anthropic PBC ولا معتمداً أو مدعوماً منها. \"Claude\" علامة تجارية مسجّلة لشركة Anthropic PBC."
+          }
+        }
+      }
+    },
+    "Quit and reopen Claude Skills to apply the new language.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أغلق Claude Skills تماماً من شاشة التطبيقات النشطة ثم افتحه مجدداً لتطبيق اللغة الجديدة."
+          }
+        }
+      }
+    },
+    "Rate Claude Skills": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيّم Claude Skills"
+          }
+        }
+      }
+    },
+    "Real Estate": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العقارات"
+          }
+        }
+      }
+    },
+    "Recent searches": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عمليات البحث الأخيرة"
+          }
+        }
+      }
+    },
+    "Recently used": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستخدمة مؤخراً"
+          }
+        }
+      }
+    },
+    "Relationships": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلاقات"
+          }
+        }
+      }
+    },
+    "Release Notes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظات الإصدار"
+          }
+        }
+      }
+    },
     "Remove Favorite": {
       "extractionState": "manual",
       "localizations": {
@@ -1821,6 +1765,16 @@
         }
       }
     },
+    "Remove from favorites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة من المفضلة"
+          }
+        }
+      }
+    },
     "Removes all recent searches": {
       "extractionState": "manual",
       "localizations": {
@@ -1828,6 +1782,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "يمسح جميع عمليات البحث الأخيرة"
+          }
+        }
+      }
+    },
+    "Report a Bug": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإبلاغ عن خطأ"
+          }
+        }
+      }
+    },
+    "Research": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث"
+          }
+        }
+      }
+    },
+    "Resources": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصادر"
+          }
+        }
+      }
+    },
+    "Restart required": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التشغيل مطلوبة"
           }
         }
       }
@@ -1865,8 +1860,91 @@
         }
       }
     },
+    "Sales": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبيعات"
+          }
+        }
+      }
+    },
+    "Save & Organize Favorites": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ ونظّم المفضلات"
+          }
+        }
+      }
+    },
+    "Save favorites and pick up where you left off.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ المفضلات وتابع من حيث توقفت."
+          }
+        }
+      }
+    },
+    "Science": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العلوم"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بحث"
+          }
+        }
+      }
+    },
+    "Search across %@ titles, prompts, categories, and tags": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في %@ عنوان وبرومبت وفئة ووسم"
+          }
+        }
+      }
+    },
+    "Search across titles, prompts, categories, and tags.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في العناوين والبرومبتات والفئات والوسوم."
+          }
+        }
+      }
+    },
     "Search all prompts": {
       "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث في جميع البرومبتات"
+          }
+        }
+      }
+    },
+    "Search all skills": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -1909,6 +1987,16 @@
         }
       }
     },
+    "Search skills, prompts, tags…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن برومبتات أو برومبتات أو وسوم…"
+          }
+        }
+      }
+    },
     "Search…": {
       "extractionState": "manual",
       "localizations": {
@@ -1931,6 +2019,26 @@
         }
       }
     },
+    "Settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات…"
+          }
+        }
+      }
+    },
     "Share…": {
       "extractionState": "manual",
       "localizations": {
@@ -1938,6 +2046,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشاركة…"
+          }
+        }
+      }
+    },
+    "Sign Out": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الخروج"
           }
         }
       }
@@ -1953,6 +2071,26 @@
         }
       }
     },
+    "Sign in to sync your favorites\nacross all your devices.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول لمزامنة مفضلاتك\nعبر جميع أجهزتك."
+          }
+        }
+      }
+    },
+    "Sign in with Apple": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدخول عبر Apple"
+          }
+        }
+      }
+    },
     "Sign in with your Apple ID, with the option to share or hide your email": {
       "extractionState": "manual",
       "localizations": {
@@ -1960,6 +2098,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "سجّل الدخول باستخدام Apple ID، مع خيار مشاركة بريدك أو إخفائه"
+          }
+        }
+      }
+    },
+    "Sign out of Claude Skills?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الخروج من Claude Skills؟"
           }
         }
       }
@@ -1986,6 +2134,26 @@
         }
       }
     },
+    "Signed in with Apple": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسجل عبر Apple"
+          }
+        }
+      }
+    },
+    "Skills for Claude": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برومبتات لـ Claude"
+          }
+        }
+      }
+    },
     "Skills opened": {
       "extractionState": "manual",
       "localizations": {
@@ -1993,6 +2161,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "البرومبتات المفتوحة"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطّي"
+          }
+        }
+      }
+    },
+    "Social Media": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التواصل الاجتماعي"
+          }
+        }
+      }
+    },
+    "Study": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدراسة"
+          }
+        }
+      }
+    },
+    "Suggested": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقترحات"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدعم"
+          }
+        }
+      }
+    },
+    "Sustainability": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستدامة"
+          }
+        }
+      }
+    },
+    "Sync favorites and history privately through iCloud across all your devices.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زامن المفضلات والسجل بخصوصية عبر iCloud على جميع أجهزتك."
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النظام"
+          }
+        }
+      }
+    },
+    "Tags": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوسوم"
+          }
+        }
+      }
+    },
+    "Tap the heart on any prompt to save it here": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على القلب في أي برومبت لحفظه هنا"
           }
         }
       }
@@ -2008,6 +2280,47 @@
         }
       }
     },
+    "Tap the heart on any skill to save it here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على القلب في أي برومبت لحفظها هنا."
+          }
+        }
+      }
+    },
+    "Tap to discover today's featured prompt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط لاكتشاف برومبت اليوم المميز."
+          }
+        }
+      }
+    },
+    "Technology": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقنية"
+          }
+        }
+      }
+    },
+    "Terms of Use": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شروط الاستخدام"
+          }
+        }
+      }
+    },
     "Thanks for your support — you have unlimited access.": {
       "extractionState": "manual",
       "localizations": {
@@ -2015,6 +2328,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "شكراً لدعمك — لديك وصول غير محدود."
+          }
+        }
+      }
+    },
+    "The Claude app wasn't found on this device. The prompt has been copied to your clipboard so you can paste it anywhere.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم العثور على تطبيق Claude على هذا الجهاز. تم نسخ البرومبت إلى الحافظة لتلصقه أينما تشاء."
           }
         }
       }
@@ -2030,6 +2353,78 @@
         }
       }
     },
+    "The premium prompt library for Claude": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكتبة البرومبتات المميزة لـ Claude"
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السمة"
+          }
+        }
+      }
+    },
+    "Theme, account, and app preferences": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر والحساب وتفضيلات التطبيق"
+          }
+        }
+      }
+    },
+    "This permanently removes your favorites and history from this device and iCloud. This action cannot be undone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيؤدي هذا إلى إزالة المفضلات والسجل بشكل دائم من هذا الجهاز ومن iCloud. لا يمكن التراجع عن هذا الإجراء."
+          }
+        }
+      }
+    },
+    "Thousands of ready-to-use AI prompts, organized by category and ready when you are.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آلاف البرومبتات الجاهزة للاستخدام، منظّمة حسب الفئة وجاهزة في أي وقت."
+          }
+        }
+      }
+    },
+    "Travel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السفر"
+          }
+        }
+      }
+    },
+    "Trending": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرائجة"
+          }
+        }
+      }
+    },
     "Try a different keyword or browse Categories.": {
       "extractionState": "manual",
       "localizations": {
@@ -2037,6 +2432,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "جرّب كلمة مختلفة أو تصفّح الفئات."
+          }
+        }
+      }
+    },
+    "Try a different keyword or browse categories.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب كلمة مفتاحية أخرى أو تصفّح الفئات."
           }
         }
       }
@@ -2070,6 +2475,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "افتح كل البرومبتات"
+          }
+        }
+      }
+    },
+    "Unlock Everything": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح كل شيء"
           }
         }
       }
@@ -2151,6 +2566,57 @@
         }
       }
     },
+    "Use system Spotlight to find a skill from anywhere on iPhone, iPad, and Mac.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم Spotlight للعثور على أي برومبت من أي مكان على iPhone وiPad وMac."
+          }
+        }
+      }
+    },
+    "Website": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموقع الإلكتروني"
+          }
+        }
+      }
+    },
+    "Weekly": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوعي"
+          }
+        }
+      }
+    },
+    "Weekly Premium is an auto-renewable subscription. Payment is charged to your Apple Account at confirmation. It renews automatically each week unless cancelled at least 24 hours before the period ends. Manage or cancel in System Settings → Apple Account → Subscriptions. Lifetime Access is a one-time purchase.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاشتراك الأسبوعي المميّز يتجدد تلقائياً. تُخصم القيمة من حساب Apple الخاص بك عند التأكيد. ويتجدد تلقائياً كل أسبوع ما لم يتم إلغاؤه قبل 24 ساعة على الأقل من نهاية الفترة. يمكنك الإدارة أو الإلغاء من إعدادات النظام ← حساب Apple ← الاشتراكات. أما الوصول مدى الحياة فهو شراء لمرة واحدة."
+          }
+        }
+      }
+    },
+    "Welcome to": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرحباً بك في"
+          }
+        }
+      }
+    },
     "Welcome to Prompt Mint. Discover, save, and use powerful AI prompts.": {
       "extractionState": "manual",
       "localizations": {
@@ -2158,6 +2624,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مرحباً بك في Prompt Mint. اكتشف واحفظ واستخدم برومبتات ذكاء اصطناعي قوية."
+          }
+        }
+      }
+    },
+    "What would you like Claude to help with today?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بماذا تود أن يساعدك Claude اليوم؟"
           }
         }
       }
@@ -2173,24 +2649,12 @@
         }
       }
     },
-    "You've used all 3 free prompts. Unlock the full library to view this one.": {
-      "extractionState": "manual",
+    "What you can do": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لقد استخدمت كل البرومبتات المجانية الـ3. افتح المكتبة الكاملة لعرض هذا البرومبت."
-          }
-        }
-      }
-    },
-    "iCloud sync active": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مزامنة iCloud مفعّلة"
+            "value": "ما الذي يمكنك فعله"
           }
         }
       }
@@ -2206,354 +2670,44 @@
         }
       }
     },
-    "Marketing": {
+    "You've used all 3 free prompts. Unlock the full library to view this one.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "التسويق"
+            "value": "لقد استخدمت كل البرومبتات المجانية الـ3. افتح المكتبة الكاملة لعرض هذا البرومبت."
           }
         }
       }
     },
-    "Business": {
-      "extractionState": "manual",
+    "Your daily prompt": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأعمال"
+            "value": "برومبت اليوم"
           }
         }
       }
     },
-    "Career": {
-      "extractionState": "manual",
+    "Your favorites": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المهنة"
+            "value": "مفضّلاتك"
           }
         }
       }
     },
-    "Study": {
+    "iCloud sync active": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الدراسة"
-          }
-        }
-      }
-    },
-    "Health": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصحة"
-          }
-        }
-      }
-    },
-    "Design": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التصميم"
-          }
-        }
-      }
-    },
-    "Travel": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السفر"
-          }
-        }
-      }
-    },
-    "Finance": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المال"
-          }
-        }
-      }
-    },
-    "Communication": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التواصل"
-          }
-        }
-      }
-    },
-    "Parenting": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تربية الأبناء"
-          }
-        }
-      }
-    },
-    "Sales": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المبيعات"
-          }
-        }
-      }
-    },
-    "Cooking": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الطبخ"
-          }
-        }
-      }
-    },
-    "Education": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التعليم"
-          }
-        }
-      }
-    },
-    "Customer Support": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دعم العملاء"
-          }
-        }
-      }
-    },
-    "Research": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البحث"
-          }
-        }
-      }
-    },
-    "Social Media": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التواصل الاجتماعي"
-          }
-        }
-      }
-    },
-    "Technology": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التقنية"
-          }
-        }
-      }
-    },
-    "Real Estate": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العقارات"
-          }
-        }
-      }
-    },
-    "Relationships": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العلاقات"
-          }
-        }
-      }
-    },
-    "Creative Writing": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكتابة الإبداعية"
-          }
-        }
-      }
-    },
-    "Personal Development": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التطوير الشخصي"
-          }
-        }
-      }
-    },
-    "Science": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العلوم"
-          }
-        }
-      }
-    },
-    "History": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التاريخ"
-          }
-        }
-      }
-    },
-    "Culture": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الثقافة"
-          }
-        }
-      }
-    },
-    "Language Learning": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعلّم اللغات"
-          }
-        }
-      }
-    },
-    "Sustainability": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستدامة"
-          }
-        }
-      }
-    },
-    "Music": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الموسيقى"
-          }
-        }
-      }
-    },
-    "Film & TV": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الأفلام والتلفزيون"
-          }
-        }
-      }
-    },
-    "Email": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البريد الإلكتروني"
-          }
-        }
-      }
-    },
-    "HR": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الموارد البشرية"
-          }
-        }
-      }
-    },
-    "Entrepreneurship": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ريادة الأعمال"
-          }
-        }
-      }
-    },
-    "Product Management": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إدارة المنتجات"
+            "value": "مزامنة iCloud مفعّلة"
           }
         }
       }
