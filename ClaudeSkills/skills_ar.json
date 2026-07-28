@@ -1,0 +1,2602 @@
+[
+  {
+    "id": "3b78aefa-2d91-4e35-90c5-3104658a4aab",
+    "title": "Follow-Up After Interview",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "career",
+      "professional"
+    ],
+    "prompt": "Write a concise follow-up email after a job interview. Reference one specific topic discussed, express gratitude, and reaffirm your interest. Under 150 words.",
+    "description": "Email prompt: Follow-Up After Interview"
+  },
+  {
+    "id": "e9065d09-e010-47b1-ad5f-f0d047921757",
+    "title": "Cold Outreach Email",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "business",
+      "outreach"
+    ],
+    "prompt": "Draft a cold outreach email to a potential business partner. Explain mutual benefit clearly, avoid salesy language, include one specific CTA, and stay under 200 words.",
+    "description": "Email prompt: Cold Outreach Email"
+  },
+  {
+    "id": "1ade4b3d-8f91-4059-aa32-d94f850e915c",
+    "title": "Project Update to Stakeholders",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "project management",
+      "professional"
+    ],
+    "prompt": "Write a project status update email for stakeholders. Cover: progress made this week, upcoming milestones, any blockers, and what's needed from them. Professional and scannable.",
+    "description": "Email prompt: Project Update to Stakeholders"
+  },
+  {
+    "id": "06a3b027-377c-426e-95d8-28d90abfbf58",
+    "title": "Apology for Delay",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "professional",
+      "apology"
+    ],
+    "prompt": "Write a professional apology email for a delayed deliverable. Acknowledge the delay, briefly explain (without excuses), state the new deadline, and offer assurance it won't recur.",
+    "description": "Email prompt: Apology for Delay"
+  },
+  {
+    "id": "bbebf4d7-ab7d-4022-8d44-24ce6a6374b0",
+    "title": "Meeting Request",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "professional",
+      "meeting"
+    ],
+    "prompt": "Write a meeting request email for a 30-minute call. Clearly state the purpose, suggest three specific time slots, and include a brief agenda so the recipient can prepare.",
+    "description": "Email prompt: Meeting Request"
+  },
+  {
+    "id": "234c6c74-0041-4319-8da5-bcfddaab9cc0",
+    "title": "Thank You to a Mentor",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "gratitude",
+      "personal"
+    ],
+    "prompt": "Write a heartfelt thank-you email to a mentor who helped you land a new opportunity. Be specific about what they did and how it made a difference. Warm and genuine.",
+    "description": "Email prompt: Thank You to a Mentor"
+  },
+  {
+    "id": "29119128-6b5e-41b0-ad53-b29032462f5d",
+    "title": "Decline a Job Offer Gracefully",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "career",
+      "professional"
+    ],
+    "prompt": "Write a polite email declining a job offer while keeping the relationship positive. Express gratitude, be honest but vague about the reason, and leave the door open.",
+    "description": "Email prompt: Decline a Job Offer Gracefully"
+  },
+  {
+    "id": "b307f88b-5199-4f6c-989a-cd1db6153570",
+    "title": "Request a Testimonial",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "business",
+      "client"
+    ],
+    "prompt": "Write an email asking a satisfied client for a testimonial. Explain where it'll be used, make it easy by suggesting what they could cover, and keep it low-pressure.",
+    "description": "Email prompt: Request a Testimonial"
+  },
+  {
+    "id": "e1c0c1d0-888d-4e26-a28a-8abb8c656ac8",
+    "title": "Salary Negotiation",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "career",
+      "negotiation"
+    ],
+    "prompt": "Write a professional email negotiating a job offer salary. State the desired number confidently, reference market data and your qualifications, and express continued enthusiasm for the role.",
+    "description": "Email prompt: Salary Negotiation"
+  },
+  {
+    "id": "5f238c47-2665-45d7-9e55-56a9de5cdba8",
+    "title": "Subscription Cancellation Request",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "consumer",
+      "formal"
+    ],
+    "prompt": "Write a firm but polite email requesting cancellation of a subscription. State the account details, the desired cancellation date, and request confirmation. No fluff.",
+    "description": "Email prompt: Subscription Cancellation Request"
+  },
+  {
+    "id": "e6ccc54d-9ea1-48f5-b11c-f398c2fff55c",
+    "title": "Introduce Two Contacts",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "networking",
+      "professional"
+    ],
+    "prompt": "Write a mutual introduction email connecting two colleagues who would benefit from knowing each other. Briefly explain who each person is and exactly why the connection is valuable.",
+    "description": "Email prompt: Introduce Two Contacts"
+  },
+  {
+    "id": "8336fc98-ca96-478b-84a1-0cc50ab2cfad",
+    "title": "Announce a Product Launch",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "product",
+      "internal"
+    ],
+    "prompt": "Write an internal announcement email for a new product launching next week. Include the launch date, key features, how it impacts the team, and who to contact with questions.",
+    "description": "Email prompt: Announce a Product Launch"
+  },
+  {
+    "id": "fc6401b6-4006-46b1-816b-276132cc6f0e",
+    "title": "Welcome New Team Member",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "HR",
+      "onboarding"
+    ],
+    "prompt": "Write a warm welcome email to a new team member starting Monday. Include a brief intro to the team culture, what to expect in week one, and who their go-to contacts are.",
+    "description": "Email prompt: Welcome New Team Member"
+  },
+  {
+    "id": "76e0d787-f463-486d-8b5b-f73395ba6841",
+    "title": "Request Feedback on Work",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "professional",
+      "feedback"
+    ],
+    "prompt": "Write an email to your manager requesting feedback on a recent project. Be specific about what you'd like feedback on and why it matters for your growth.",
+    "description": "Email prompt: Request Feedback on Work"
+  },
+  {
+    "id": "a2c4bfcd-a80c-4d13-9935-bbd7800c0f3f",
+    "title": "Vendor Negotiation Email",
+    "category": "الكتابة",
+    "subcategory": "Email",
+    "tags": [
+      "email",
+      "negotiation",
+      "vendor"
+    ],
+    "prompt": "Write an email to a vendor negotiating better pricing on a recurring service. Reference the volume of business, loyalty, and market alternatives. Firm but respectful tone.",
+    "description": "Email prompt: Vendor Negotiation Email"
+  },
+  {
+    "id": "cb3bcd6a-4147-4bc3-8b0e-8cadb89769d6",
+    "title": "How-To Guide Introduction",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "content",
+      "SEO"
+    ],
+    "prompt": "Write an engaging introduction for a how-to blog post. Hook the reader with the problem they're facing, promise a solution, and briefly outline what they'll learn. 150 words.",
+    "description": "Blog Posts prompt: How-To Guide Introduction"
+  },
+  {
+    "id": "59d01275-0bbe-4b0d-96f3-6bd0367f2313",
+    "title": "Listicle Opening",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "content",
+      "listicle"
+    ],
+    "prompt": "Write a compelling opening for a listicle blog post. State the benefit upfront, briefly validate why this list matters, and set expectations for what they'll get. Punchy and direct.",
+    "description": "Blog Posts prompt: Listicle Opening"
+  },
+  {
+    "id": "ad4cf877-fd17-4a05-b33c-98368f034f28",
+    "title": "Opinion Piece Thesis",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "opinion",
+      "content"
+    ],
+    "prompt": "Write a strong thesis paragraph for an opinion blog post. Make a bold, defensible claim, acknowledge the opposing view briefly, and signal the argument you'll make.",
+    "description": "Blog Posts prompt: Opinion Piece Thesis"
+  },
+  {
+    "id": "dcf29c4c-212c-4429-8de3-60792b54ebb8",
+    "title": "Case Study Blog Post",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "case study",
+      "content"
+    ],
+    "prompt": "Write a 400-word blog post structured as a case study. Include: the client's problem, the approach taken, specific results achieved, and a key takeaway for readers.",
+    "description": "Blog Posts prompt: Case Study Blog Post"
+  },
+  {
+    "id": "c12ab931-513f-46c2-b93a-a9f8443cdd62",
+    "title": "SEO Meta Description",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "SEO",
+      "meta"
+    ],
+    "prompt": "Write an SEO meta description (under 160 characters) for a blog post. Include the primary keyword naturally, highlight the benefit, and include a soft CTA.",
+    "description": "Blog Posts prompt: SEO Meta Description"
+  },
+  {
+    "id": "81972549-24fd-4da1-b6aa-266c5ddb1dbc",
+    "title": "Blog Post Conclusion",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "content",
+      "writing"
+    ],
+    "prompt": "Write a strong conclusion for a blog post. Summarize the key insight in one sentence, give readers one immediate action to take, and end with a thought that sticks.",
+    "description": "Blog Posts prompt: Blog Post Conclusion"
+  },
+  {
+    "id": "d325e1ec-8570-48b3-9eec-2ed8c332b36d",
+    "title": "Thought Leadership Post",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "thought leadership",
+      "industry"
+    ],
+    "prompt": "Write a 300-word thought leadership blog post on a trend in your industry. Share a contrarian perspective, back it with one concrete example, and end with a forward-looking insight.",
+    "description": "Blog Posts prompt: Thought Leadership Post"
+  },
+  {
+    "id": "f9e21caa-5e5d-4249-b8d2-164e147d1c9b",
+    "title": "Personal Story Blog Intro",
+    "category": "الكتابة",
+    "subcategory": "Blog Posts",
+    "tags": [
+      "blog",
+      "personal",
+      "storytelling"
+    ],
+    "prompt": "Write an opening paragraph for a personal story blog post. Start in the middle of the action, use sensory detail, and end the paragraph with a question or tension that pulls readers in.",
+    "description": "Blog Posts prompt: Personal Story Blog Intro"
+  },
+  {
+    "id": "dba5dd8c-d623-4709-9cb5-fccda442ad69",
+    "title": "Short Story Opening",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "storytelling"
+    ],
+    "prompt": "Write the opening paragraph of a short story. Establish setting and character voice in the first sentence, introduce an immediate tension or question by the third, and end on an image that lingers.",
+    "description": "Creative Writing prompt: Short Story Opening"
+  },
+  {
+    "id": "c88e4d1e-0d90-431d-9553-f483f5d42177",
+    "title": "Character Description",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "character"
+    ],
+    "prompt": "Write a vivid 100-word character description. Reveal personality through physical detail and one specific habit or mannerism. Avoid clichés. Make the reader curious about them.",
+    "description": "Creative Writing prompt: Character Description"
+  },
+  {
+    "id": "bcccf5e1-ae62-434d-8d00-ea808697bb36",
+    "title": "Dialogue Scene",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "dialogue"
+    ],
+    "prompt": "Write a 200-word dialogue scene between two characters who want different things but won't say so directly. Use subtext. What's not said should matter as much as what is.",
+    "description": "Creative Writing prompt: Dialogue Scene"
+  },
+  {
+    "id": "ef7e7d57-7b9e-460a-8b19-c2856ab996d6",
+    "title": "Scene Setting",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "setting"
+    ],
+    "prompt": "Write a 150-word description of a place that feels lived-in and real. Use two unexpected sensory details. The setting should reflect the mood of the character experiencing it.",
+    "description": "Creative Writing prompt: Scene Setting"
+  },
+  {
+    "id": "20218190-d6c4-4d2d-b2f9-d598cca7ed2f",
+    "title": "Flash Fiction",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "flash fiction"
+    ],
+    "prompt": "Write a complete flash fiction story in exactly 100 words. It must have a beginning, middle, and end. Include one surprising turn. Every word must earn its place.",
+    "description": "Creative Writing prompt: Flash Fiction"
+  },
+  {
+    "id": "d3a8a9d7-91c3-4e03-b689-a7e67a127848",
+    "title": "First Person Monologue",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "monologue"
+    ],
+    "prompt": "Write a 200-word first-person interior monologue for a character making a difficult decision. Show the contradiction in their thinking. Avoid telling the reader what to feel.",
+    "description": "Creative Writing prompt: First Person Monologue"
+  },
+  {
+    "id": "04cdeeac-bbc7-4853-b848-de7b14ba5ed3",
+    "title": "Fantasy World Building Paragraph",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "fantasy"
+    ],
+    "prompt": "Write a 150-word paragraph that introduces a fantasy world through the eyes of someone who lives there (not a tourist). The magic system and social rules should emerge naturally, not be explained.",
+    "description": "Creative Writing prompt: Fantasy World Building Paragraph"
+  },
+  {
+    "id": "f0e6808a-4c0d-40bd-b230-5deeb5118a5c",
+    "title": "Unreliable Narrator Opening",
+    "category": "الكتابة",
+    "subcategory": "Creative Writing",
+    "tags": [
+      "fiction",
+      "creative",
+      "narrative"
+    ],
+    "prompt": "Write the opening of a story with an unreliable narrator. The reader should sense something is off without being told directly. Use the narrator's blind spots to create intrigue.",
+    "description": "Creative Writing prompt: Unreliable Narrator Opening"
+  },
+  {
+    "id": "7e5b8c2e-ac5b-426c-aa16-d7c8c298ca36",
+    "title": "Product Headline",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "marketing",
+      "headlines"
+    ],
+    "prompt": "Write 5 product headline variations for a landing page. Each should be under 10 words, lead with the benefit (not the feature), and create curiosity or urgency.",
+    "description": "Copywriting prompt: Product Headline"
+  },
+  {
+    "id": "f7bbfeaa-1725-4e30-8a2b-c28ce5358d21",
+    "title": "Hero Section Copy",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "marketing",
+      "SaaS"
+    ],
+    "prompt": "Write hero section copy for a SaaS product landing page. Include: headline, one-sentence subheadline, and a CTA button label. The headline should speak directly to the user's pain.",
+    "description": "Copywriting prompt: Hero Section Copy"
+  },
+  {
+    "id": "f0935217-0dc8-440c-9525-2aef0f53adde",
+    "title": "Email Subject Lines",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "email marketing",
+      "subject lines"
+    ],
+    "prompt": "Write 10 email subject line variations for a promotional email. Mix curiosity, urgency, personalization, and benefit-driven approaches. Keep each under 50 characters.",
+    "description": "Copywriting prompt: Email Subject Lines"
+  },
+  {
+    "id": "bc1aa10f-77a6-48d3-b75c-2539a6a4eac1",
+    "title": "Value Proposition Statement",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "marketing",
+      "positioning"
+    ],
+    "prompt": "Write a clear value proposition in one sentence. Format: [We help] [target customer] [achieve outcome] [by/through] [your differentiator]. Then write two alternative framings.",
+    "description": "Copywriting prompt: Value Proposition Statement"
+  },
+  {
+    "id": "9d98da4d-15aa-41fd-99ba-1ff47aaa3e86",
+    "title": "Social Proof Section",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "marketing",
+      "conversion"
+    ],
+    "prompt": "Write copy for a social proof section on a landing page. Include a short testimonial (invent one as an example), a stat, and a brief context sentence. Under 80 words total.",
+    "description": "Copywriting prompt: Social Proof Section"
+  },
+  {
+    "id": "2a9957a0-55ef-4a3c-9a0b-b50c73163945",
+    "title": "CTA Button Copy",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "UX",
+      "conversion"
+    ],
+    "prompt": "Write 10 CTA button label alternatives for a free trial signup. Avoid generic 'Sign Up' and 'Get Started.' Each should create desire or reduce friction. Max 5 words each.",
+    "description": "Copywriting prompt: CTA Button Copy"
+  },
+  {
+    "id": "94880bd6-a7ac-474d-873b-b682da62b218",
+    "title": "About Page Copy",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "brand",
+      "about"
+    ],
+    "prompt": "Write a 150-word About page for a small business. Lead with the mission (not the history), convey the team's personality, and end with a statement that builds trust.",
+    "description": "Copywriting prompt: About Page Copy"
+  },
+  {
+    "id": "365a584d-bdf5-4664-b6da-097c8cfc40ad",
+    "title": "App Store Description",
+    "category": "الكتابة",
+    "subcategory": "Copywriting",
+    "tags": [
+      "copy",
+      "app store",
+      "mobile"
+    ],
+    "prompt": "Write the first paragraph of an App Store product description. Hook in the first line, clearly state what the app does in one sentence, and list three specific things users can do.",
+    "description": "Copywriting prompt: App Store Description"
+  },
+  {
+    "id": "3c504ec3-b921-4894-8919-9a3c943ea66f",
+    "title": "Essay Thesis Statement",
+    "category": "الكتابة",
+    "subcategory": "Academic",
+    "tags": [
+      "academic",
+      "essay",
+      "writing"
+    ],
+    "prompt": "Write three strong thesis statement options for an academic essay. Each should make a specific, arguable claim (not a fact or observation) and signal the essay's structure.",
+    "description": "Academic prompt: Essay Thesis Statement"
+  },
+  {
+    "id": "c11d384f-e074-4610-aff8-07bcfc5899cb",
+    "title": "Literature Review Paragraph",
+    "category": "الكتابة",
+    "subcategory": "Academic",
+    "tags": [
+      "academic",
+      "research",
+      "literature review"
+    ],
+    "prompt": "Write a literature review paragraph that synthesizes three sources on the same topic. Show where they agree, where they diverge, and identify the gap your work addresses.",
+    "description": "Academic prompt: Literature Review Paragraph"
+  },
+  {
+    "id": "bf5200d9-0fa6-401d-9ade-18e505d3d949",
+    "title": "Abstract",
+    "category": "الكتابة",
+    "subcategory": "Academic",
+    "tags": [
+      "academic",
+      "research",
+      "abstract"
+    ],
+    "prompt": "Write an academic abstract (200 words) for a research paper. Include: research question, methodology, key findings, and significance. Dense and precise — every sentence carries weight.",
+    "description": "Academic prompt: Abstract"
+  },
+  {
+    "id": "a1a3f626-47d7-4891-8661-df882183d5d5",
+    "title": "Argument Rebuttal Paragraph",
+    "category": "الكتابة",
+    "subcategory": "Academic",
+    "tags": [
+      "academic",
+      "argumentation",
+      "essay"
+    ],
+    "prompt": "Write a paragraph that steelmans an opposing argument and then refutes it. First, present the opposing view as fairly as possible. Then dismantle it with evidence, not dismissal.",
+    "description": "Academic prompt: Argument Rebuttal Paragraph"
+  },
+  {
+    "id": "36c35d30-d487-43cc-b287-3602227b2363",
+    "title": "Research Question Refinement",
+    "category": "الكتابة",
+    "subcategory": "Academic",
+    "tags": [
+      "academic",
+      "research",
+      "methodology"
+    ],
+    "prompt": "Take a broad research topic and write three progressively more specific and researchable research questions from it. Each should be narrower and more empirically answerable than the last.",
+    "description": "Academic prompt: Research Question Refinement"
+  },
+  {
+    "id": "403fad8c-f1e7-4ad8-bdea-5dd47c9b8359",
+    "title": "Citation Integration",
+    "category": "الكتابة",
+    "subcategory": "Academic",
+    "tags": [
+      "academic",
+      "citation",
+      "writing"
+    ],
+    "prompt": "Write a paragraph that integrates a direct quote, a paraphrase, and a summary from different sources — all on the same topic. Show how to weave citations into analysis naturally.",
+    "description": "Academic prompt: Citation Integration"
+  },
+  {
+    "id": "44d77438-68e2-4b81-bc6d-a48ce98a5775",
+    "title": "API Documentation Endpoint",
+    "category": "الكتابة",
+    "subcategory": "Technical Writing",
+    "tags": [
+      "technical",
+      "API",
+      "documentation"
+    ],
+    "prompt": "Write documentation for a single REST API endpoint. Include: endpoint URL, method, description, request parameters, request body example, response example, and error codes.",
+    "description": "Technical Writing prompt: API Documentation Endpoint"
+  },
+  {
+    "id": "dfb76f24-6c77-454d-8455-69084cdc6a66",
+    "title": "README Introduction",
+    "category": "الكتابة",
+    "subcategory": "Technical Writing",
+    "tags": [
+      "technical",
+      "documentation",
+      "README"
+    ],
+    "prompt": "Write the introduction section of a README for an open-source project. Include: what it does, who it's for, one key use case, and a brief 'why this exists' statement.",
+    "description": "Technical Writing prompt: README Introduction"
+  },
+  {
+    "id": "3f02ec59-9427-4e62-bc68-1d5bc73bfb97",
+    "title": "Error Message Copy",
+    "category": "الكتابة",
+    "subcategory": "Technical Writing",
+    "tags": [
+      "technical",
+      "UX writing",
+      "errors"
+    ],
+    "prompt": "Write 5 user-facing error messages for a web app. Each should clearly state what happened, avoid blaming the user, and tell them what to do next. Plain language only.",
+    "description": "Technical Writing prompt: Error Message Copy"
+  },
+  {
+    "id": "3ddc1999-19f9-4a86-bff0-ba707fae4de5",
+    "title": "Release Notes",
+    "category": "الكتابة",
+    "subcategory": "Technical Writing",
+    "tags": [
+      "technical",
+      "product",
+      "release notes"
+    ],
+    "prompt": "Write release notes for a software update. Organize into: New Features, Improvements, and Bug Fixes. Each item should be one sentence, written from the user's perspective (what they can now do).",
+    "description": "Technical Writing prompt: Release Notes"
+  },
+  {
+    "id": "1f632c3f-363b-4647-a918-395a703954f9",
+    "title": "Runbook Step",
+    "category": "الكتابة",
+    "subcategory": "Technical Writing",
+    "tags": [
+      "technical",
+      "DevOps",
+      "documentation"
+    ],
+    "prompt": "Write a runbook step for a DevOps procedure. Include: objective, prerequisites, exact commands with explanations, expected output, and what to do if it fails.",
+    "description": "Technical Writing prompt: Runbook Step"
+  },
+  {
+    "id": "a1138c6b-8356-43b3-93f4-ec1c10052eaf",
+    "title": "Refactor Function",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "refactoring",
+      "code quality"
+    ],
+    "prompt": "Review this Python function and refactor it for clarity and performance. Use type hints, break logic into helper functions where appropriate, and add a docstring. Show before and after.",
+    "description": "Python prompt: Refactor Function"
+  },
+  {
+    "id": "afc60657-5ccc-4df1-9222-7a5aab0b31c9",
+    "title": "Write Unit Tests",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "testing",
+      "pytest"
+    ],
+    "prompt": "Write comprehensive unit tests for this Python function using pytest. Cover: happy path, edge cases, invalid inputs, and boundary conditions. Use fixtures where appropriate.",
+    "description": "Python prompt: Write Unit Tests"
+  },
+  {
+    "id": "2f41ebb3-8696-4bc9-b130-9bf5e2e51097",
+    "title": "Async Function",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "async",
+      "asyncio"
+    ],
+    "prompt": "Convert this synchronous Python function to async using asyncio. Handle exceptions properly, avoid blocking the event loop, and explain each change made.",
+    "description": "Python prompt: Async Function"
+  },
+  {
+    "id": "f098e0f6-092d-4b05-be37-69e3f629d029",
+    "title": "Data Class",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "dataclass",
+      "OOP"
+    ],
+    "prompt": "Rewrite this Python class using dataclass. Add field defaults where sensible, include __post_init__ for validation, and add a to_dict method. Show the comparison.",
+    "description": "Python prompt: Data Class"
+  },
+  {
+    "id": "a29eb03a-a874-4689-92be-5dcde8852719",
+    "title": "Context Manager",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "context manager",
+      "patterns"
+    ],
+    "prompt": "Write a Python context manager for resource management. Implement both __enter__ and __exit__, handle exceptions in __exit__, and show an example usage.",
+    "description": "Python prompt: Context Manager"
+  },
+  {
+    "id": "9fbb9e4b-80a6-46d0-bcba-afd0a34d340a",
+    "title": "List Comprehension",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "comprehension",
+      "pythonic"
+    ],
+    "prompt": "Rewrite these nested for loops as a Pythonic list/dict/set comprehension. If a comprehension would hurt readability, explain why and suggest the cleaner alternative.",
+    "description": "Python prompt: List Comprehension"
+  },
+  {
+    "id": "68864ec6-8779-4e90-8058-80949432e429",
+    "title": "Error Handling",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "error handling",
+      "exceptions"
+    ],
+    "prompt": "Add robust error handling to this Python function. Use specific exception types (not bare except), log errors appropriately, and ensure resources are cleaned up on failure.",
+    "description": "Python prompt: Error Handling"
+  },
+  {
+    "id": "ec05a6d8-45ba-44b1-8124-7a1cfa27f5d6",
+    "title": "Decorator",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "decorator",
+      "logging"
+    ],
+    "prompt": "Write a Python decorator that adds logging to any function. Log the function name, arguments, return value, and execution time. Handle exceptions without swallowing them.",
+    "description": "Python prompt: Decorator"
+  },
+  {
+    "id": "b6220e97-d8f6-4ab7-8c20-70347385bd24",
+    "title": "Generator",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "generator",
+      "memory"
+    ],
+    "prompt": "Rewrite this function to use a Python generator instead of building a list in memory. Explain the memory benefit and show how to consume it.",
+    "description": "Python prompt: Generator"
+  },
+  {
+    "id": "72869c21-241c-40e7-927f-9580e3aa38a3",
+    "title": "Type Hints",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "type hints",
+      "mypy"
+    ],
+    "prompt": "Add complete type hints to this Python code. Use generics where appropriate, handle Optional correctly, and add a Protocol for any duck-typed interfaces.",
+    "description": "Python prompt: Type Hints"
+  },
+  {
+    "id": "c836aa79-21eb-4875-9822-bf66b3fa965d",
+    "title": "Pathlib Refactor",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "pathlib",
+      "files"
+    ],
+    "prompt": "Rewrite this code that uses os.path to use pathlib.Path instead. Show the modern equivalents for each operation and explain any behavioral differences.",
+    "description": "Python prompt: Pathlib Refactor"
+  },
+  {
+    "id": "84abfc5e-ad37-48cb-8c62-701d9924322b",
+    "title": "Pydantic Model",
+    "category": "البرمجة",
+    "subcategory": "Python",
+    "tags": [
+      "python",
+      "pydantic",
+      "validation"
+    ],
+    "prompt": "Create a Pydantic model for this data structure. Add field validators, custom error messages, and a Config class with sensible settings. Show parsing and validation.",
+    "description": "Python prompt: Pydantic Model"
+  },
+  {
+    "id": "26996664-4b29-4a0b-9d89-6a48d98515c0",
+    "title": "Promise to Async/Await",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "async",
+      "promises"
+    ],
+    "prompt": "Rewrite this Promise chain as async/await. Handle errors with try/catch, avoid unhandled promise rejections, and keep the same behavior. Explain each transformation.",
+    "description": "JavaScript prompt: Promise to Async/Await"
+  },
+  {
+    "id": "b4009e6b-ec3e-4d3e-939c-3ce4212a8d7f",
+    "title": "React Component",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "React",
+      "components"
+    ],
+    "prompt": "Write a React functional component for this UI. Use hooks correctly, avoid unnecessary re-renders, and add PropTypes or TypeScript types. Include a usage example.",
+    "description": "JavaScript prompt: React Component"
+  },
+  {
+    "id": "6749514b-75c2-4da5-96df-5d954c83a942",
+    "title": "Array Methods",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "array methods",
+      "functional"
+    ],
+    "prompt": "Rewrite this imperative loop logic using JavaScript array methods (map, filter, reduce, find, some, every). Show the declarative equivalent and explain readability tradeoffs.",
+    "description": "JavaScript prompt: Array Methods"
+  },
+  {
+    "id": "85dc92e8-4a4a-4cb9-bb15-31f99139caef",
+    "title": "Event Debounce",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "debounce",
+      "events"
+    ],
+    "prompt": "Write a debounce function from scratch. Explain how it works, show usage with an input event listener, and add a leading-edge option.",
+    "description": "JavaScript prompt: Event Debounce"
+  },
+  {
+    "id": "a64c9ebf-412c-4dc9-aebe-6d3da5395d54",
+    "title": "Fetch with Error Handling",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "fetch",
+      "HTTP"
+    ],
+    "prompt": "Write a fetch wrapper that handles network errors, non-2xx responses, and JSON parsing errors. Return a typed result object instead of throwing. Add timeout support.",
+    "description": "JavaScript prompt: Fetch with Error Handling"
+  },
+  {
+    "id": "d9378a0c-1d7e-4b6d-98c9-312efebcb48f",
+    "title": "Module Pattern",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "modules",
+      "ES6"
+    ],
+    "prompt": "Refactor this code to use ES modules. Show proper import/export syntax, explain named vs default exports, and restructure for clear public/private separation.",
+    "description": "JavaScript prompt: Module Pattern"
+  },
+  {
+    "id": "7ad75540-84cf-4183-a71b-c7801ecd7987",
+    "title": "Local Storage Helper",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "localStorage",
+      "browser"
+    ],
+    "prompt": "Write a type-safe localStorage helper with get, set, remove, and clear methods. Handle JSON parsing errors, add optional expiry support, and work server-side safely.",
+    "description": "JavaScript prompt: Local Storage Helper"
+  },
+  {
+    "id": "2f03c70e-3e62-41c3-b66d-bafc3ef8d7bb",
+    "title": "Closure Example",
+    "category": "البرمجة",
+    "subcategory": "JavaScript",
+    "tags": [
+      "javascript",
+      "closure",
+      "fundamentals"
+    ],
+    "prompt": "Write a clear example of JavaScript closure. Show a practical use case (like a counter or memoize function), explain what's captured, and demonstrate the gotcha with loops.",
+    "description": "JavaScript prompt: Closure Example"
+  },
+  {
+    "id": "8516a3d5-533c-42fb-a95d-63a4c741cffb",
+    "title": "Async/Await Refactor",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "async",
+      "concurrency"
+    ],
+    "prompt": "Refactor this completion-handler-based Swift function to use async/await. Handle errors with do/catch, mark throwing correctly, and update the call sites.",
+    "description": "Swift prompt: Async/Await Refactor"
+  },
+  {
+    "id": "3a7dae35-b3bf-4696-8818-6b57e3305be3",
+    "title": "SwiftUI View",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "SwiftUI",
+      "iOS"
+    ],
+    "prompt": "Write a SwiftUI view for this UI component. Use @State and @Binding correctly, follow the single responsibility principle, and add a PreviewProvider.",
+    "description": "Swift prompt: SwiftUI View"
+  },
+  {
+    "id": "06f394ce-886c-4cc5-a059-539f846e69a1",
+    "title": "Protocol Extension",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "protocol",
+      "extension"
+    ],
+    "prompt": "Write a Swift protocol with a default implementation via extension. Show a concrete type that conforms, one that overrides the default, and explain the dispatch rules.",
+    "description": "Swift prompt: Protocol Extension"
+  },
+  {
+    "id": "29c0800a-8c2e-4555-b1cf-b111328a225f",
+    "title": "Generic Function",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "generics",
+      "type system"
+    ],
+    "prompt": "Write a generic Swift function that works on multiple types. Use type constraints (where clause) to limit generics sensibly. Show concrete type usage examples.",
+    "description": "Swift prompt: Generic Function"
+  },
+  {
+    "id": "b93ea37d-9949-4e46-8eea-2c3462f7115c",
+    "title": "Combine Pipeline",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "Combine",
+      "reactive"
+    ],
+    "prompt": "Write a Combine pipeline that fetches data, decodes JSON, handles errors, and publishes to a @Published property. Show the subscriber side too.",
+    "description": "Swift prompt: Combine Pipeline"
+  },
+  {
+    "id": "51f20c48-3744-4cc1-8c43-ada2675fecb3",
+    "title": "Error Enum",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "error handling",
+      "enums"
+    ],
+    "prompt": "Define a Swift Error enum for a network layer. Add associated values for relevant context, implement LocalizedError for user-facing messages, and show throw/catch usage.",
+    "description": "Swift prompt: Error Enum"
+  },
+  {
+    "id": "7ecb66cc-0d9f-4fc3-9815-9a3e76e35b45",
+    "title": "Property Wrappers",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "property wrapper",
+      "Swift"
+    ],
+    "prompt": "Write a custom Swift property wrapper. Show @propertyWrapper, the wrappedValue, and optionally projectedValue. Use a practical example like @Clamped or @Trimmed.",
+    "description": "Swift prompt: Property Wrappers"
+  },
+  {
+    "id": "6d520b4a-23b3-4e61-a68f-877205a12325",
+    "title": "Actor",
+    "category": "البرمجة",
+    "subcategory": "Swift",
+    "tags": [
+      "swift",
+      "actor",
+      "concurrency"
+    ],
+    "prompt": "Rewrite this class to use a Swift Actor for thread safety. Show how to call its methods from async contexts, use nonisolated for pure functions, and explain what changed.",
+    "description": "Swift prompt: Actor"
+  },
+  {
+    "id": "22284039-3e0e-48e2-a643-59fcfb653abf",
+    "title": "Query Optimization",
+    "category": "البرمجة",
+    "subcategory": "SQL",
+    "tags": [
+      "SQL",
+      "performance",
+      "database"
+    ],
+    "prompt": "Analyze this SQL query and optimize it. Check for: missing indexes, N+1 patterns, unnecessary columns in SELECT, subqueries that should be joins, and result set size.",
+    "description": "SQL prompt: Query Optimization"
+  },
+  {
+    "id": "3f426101-4c16-4ecd-b735-5250ed15520b",
+    "title": "Window Function",
+    "category": "البرمجة",
+    "subcategory": "SQL",
+    "tags": [
+      "SQL",
+      "window functions",
+      "analytics"
+    ],
+    "prompt": "Rewrite this query using SQL window functions (OVER, PARTITION BY, ROW_NUMBER, RANK, LAG, LEAD). Explain what each window function does and why it's cleaner.",
+    "description": "SQL prompt: Window Function"
+  },
+  {
+    "id": "bfc12a5b-8c11-4fb7-af82-338f18530186",
+    "title": "CTE Refactor",
+    "category": "البرمجة",
+    "subcategory": "SQL",
+    "tags": [
+      "SQL",
+      "CTE",
+      "readability"
+    ],
+    "prompt": "Refactor this complex nested subquery into CTEs. Name each CTE clearly, add a comment explaining its purpose, and show how the final query reads better.",
+    "description": "SQL prompt: CTE Refactor"
+  },
+  {
+    "id": "30523042-0a2a-4f8b-b1b5-1effbd2347d9",
+    "title": "Schema Design",
+    "category": "البرمجة",
+    "subcategory": "SQL",
+    "tags": [
+      "SQL",
+      "schema",
+      "database design"
+    ],
+    "prompt": "Design a normalized database schema for this use case. Show CREATE TABLE statements, choose appropriate data types, add constraints, and define foreign key relationships.",
+    "description": "SQL prompt: Schema Design"
+  },
+  {
+    "id": "239f3f42-9d74-4ace-9d58-0fc6ed0a392e",
+    "title": "Aggregation Query",
+    "category": "البرمجة",
+    "subcategory": "SQL",
+    "tags": [
+      "SQL",
+      "aggregation",
+      "analytics"
+    ],
+    "prompt": "Write a SQL query that aggregates this data. Use GROUP BY correctly, add HAVING for post-aggregation filtering, and include percentage/ratio calculations using window functions.",
+    "description": "SQL prompt: Aggregation Query"
+  },
+  {
+    "id": "1ed6d0d2-80da-4555-9e85-c9c5b709455c",
+    "title": "Upsert Pattern",
+    "category": "البرمجة",
+    "subcategory": "SQL",
+    "tags": [
+      "SQL",
+      "upsert",
+      "DML"
+    ],
+    "prompt": "Write an upsert (INSERT or UPDATE) query for this table. Use the appropriate pattern for your database (ON CONFLICT for PostgreSQL, MERGE for SQL Server, etc.).",
+    "description": "SQL prompt: Upsert Pattern"
+  },
+  {
+    "id": "05624d17-2677-46cf-8a22-e1e184955015",
+    "title": "Debug Strategy",
+    "category": "البرمجة",
+    "subcategory": "Debugging",
+    "tags": [
+      "debugging",
+      "problem solving",
+      "process"
+    ],
+    "prompt": "Walk through a systematic debugging strategy for this bug. Use the scientific method: form a hypothesis, design a test, observe the result, repeat. Suggest specific tools.",
+    "description": "Debugging prompt: Debug Strategy"
+  },
+  {
+    "id": "ca86c521-3ad3-4a6e-93ff-c2fd2891a23e",
+    "title": "Read Stack Trace",
+    "category": "البرمجة",
+    "subcategory": "Debugging",
+    "tags": [
+      "debugging",
+      "stack trace",
+      "errors"
+    ],
+    "prompt": "Interpret this stack trace. Identify the root cause (not just the symptom), the call chain that led there, and the first place in application code (not library code) to investigate.",
+    "description": "Debugging prompt: Read Stack Trace"
+  },
+  {
+    "id": "4dea3740-d9fb-4a7f-85b8-1c24c469ce0c",
+    "title": "Race Condition",
+    "category": "البرمجة",
+    "subcategory": "Debugging",
+    "tags": [
+      "debugging",
+      "concurrency",
+      "race conditions"
+    ],
+    "prompt": "Identify potential race conditions in this concurrent code. Explain which shared state is at risk, under what timing conditions the bug manifests, and how to reproduce it reliably.",
+    "description": "Debugging prompt: Race Condition"
+  },
+  {
+    "id": "8c36d70d-acf1-40c8-aaee-f43d42284ce3",
+    "title": "Memory Leak",
+    "category": "البرمجة",
+    "subcategory": "Debugging",
+    "tags": [
+      "debugging",
+      "memory",
+      "performance"
+    ],
+    "prompt": "Analyze this code for memory leaks. Identify objects that won't be deallocated, explain the reference cycle or retain pattern causing it, and show the fix.",
+    "description": "Debugging prompt: Memory Leak"
+  },
+  {
+    "id": "7bf02f02-cf56-4561-9975-46816c878f69",
+    "title": "Regression Analysis",
+    "category": "البرمجة",
+    "subcategory": "Debugging",
+    "tags": [
+      "debugging",
+      "regression",
+      "git"
+    ],
+    "prompt": "This code worked before this commit. Analyze the diff and identify what change likely introduced the regression. Explain your reasoning step by step.",
+    "description": "Debugging prompt: Regression Analysis"
+  },
+  {
+    "id": "c14a4c4e-b494-4c0d-8b8b-66c254c8e909",
+    "title": "SOLID Review",
+    "category": "البرمجة",
+    "subcategory": "Architecture",
+    "tags": [
+      "architecture",
+      "SOLID",
+      "design principles"
+    ],
+    "prompt": "Review this code against the SOLID principles. Identify violations of each principle (if any), explain the concrete problem each violation causes, and suggest refactors.",
+    "description": "Architecture prompt: SOLID Review"
+  },
+  {
+    "id": "22cfca44-5fd9-46a9-9c1a-cc119337e0c7",
+    "title": "Repository Pattern",
+    "category": "البرمجة",
+    "subcategory": "Architecture",
+    "tags": [
+      "architecture",
+      "repository pattern",
+      "design patterns"
+    ],
+    "prompt": "Implement the Repository pattern for this data layer. Show the interface, a concrete implementation, and how the calling code changes. Explain the testability benefit.",
+    "description": "Architecture prompt: Repository Pattern"
+  },
+  {
+    "id": "9d0e49fa-959e-4148-8418-4250f7134d70",
+    "title": "Dependency Injection",
+    "category": "البرمجة",
+    "subcategory": "Architecture",
+    "tags": [
+      "architecture",
+      "dependency injection",
+      "testability"
+    ],
+    "prompt": "Refactor this code to use dependency injection. Show constructor injection, explain what's now injectable (and thus mockable), and update the initialization sites.",
+    "description": "Architecture prompt: Dependency Injection"
+  },
+  {
+    "id": "cea9f5bc-6859-4193-86c5-44dea432429a",
+    "title": "Event-Driven Design",
+    "category": "البرمجة",
+    "subcategory": "Architecture",
+    "tags": [
+      "architecture",
+      "event-driven",
+      "decoupling"
+    ],
+    "prompt": "Redesign this tightly-coupled code using an event-driven approach. Define the events, show publishers and subscribers, and explain how coupling is reduced.",
+    "description": "Architecture prompt: Event-Driven Design"
+  },
+  {
+    "id": "d0e7636c-a609-4024-9048-4f7629af4a54",
+    "title": "Layered Architecture",
+    "category": "البرمجة",
+    "subcategory": "Architecture",
+    "tags": [
+      "architecture",
+      "layers",
+      "organization"
+    ],
+    "prompt": "Organize this codebase into a layered architecture (Presentation, Business Logic, Data). Show where each piece of code belongs and what the dependency rules are between layers.",
+    "description": "Architecture prompt: Layered Architecture"
+  },
+  {
+    "id": "613bb104-10fe-467b-b413-facd8534f141",
+    "title": "API Design Review",
+    "category": "البرمجة",
+    "subcategory": "Architecture",
+    "tags": [
+      "architecture",
+      "API design",
+      "REST"
+    ],
+    "prompt": "Review this API design. Check for: RESTful conventions, consistent naming, appropriate HTTP methods, useful error responses, versioning strategy, and pagination.",
+    "description": "Architecture prompt: API Design Review"
+  },
+  {
+    "id": "bff7c4d7-05e6-41a6-98a0-29c81c4315d4",
+    "title": "Security Audit",
+    "category": "البرمجة",
+    "subcategory": "Code Review",
+    "tags": [
+      "code review",
+      "security",
+      "audit"
+    ],
+    "prompt": "Audit this code for security vulnerabilities. Check for: injection risks, authentication bypasses, insecure data handling, hardcoded secrets, and missing authorization checks.",
+    "description": "Code Review prompt: Security Audit"
+  },
+  {
+    "id": "1527f687-badd-47ec-9897-c578aecbbe5a",
+    "title": "Performance Review",
+    "category": "البرمجة",
+    "subcategory": "Code Review",
+    "tags": [
+      "code review",
+      "performance",
+      "optimization"
+    ],
+    "prompt": "Review this code for performance issues. Look for: O(n²) operations, unnecessary allocations, blocking calls on main thread, database query patterns, and caching opportunities.",
+    "description": "Code Review prompt: Performance Review"
+  },
+  {
+    "id": "13750b4d-a83d-4676-8181-53c6cb56fd7e",
+    "title": "Readability Review",
+    "category": "البرمجة",
+    "subcategory": "Code Review",
+    "tags": [
+      "code review",
+      "readability",
+      "clean code"
+    ],
+    "prompt": "Review this code for readability. Check: naming clarity, function length and purpose, comment quality (should explain why, not what), and consistency with surrounding code.",
+    "description": "Code Review prompt: Readability Review"
+  },
+  {
+    "id": "7e303a96-5f76-479c-a707-8e4543b300d7",
+    "title": "Test Coverage Review",
+    "category": "البرمجة",
+    "subcategory": "Code Review",
+    "tags": [
+      "code review",
+      "testing",
+      "coverage"
+    ],
+    "prompt": "Review the test coverage for this code. Identify: untested paths, missing edge cases, tests that test implementation rather than behavior, and brittle test patterns.",
+    "description": "Code Review prompt: Test Coverage Review"
+  },
+  {
+    "id": "dba7d575-2294-4bde-b419-e02692f2464d",
+    "title": "LinkedIn Thought Leadership Post",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "linkedin",
+      "thought leadership",
+      "social"
+    ],
+    "prompt": "Write a LinkedIn thought leadership post on an industry trend. Open with a bold or counterintuitive statement, support with one specific example or stat, and end with a question that invites comments. Under 200 words. No hashtag spam.",
+    "description": "Social Media prompt: LinkedIn Thought Leadership Post"
+  },
+  {
+    "id": "07b8f35e-651c-452f-b0ad-bb38af940564",
+    "title": "Twitter/X Thread",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "twitter",
+      "thread",
+      "social"
+    ],
+    "prompt": "Write a 7-tweet thread on a valuable topic. Tweet 1 hooks with a bold claim. Tweets 2-6 each make one specific point. Tweet 7 summarizes and has a CTA. Max 280 chars each.",
+    "description": "Social Media prompt: Twitter/X Thread"
+  },
+  {
+    "id": "c8caef39-5178-4e39-98fc-68d7537f5812",
+    "title": "Instagram Caption",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "instagram",
+      "caption",
+      "social"
+    ],
+    "prompt": "Write an Instagram caption for a product photo. Open with a line that stops the scroll, tell a mini-story or share a feeling, include a subtle CTA, and add 5 relevant hashtags at the end.",
+    "description": "Social Media prompt: Instagram Caption"
+  },
+  {
+    "id": "a529f57a-a63d-42af-9d77-960bb02f46a9",
+    "title": "LinkedIn Company Page Post",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "linkedin",
+      "company",
+      "HR"
+    ],
+    "prompt": "Write a LinkedIn company post announcing a new hire or promotion. Lead with the person's impact (not just their title), share one specific thing that makes them exceptional, and welcome them warmly.",
+    "description": "Social Media prompt: LinkedIn Company Page Post"
+  },
+  {
+    "id": "690a5956-19a7-407b-8cff-138a4311c3e6",
+    "title": "Twitter Bio",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "twitter",
+      "bio",
+      "personal brand"
+    ],
+    "prompt": "Write 5 Twitter/X bio options for a personal brand. Each should be under 160 characters, convey personality and expertise, and make someone want to follow. Avoid buzzwords.",
+    "description": "Social Media prompt: Twitter Bio"
+  },
+  {
+    "id": "e330af36-6276-45a3-8f15-176e4796cc1f",
+    "title": "Social Media Content Calendar",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "social media",
+      "content calendar",
+      "strategy"
+    ],
+    "prompt": "Create a 5-day social media content calendar for a [type] business. For each day, specify: platform, content type (educational/entertaining/promotional), topic, and key message. Balance value and promotion 80/20.",
+    "description": "Social Media prompt: Social Media Content Calendar"
+  },
+  {
+    "id": "115a7d11-5c27-4969-8541-1e87d095c009",
+    "title": "TikTok/Reels Script Hook",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "TikTok",
+      "Reels",
+      "video"
+    ],
+    "prompt": "Write 5 hook variations for a short-form video. Each should capture attention in the first 2 seconds, create an immediate question in the viewer's mind, and work without sound (visual hook).",
+    "description": "Social Media prompt: TikTok/Reels Script Hook"
+  },
+  {
+    "id": "938a2859-3cf9-47f5-8ab0-3aa6afde3e42",
+    "title": "Facebook Ad Copy",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "facebook",
+      "ads",
+      "paid social"
+    ],
+    "prompt": "Write Facebook ad copy with three components: primary text (under 125 chars), headline (under 40 chars), and description (under 30 chars). Lead with the pain point, not the product.",
+    "description": "Social Media prompt: Facebook Ad Copy"
+  },
+  {
+    "id": "d28e5f05-efac-4958-9dfd-a5b52e2bad6c",
+    "title": "Community Engagement Reply",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "social media",
+      "community",
+      "engagement"
+    ],
+    "prompt": "Write 5 template responses for engaging with comments on social media. Each should feel genuine (not copy-paste), add value to the original comment, and encourage further engagement.",
+    "description": "Social Media prompt: Community Engagement Reply"
+  },
+  {
+    "id": "8509eef0-19c8-4fff-b46e-b7222a0274ef",
+    "title": "Social Proof Post",
+    "category": "التسويق",
+    "subcategory": "Social Media",
+    "tags": [
+      "social media",
+      "social proof",
+      "case study"
+    ],
+    "prompt": "Write a customer success story social post. Lead with the outcome (not the process), include a specific metric or result, quote or paraphrase the customer, and end with what made it possible.",
+    "description": "Social Media prompt: Social Proof Post"
+  },
+  {
+    "id": "cd3ab726-2c6c-4c65-8e69-391fe104489f",
+    "title": "Content Pillar Definition",
+    "category": "التسويق",
+    "subcategory": "Content Strategy",
+    "tags": [
+      "content strategy",
+      "pillars",
+      "planning"
+    ],
+    "prompt": "Define 5 content pillars for a brand. For each pillar: name it, describe the audience pain it addresses, list 3 content formats that work for it, and give 3 specific topic examples.",
+    "description": "Content Strategy prompt: Content Pillar Definition"
+  },
+  {
+    "id": "12cb7f56-4d75-41c5-8b8d-19b74a4fb682",
+    "title": "Competitor Content Gap Analysis",
+    "category": "التسويق",
+    "subcategory": "Content Strategy",
+    "tags": [
+      "content strategy",
+      "competitive analysis",
+      "SEO"
+    ],
+    "prompt": "Analyze the content gaps between a brand and its top 3 competitors. Identify: topics competitors cover that we don't, formats they use successfully, audience segments they're missing, and our opportunity.",
+    "description": "Content Strategy prompt: Competitor Content Gap Analysis"
+  },
+  {
+    "id": "fef5bb35-4a8a-4b49-bb15-f4a9f9734229",
+    "title": "Content Repurposing Plan",
+    "category": "التسويق",
+    "subcategory": "Content Strategy",
+    "tags": [
+      "content strategy",
+      "repurposing",
+      "efficiency"
+    ],
+    "prompt": "Create a repurposing plan for a long-form piece of content. Show how one blog post can become: a LinkedIn post, Twitter thread, email newsletter section, short video script, and infographic outline.",
+    "description": "Content Strategy prompt: Content Repurposing Plan"
+  },
+  {
+    "id": "06ccd416-b83b-495b-8d08-a6113e35b733",
+    "title": "Editorial Calendar Template",
+    "category": "التسويق",
+    "subcategory": "Content Strategy",
+    "tags": [
+      "content strategy",
+      "editorial",
+      "planning"
+    ],
+    "prompt": "Create an editorial calendar template for a B2B content team. Include columns for: publish date, title, author, format, funnel stage (TOFU/MOFU/BOFU), target keyword, and status.",
+    "description": "Content Strategy prompt: Editorial Calendar Template"
+  },
+  {
+    "id": "0fc13a3e-7032-4eeb-941a-47cd01d80381",
+    "title": "Audience Persona for Content",
+    "category": "التسويق",
+    "subcategory": "Content Strategy",
+    "tags": [
+      "content strategy",
+      "persona",
+      "audience"
+    ],
+    "prompt": "Create a detailed content audience persona. Include: demographics, psychographics, content consumption habits (platforms, formats, time of day), content pain points, and preferred tone/voice.",
+    "description": "Content Strategy prompt: Audience Persona for Content"
+  },
+  {
+    "id": "898bdb7e-d02e-480c-8aa6-bfa8f3de88bf",
+    "title": "Keyword Cluster",
+    "category": "التسويق",
+    "subcategory": "SEO",
+    "tags": [
+      "SEO",
+      "keywords",
+      "content"
+    ],
+    "prompt": "Create a keyword cluster for a given topic. Identify the pillar keyword, 5-8 cluster keywords, search intent for each (informational/navigational/transactional), and content format recommendation.",
+    "description": "SEO prompt: Keyword Cluster"
+  },
+  {
+    "id": "b5bfecdc-c6db-4c84-9550-a8f89da0482a",
+    "title": "Meta Title and Description",
+    "category": "التسويق",
+    "subcategory": "SEO",
+    "tags": [
+      "SEO",
+      "meta",
+      "on-page"
+    ],
+    "prompt": "Write an optimized meta title (under 60 chars) and meta description (under 160 chars) for a page. Include the primary keyword naturally, communicate the value, and include a soft CTA in the description.",
+    "description": "SEO prompt: Meta Title and Description"
+  },
+  {
+    "id": "f1ae4f95-0628-4c0d-8efd-ad3d5841776c",
+    "title": "Internal Linking Strategy",
+    "category": "التسويق",
+    "subcategory": "SEO",
+    "tags": [
+      "SEO",
+      "internal linking",
+      "on-page"
+    ],
+    "prompt": "Recommend an internal linking strategy for a piece of content. Identify 5 relevant existing pages to link to, suggest anchor text for each, and explain the SEO and UX rationale.",
+    "description": "SEO prompt: Internal Linking Strategy"
+  },
+  {
+    "id": "54a7dbbd-3184-49f5-87a4-7e19963cde87",
+    "title": "SEO Brief",
+    "category": "التسويق",
+    "subcategory": "SEO",
+    "tags": [
+      "SEO",
+      "content brief",
+      "strategy"
+    ],
+    "prompt": "Write an SEO content brief for a target keyword. Include: keyword and variants, search intent, recommended H1, outline with H2s and H3s, word count target, entities to mention, and questions to answer.",
+    "description": "SEO prompt: SEO Brief"
+  },
+  {
+    "id": "d18a8d49-dc13-484d-b731-94ed6e03dce0",
+    "title": "Schema Markup",
+    "category": "التسويق",
+    "subcategory": "SEO",
+    "tags": [
+      "SEO",
+      "schema",
+      "technical"
+    ],
+    "prompt": "Write the JSON-LD schema markup for this page type (Article/Product/FAQ/LocalBusiness). Include all relevant properties and explain what each does for rich results.",
+    "description": "SEO prompt: Schema Markup"
+  },
+  {
+    "id": "1a1ff14a-eb06-43ce-a46a-15e86e7fc459",
+    "title": "Google Search Ad",
+    "category": "التسويق",
+    "subcategory": "Paid Advertising",
+    "tags": [
+      "ads",
+      "Google Ads",
+      "PPC"
+    ],
+    "prompt": "Write 3 responsive search ad variations for Google Ads. For each: 3 headlines (max 30 chars), 2 descriptions (max 90 chars). Focus on the benefit, not the feature. Include the keyword naturally.",
+    "description": "Paid Advertising prompt: Google Search Ad"
+  },
+  {
+    "id": "ac048254-66f5-4629-97e9-b4a3c2b86de0",
+    "title": "Ad Creative Brief",
+    "category": "التسويق",
+    "subcategory": "Paid Advertising",
+    "tags": [
+      "ads",
+      "creative",
+      "campaign"
+    ],
+    "prompt": "Write an ad creative brief for a digital campaign. Include: campaign objective, target audience, key message, proof points, CTA, creative direction (tone, visual style), and what success looks like.",
+    "description": "Paid Advertising prompt: Ad Creative Brief"
+  },
+  {
+    "id": "db7d147f-be64-4084-8c27-28a95da3ba1b",
+    "title": "Retargeting Ad Copy",
+    "category": "التسويق",
+    "subcategory": "Paid Advertising",
+    "tags": [
+      "ads",
+      "retargeting",
+      "conversion"
+    ],
+    "prompt": "Write retargeting ad copy for visitors who didn't convert. Reference their likely concern (price, trust, urgency), address it directly, and offer a specific reason to return. Avoid being creepy.",
+    "description": "Paid Advertising prompt: Retargeting Ad Copy"
+  },
+  {
+    "id": "dd1f75e4-e066-40b5-b3d4-490995758467",
+    "title": "A/B Test Plan",
+    "category": "التسويق",
+    "subcategory": "Paid Advertising",
+    "tags": [
+      "ads",
+      "A/B testing",
+      "optimization"
+    ],
+    "prompt": "Design an A/B test for an ad campaign. Define: the hypothesis, what one element you're testing (not multiple), control vs. variant, success metric, minimum sample size, and test duration.",
+    "description": "Paid Advertising prompt: A/B Test Plan"
+  },
+  {
+    "id": "9259051b-0629-4d22-a5b3-a2ce6acef8d9",
+    "title": "Welcome Sequence Email 1",
+    "category": "التسويق",
+    "subcategory": "Email Marketing",
+    "tags": [
+      "email marketing",
+      "welcome sequence",
+      "nurture"
+    ],
+    "prompt": "Write the first email of a welcome sequence for a new subscriber. Set expectations (what they'll get and when), deliver one immediate piece of value, and make them feel like they made the right choice.",
+    "description": "Email Marketing prompt: Welcome Sequence Email 1"
+  },
+  {
+    "id": "383a9b86-fdd8-44bb-bca8-ec8994751b3d",
+    "title": "Re-engagement Campaign",
+    "category": "التسويق",
+    "subcategory": "Email Marketing",
+    "tags": [
+      "email marketing",
+      "re-engagement",
+      "retention"
+    ],
+    "prompt": "Write a re-engagement email for inactive subscribers (90+ days). Acknowledge they haven't heard from you, offer something valuable, give them an easy way to update preferences, and include a genuine unsubscribe option.",
+    "description": "Email Marketing prompt: Re-engagement Campaign"
+  },
+  {
+    "id": "7fa31044-bed4-493e-8fe3-feb976385e6b",
+    "title": "Abandoned Cart Email",
+    "category": "التسويق",
+    "subcategory": "Email Marketing",
+    "tags": [
+      "email marketing",
+      "e-commerce",
+      "abandoned cart"
+    ],
+    "prompt": "Write an abandoned cart email for an e-commerce store. Reference the specific items left behind, address the most common objection (price, uncertainty), create mild urgency, and include the cart link.",
+    "description": "Email Marketing prompt: Abandoned Cart Email"
+  },
+  {
+    "id": "ccdc355b-6308-4dc9-86b1-8c225489b622",
+    "title": "Newsletter Template",
+    "category": "التسويق",
+    "subcategory": "Email Marketing",
+    "tags": [
+      "email marketing",
+      "newsletter",
+      "template"
+    ],
+    "prompt": "Write a newsletter template for a weekly industry roundup. Sections: personal note from editor (3 sentences), 3 curated links with one-sentence commentary each, one original insight, and a closing question.",
+    "description": "Email Marketing prompt: Newsletter Template"
+  },
+  {
+    "id": "46cfccfe-353f-46a7-a4b5-5a2cb93794f5",
+    "title": "Promotional Email",
+    "category": "التسويق",
+    "subcategory": "Email Marketing",
+    "tags": [
+      "email marketing",
+      "promotional",
+      "conversion"
+    ],
+    "prompt": "Write a promotional email for a limited-time offer. Lead with the offer's benefit (not the discount), create authentic urgency, anticipate and address the main objection, and make the CTA impossible to miss.",
+    "description": "Email Marketing prompt: Promotional Email"
+  },
+  {
+    "id": "18e1502b-6567-427c-85a8-abc419376300",
+    "title": "SWOT Analysis",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "SWOT",
+      "analysis"
+    ],
+    "prompt": "Conduct a SWOT analysis for this business/product. For each quadrant, provide 4-5 specific, concrete points (not generic). Then identify the one SO strategy (use strength to capture opportunity) with most potential.",
+    "description": "Strategy prompt: SWOT Analysis"
+  },
+  {
+    "id": "52005446-a1a3-44c5-9978-c9dfa4b86ae9",
+    "title": "Business Model Canvas",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "business model",
+      "startup"
+    ],
+    "prompt": "Fill out a Business Model Canvas for this idea. For each of the 9 blocks, provide specific answers (not templates). Identify the riskiest assumption in the model and suggest how to test it cheaply.",
+    "description": "Strategy prompt: Business Model Canvas"
+  },
+  {
+    "id": "979d61c6-196c-4cb6-898d-af547e9b3681",
+    "title": "OKR Framework",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "OKR",
+      "planning"
+    ],
+    "prompt": "Write 3 OKRs (Objectives and Key Results) for a quarterly plan. Each objective should be ambitious and qualitative. Each KR should be measurable, have a baseline and target, and roll up to the objective.",
+    "description": "Strategy prompt: OKR Framework"
+  },
+  {
+    "id": "e43d7d84-ff1e-4431-b8e8-a1f9242c4bc9",
+    "title": "Competitive Positioning",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "positioning",
+      "competitive"
+    ],
+    "prompt": "Write a competitive positioning statement for this product. Identify the target segment, frame of reference (what category), key differentiator, and proof point. Then map it on a 2x2 vs. competitors.",
+    "description": "Strategy prompt: Competitive Positioning"
+  },
+  {
+    "id": "fd0b6ddb-880d-4f52-8d8d-584e37d55263",
+    "title": "Go-to-Market Plan",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "GTM",
+      "launch"
+    ],
+    "prompt": "Outline a go-to-market plan for a new product launch. Cover: target segment, value proposition, channels, pricing strategy, launch timeline, success metrics, and the first 90-day plan.",
+    "description": "Strategy prompt: Go-to-Market Plan"
+  },
+  {
+    "id": "17e80590-060e-48ca-ba8a-bf95dc50109f",
+    "title": "Unit Economics",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "unit economics",
+      "finance"
+    ],
+    "prompt": "Calculate and explain the unit economics for this business model. Show: CAC, LTV, LTV:CAC ratio, payback period, gross margin per unit, and what needs to be true for the model to be viable.",
+    "description": "Strategy prompt: Unit Economics"
+  },
+  {
+    "id": "ed178dda-0995-49f6-98e9-13ff84db733c",
+    "title": "Pricing Strategy",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "pricing",
+      "revenue"
+    ],
+    "prompt": "Recommend a pricing strategy for this product. Compare: value-based, cost-plus, competitive, and freemium/usage-based. Recommend one approach with rationale and suggest how to test price sensitivity.",
+    "description": "Strategy prompt: Pricing Strategy"
+  },
+  {
+    "id": "9923aa21-90a9-4db7-8092-149165761cc3",
+    "title": "Partnership Strategy",
+    "category": "الأعمال",
+    "subcategory": "Strategy",
+    "tags": [
+      "strategy",
+      "partnerships",
+      "growth"
+    ],
+    "prompt": "Define a partnership strategy for growing this business. Identify 3 types of partners (channel, technology, strategic), what each type brings, what we offer in return, and how to approach them.",
+    "description": "Strategy prompt: Partnership Strategy"
+  },
+  {
+    "id": "7e8944ba-ea89-4201-b374-bd2172b15a50",
+    "title": "Pitch Deck Structure",
+    "category": "الأعمال",
+    "subcategory": "Presentations",
+    "tags": [
+      "presentation",
+      "pitch deck",
+      "fundraising"
+    ],
+    "prompt": "Outline a 10-slide pitch deck for this startup. For each slide: title, one-sentence objective, key content, and the one question it must answer for investors. No fluff slides.",
+    "description": "Presentations prompt: Pitch Deck Structure"
+  },
+  {
+    "id": "37c1e5da-8b71-4d44-af0a-ab76989fe495",
+    "title": "Executive Presentation",
+    "category": "الأعمال",
+    "subcategory": "Presentations",
+    "tags": [
+      "presentation",
+      "executive",
+      "slides"
+    ],
+    "prompt": "Structure a 10-minute executive presentation on this topic. Specify: the opening hook (1 min), the 3 key points (2 min each), the recommendation (2 min), and the Q&A setup (1 min).",
+    "description": "Presentations prompt: Executive Presentation"
+  },
+  {
+    "id": "3bde7999-b1ef-40e8-840a-a71f544d5bfd",
+    "title": "Data Visualization Recommendation",
+    "category": "الأعمال",
+    "subcategory": "Presentations",
+    "tags": [
+      "presentation",
+      "data viz",
+      "charts"
+    ],
+    "prompt": "Recommend the right chart type for this data. Explain why (bar vs. line vs. scatter vs. table), what the chart should highlight, what to remove for clarity, and what annotation to add.",
+    "description": "Presentations prompt: Data Visualization Recommendation"
+  },
+  {
+    "id": "06ea36cb-5f70-4d02-9929-3dfbbae6d279",
+    "title": "Opening Hook",
+    "category": "الأعمال",
+    "subcategory": "Presentations",
+    "tags": [
+      "presentation",
+      "public speaking",
+      "storytelling"
+    ],
+    "prompt": "Write 5 opening hooks for a presentation on this topic. Try: a surprising statistic, a story, a provocative question, a bold claim, and an interactive question. Rate each for audience impact.",
+    "description": "Presentations prompt: Opening Hook"
+  },
+  {
+    "id": "86b07a44-212d-4a13-998a-6fa442d712b1",
+    "title": "Slide Narrative",
+    "category": "الأعمال",
+    "subcategory": "Presentations",
+    "tags": [
+      "presentation",
+      "slides",
+      "narrative"
+    ],
+    "prompt": "Write the spoken narrative for this slide. The text on screen should be the headline (one sentence); the spoken words should add the story, context, and evidence. Under 90 seconds when spoken.",
+    "description": "Presentations prompt: Slide Narrative"
+  },
+  {
+    "id": "4aa29948-5d89-4e25-9074-57e3b2a56d41",
+    "title": "Financial Model Assumptions",
+    "category": "الأعمال",
+    "subcategory": "Finance",
+    "tags": [
+      "finance",
+      "financial model",
+      "assumptions"
+    ],
+    "prompt": "Write the assumptions section for a financial model. List each key assumption, the source/rationale, the base case value, and the sensitivity range. Separate operational from financial assumptions.",
+    "description": "Finance prompt: Financial Model Assumptions"
+  },
+  {
+    "id": "fd50ca87-550f-45ef-b3f8-a24d4306af3f",
+    "title": "Budget Variance Analysis",
+    "category": "الأعمال",
+    "subcategory": "Finance",
+    "tags": [
+      "finance",
+      "budget",
+      "analysis"
+    ],
+    "prompt": "Analyze this budget vs. actual data. Identify the 3 largest variances (positive and negative), explain the likely cause of each, and recommend one corrective action per variance.",
+    "description": "Finance prompt: Budget Variance Analysis"
+  },
+  {
+    "id": "0e6734d3-3d82-44b7-a33c-dfad64c636ed",
+    "title": "Investment Memo",
+    "category": "الأعمال",
+    "subcategory": "Finance",
+    "tags": [
+      "finance",
+      "investment",
+      "memo"
+    ],
+    "prompt": "Write a one-page investment memo for this opportunity. Cover: thesis (one paragraph), market opportunity, competitive advantage, key risks and mitigations, and return expectations.",
+    "description": "Finance prompt: Investment Memo"
+  },
+  {
+    "id": "66fcea62-494f-41c3-9064-e65d246a1974",
+    "title": "Cash Flow Forecast",
+    "category": "الأعمال",
+    "subcategory": "Finance",
+    "tags": [
+      "finance",
+      "cash flow",
+      "forecasting"
+    ],
+    "prompt": "Build a 12-month cash flow forecast framework. Define the key inputs, show the calculation logic for operating/investing/financing activities, and highlight the months where cash dips below safe threshold.",
+    "description": "Finance prompt: Cash Flow Forecast"
+  },
+  {
+    "id": "f113c949-5bd3-4e05-866a-a890d82b88fc",
+    "title": "P&L Interpretation",
+    "category": "الأعمال",
+    "subcategory": "Finance",
+    "tags": [
+      "finance",
+      "P&L",
+      "accounting"
+    ],
+    "prompt": "Interpret this P&L statement. Identify the top 3 insights (positive and concerning), calculate gross margin and operating margin, and suggest one question to ask management about the results.",
+    "description": "Finance prompt: P&L Interpretation"
+  },
+  {
+    "id": "59fbe5ef-0f4f-4e1b-8a64-de0ee65f6fb3",
+    "title": "Process Documentation",
+    "category": "الأعمال",
+    "subcategory": "Operations",
+    "tags": [
+      "operations",
+      "process",
+      "documentation"
+    ],
+    "prompt": "Document this operational process in a step-by-step runbook. Include: trigger, steps (with owner and tool for each), decision points, error handling, and success criteria.",
+    "description": "Operations prompt: Process Documentation"
+  },
+  {
+    "id": "41f4baf9-7a66-444c-b5a8-3174882ac856",
+    "title": "SLA Definition",
+    "category": "الأعمال",
+    "subcategory": "Operations",
+    "tags": [
+      "operations",
+      "SLA",
+      "customer success"
+    ],
+    "prompt": "Write SLA definitions for a customer-facing service. For each tier (Basic/Pro/Enterprise), define: response time, resolution time, uptime guarantee, support channels, and escalation path.",
+    "description": "Operations prompt: SLA Definition"
+  },
+  {
+    "id": "c83dfe64-29f1-454e-8008-46ea0b575f40",
+    "title": "Root Cause Analysis",
+    "category": "الأعمال",
+    "subcategory": "Operations",
+    "tags": [
+      "operations",
+      "root cause analysis",
+      "problem solving"
+    ],
+    "prompt": "Conduct a 5-Why root cause analysis on this operational failure. Start with the symptom, ask Why 5 times (each answer becomes the next Why), and identify the systemic fix (not just the symptom fix).",
+    "description": "Operations prompt: Root Cause Analysis"
+  },
+  {
+    "id": "47d03702-9d7c-4cef-bf3d-0908844b5c27",
+    "title": "Vendor Evaluation Matrix",
+    "category": "الأعمال",
+    "subcategory": "Operations",
+    "tags": [
+      "operations",
+      "vendor",
+      "procurement"
+    ],
+    "prompt": "Create a vendor evaluation matrix for this procurement decision. Define 6-8 evaluation criteria, assign weights, score each vendor 1-5 per criterion, calculate weighted scores, and recommend a vendor.",
+    "description": "Operations prompt: Vendor Evaluation Matrix"
+  },
+  {
+    "id": "62b00fb0-cef1-40ad-8383-a94e01d68a99",
+    "title": "Job Description",
+    "category": "الأعمال",
+    "subcategory": "HR & People",
+    "tags": [
+      "HR",
+      "recruiting",
+      "job description"
+    ],
+    "prompt": "Write a compelling job description for this role. Lead with what makes the role exciting (not the company), be specific about day-to-day responsibilities, list must-have vs. nice-to-have requirements, and include salary range.",
+    "description": "HR & People prompt: Job Description"
+  },
+  {
+    "id": "e4ab2c9f-e9e3-4aeb-be20-c802f03b9ce8",
+    "title": "Interview Questions",
+    "category": "الأعمال",
+    "subcategory": "HR & People",
+    "tags": [
+      "HR",
+      "recruiting",
+      "interviews"
+    ],
+    "prompt": "Write 10 behavioral interview questions for this role. Use the STAR format (Situation, Task, Action, Result). Each question should reveal a specific competency. Include what a strong answer looks like.",
+    "description": "HR & People prompt: Interview Questions"
+  },
+  {
+    "id": "8a436018-dd41-4820-8c4c-fc0e3940078f",
+    "title": "Performance Review Template",
+    "category": "الأعمال",
+    "subcategory": "HR & People",
+    "tags": [
+      "HR",
+      "performance",
+      "management"
+    ],
+    "prompt": "Create a performance review template for a mid-level employee. Include sections for: goal achievement, core competencies, collaboration, growth areas, self-assessment, and development plan.",
+    "description": "HR & People prompt: Performance Review Template"
+  },
+  {
+    "id": "b94cf689-895f-40df-ad32-02748c0bd4f7",
+    "title": "Onboarding Plan",
+    "category": "الأعمال",
+    "subcategory": "HR & People",
+    "tags": [
+      "HR",
+      "onboarding",
+      "management"
+    ],
+    "prompt": "Create a 30-60-90 day onboarding plan for a new hire. For each phase: 3 learning objectives, 3 relationship goals, 2-3 small deliverables to build confidence, and a success check-in agenda.",
+    "description": "HR & People prompt: Onboarding Plan"
+  },
+  {
+    "id": "c9ffe83f-1d28-46f0-8708-0ae5ae611db1",
+    "title": "Employee Feedback Framework",
+    "category": "الأعمال",
+    "subcategory": "HR & People",
+    "tags": [
+      "HR",
+      "management",
+      "feedback"
+    ],
+    "prompt": "Write a framework for delivering difficult feedback to a direct report. Include: preparation steps, the opening sentence (specific behavior, not character), the impact statement, and the change request.",
+    "description": "HR & People prompt: Employee Feedback Framework"
+  },
+  {
+    "id": "7546cea7-b2c3-4db7-94de-4fdc5f8ea9ad",
+    "title": "Resume Bullet Rewrite",
+    "category": "المهنة",
+    "subcategory": "Resume",
+    "tags": [
+      "resume",
+      "career",
+      "job search"
+    ],
+    "prompt": "Rewrite these resume bullet points using the XYZ formula: Accomplished [X] as measured by [Y] by doing [Z]. Start each with a strong action verb, include a specific metric, and remove filler words.",
+    "description": "Resume prompt: Resume Bullet Rewrite"
+  },
+  {
+    "id": "2b641c8f-b6a5-46e1-8155-a6862660b895",
+    "title": "Resume Summary",
+    "category": "المهنة",
+    "subcategory": "Resume",
+    "tags": [
+      "resume",
+      "career",
+      "personal brand"
+    ],
+    "prompt": "Write a 3-sentence resume summary for a [role] with [X years] of experience. Sentence 1: who you are and your specialty. Sentence 2: your biggest career achievement with a metric. Sentence 3: what you're looking for.",
+    "description": "Resume prompt: Resume Summary"
+  },
+  {
+    "id": "a89ddff8-d5fa-40f2-81e4-2c0ca8aaaf61",
+    "title": "Skills Section",
+    "category": "المهنة",
+    "subcategory": "Resume",
+    "tags": [
+      "resume",
+      "career",
+      "skills"
+    ],
+    "prompt": "Curate a resume skills section for a [role]. Organize into: Technical Skills, Tools, and Soft Skills. Include only skills that are verifiable and relevant to target roles. Remove generic skills like 'Microsoft Office'.",
+    "description": "Resume prompt: Skills Section"
+  },
+  {
+    "id": "3fc1103a-a94c-4af1-9b69-9bb07ffb22e6",
+    "title": "ATS Optimization",
+    "category": "المهنة",
+    "subcategory": "Resume",
+    "tags": [
+      "resume",
+      "ATS",
+      "job search"
+    ],
+    "prompt": "Optimize this resume for ATS (Applicant Tracking System). Identify keywords from this job description, integrate them naturally into existing bullet points, and flag any formatting that might cause parsing issues.",
+    "description": "Resume prompt: ATS Optimization"
+  },
+  {
+    "id": "b8d15ab3-54b4-45ab-a1c0-0797b2b9b8c1",
+    "title": "Career Change Resume",
+    "category": "المهنة",
+    "subcategory": "Resume",
+    "tags": [
+      "resume",
+      "career change",
+      "job search"
+    ],
+    "prompt": "Reframe this resume for a career change. Identify transferable skills, reposition existing experience to match the new field, write a new summary that bridges old and new, and suggest what to add/remove.",
+    "description": "Resume prompt: Career Change Resume"
+  },
+  {
+    "id": "93a03842-c2ac-46ad-b9c1-c60058769d55",
+    "title": "LinkedIn Profile About Section",
+    "category": "المهنة",
+    "subcategory": "Resume",
+    "tags": [
+      "LinkedIn",
+      "personal brand",
+      "career"
+    ],
+    "prompt": "Write a first-person LinkedIn About section for a [role]. Lead with a hook (not 'I am a...'), tell the professional story arc, highlight 2-3 key achievements, and end with what you're seeking.",
+    "description": "Resume prompt: LinkedIn Profile About Section"
+  },
+  {
+    "id": "d5d7a11b-8b46-4b2b-a0f2-1615c5dc2f94",
+    "title": "Cover Letter",
+    "category": "المهنة",
+    "subcategory": "Job Search",
+    "tags": [
+      "cover letter",
+      "job search",
+      "career"
+    ],
+    "prompt": "Write a cover letter for this job application. Paragraph 1: hook with the most relevant thing about you for this role. Paragraph 2: one specific achievement that directly addresses a key requirement. Paragraph 3: why this company specifically. Under 300 words.",
+    "description": "Job Search prompt: Cover Letter"
+  },
+  {
+    "id": "4a8b5fbc-fa45-49c8-a763-a877268faa22",
+    "title": "Networking Message",
+    "category": "المهنة",
+    "subcategory": "Job Search",
+    "tags": [
+      "networking",
+      "job search",
+      "LinkedIn"
+    ],
+    "prompt": "Write a networking message to a stranger at a target company. Don't ask for a job. Be specific about why you're reaching out to them specifically, what you'd like to learn, and make it easy to say yes.",
+    "description": "Job Search prompt: Networking Message"
+  },
+  {
+    "id": "92eb428f-0578-4007-838b-0afcf879f665",
+    "title": "Informational Interview Questions",
+    "category": "المهنة",
+    "subcategory": "Job Search",
+    "tags": [
+      "networking",
+      "informational interview",
+      "career"
+    ],
+    "prompt": "Write 10 questions for an informational interview with someone in your target role. Questions should uncover: day-to-day realities, career path, skills to develop, and insider advice. Avoid questions answerable by Google.",
+    "description": "Job Search prompt: Informational Interview Questions"
+  },
+  {
+    "id": "f0aa71e4-4032-4c27-ac6b-80e5ac6fe104",
+    "title": "Job Offer Evaluation",
+    "category": "المهنة",
+    "subcategory": "Job Search",
+    "tags": [
+      "career",
+      "job offer",
+      "negotiation"
+    ],
+    "prompt": "Create a framework for evaluating this job offer. Compare: compensation (base, equity, bonus), benefits, growth potential, company health, culture fit, and opportunity cost. Identify the 3 most important factors for your situation.",
+    "description": "Job Search prompt: Job Offer Evaluation"
+  },
+  {
+    "id": "ce2166d3-e4c6-4ee3-b55b-80bcdeaca711",
+    "title": "LinkedIn Connection Request",
+    "category": "المهنة",
+    "subcategory": "Job Search",
+    "tags": [
+      "LinkedIn",
+      "networking",
+      "job search"
+    ],
+    "prompt": "Write 5 personalized LinkedIn connection request messages (under 300 chars each) for different scenarios: after a conference, after reading their article, same alma mater, same industry, and admirer of their work.",
+    "description": "Job Search prompt: LinkedIn Connection Request"
+  },
+  {
+    "id": "4192a258-099c-497a-83e2-980e6c7c89df",
+    "title": "Learning Plan",
+    "category": "المهنة",
+    "subcategory": "Professional Development",
+    "tags": [
+      "learning",
+      "professional development",
+      "career"
+    ],
+    "prompt": "Create a 90-day learning plan for a specific skill. Break into 3 phases: Foundation (weeks 1-4), Application (weeks 5-8), and Mastery (weeks 9-12). List specific resources, projects, and milestones for each.",
+    "description": "Professional Development prompt: Learning Plan"
+  },
+  {
+    "id": "a8af4f26-79a7-4525-b26a-cc608030f004",
+    "title": "Mentor Relationship",
+    "category": "المهنة",
+    "subcategory": "Professional Development",
+    "tags": [
+      "mentorship",
+      "networking",
+      "career"
+    ],
+    "prompt": "Write a message to a potential mentor. Explain who you are, what specifically you admire about their work, what you hope to learn (be specific), what you bring to the relationship, and what format you're proposing.",
+    "description": "Professional Development prompt: Mentor Relationship"
+  },
+  {
+    "id": "055a1c83-104c-4460-a0d2-af9545412ccb",
+    "title": "Performance Improvement Plan Response",
+    "category": "المهنة",
+    "subcategory": "Professional Development",
+    "tags": [
+      "career",
+      "performance",
+      "professional"
+    ],
+    "prompt": "Write a professional response to receiving a performance improvement plan. Acknowledge the feedback without defensiveness, commit to specific improvements, propose a check-in schedule, and maintain dignity.",
+    "description": "Professional Development prompt: Performance Improvement Plan Response"
+  },
+  {
+    "id": "9a97f0eb-8837-4aae-abc5-34760b487082",
+    "title": "Promotion Case",
+    "category": "المهنة",
+    "subcategory": "Professional Development",
+    "tags": [
+      "career",
+      "promotion",
+      "professional"
+    ],
+    "prompt": "Build the business case for a promotion. Frame it as value delivered (not time served). Include: specific achievements with metrics, expanded responsibilities taken on, evidence of operating at next level, and the ask.",
+    "description": "Professional Development prompt: Promotion Case"
+  },
+  {
+    "id": "9db6636c-4af2-4213-bbed-49d49c3a31b6",
+    "title": "Personal Brand Statement",
+    "category": "المهنة",
+    "subcategory": "Professional Development",
+    "tags": [
+      "personal brand",
+      "career",
+      "professional"
+    ],
+    "prompt": "Write a personal brand statement for professional contexts. In 2-3 sentences: what you do, who you do it for, your unique approach, and what outcomes you create. Test that a stranger could repeat it.",
+    "description": "Professional Development prompt: Personal Brand Statement"
+  },
+  {
+    "id": "cbb7631d-2c9a-4473-90cc-405299537de5",
+    "title": "Behavioral Answer - Leadership",
+    "category": "المهنة",
+    "subcategory": "Interviews",
+    "tags": [
+      "interview",
+      "behavioral",
+      "leadership"
+    ],
+    "prompt": "Write a STAR-format answer for 'Tell me about a time you led a team through a difficult situation.' Include: specific context, your leadership actions, measurable outcome, and what you learned.",
+    "description": "Interviews prompt: Behavioral Answer - Leadership"
+  },
+  {
+    "id": "da365077-7312-47ec-a5f1-a5cd752b3a18",
+    "title": "Behavioral Answer - Conflict",
+    "category": "المهنة",
+    "subcategory": "Interviews",
+    "tags": [
+      "interview",
+      "behavioral",
+      "conflict"
+    ],
+    "prompt": "Write a STAR-format answer for 'Tell me about a time you had a conflict with a coworker.' Show maturity, focus on the resolution process, and demonstrate what you learned. Keep conflict professional.",
+    "description": "Interviews prompt: Behavioral Answer - Conflict"
+  },
+  {
+    "id": "d33a7e9b-e247-4621-b5a9-c9d6f1522423",
+    "title": "Weakness Answer",
+    "category": "المهنة",
+    "subcategory": "Interviews",
+    "tags": [
+      "interview",
+      "weakness",
+      "self-awareness"
+    ],
+    "prompt": "Write an authentic answer to 'What's your biggest weakness?' Pick a real weakness (not a disguised strength), show genuine self-awareness, and describe specific steps you've taken to improve it.",
+    "description": "Interviews prompt: Weakness Answer"
+  },
+  {
+    "id": "66f267d0-b0be-40a7-8a48-cdd80d4757ba",
+    "title": "Why This Company",
+    "category": "المهنة",
+    "subcategory": "Interviews",
+    "tags": [
+      "interview",
+      "motivation",
+      "research"
+    ],
+    "prompt": "Write a specific answer to 'Why do you want to work here?' Reference something concrete about the company (product, mission, culture, recent initiative) that genuinely excites you. Avoid generic flattery.",
+    "description": "Interviews prompt: Why This Company"
+  },
+  {
+    "id": "d9a59805-4c09-45a3-9dc3-f79f17401cf9",
+    "title": "Questions to Ask",
+    "category": "المهنة",
+    "subcategory": "Interviews",
+    "tags": [
+      "interview",
+      "questions",
+      "career"
+    ],
+    "prompt": "Write 10 questions to ask the interviewer at the end of an interview. They should reveal: team culture, success metrics for the role, challenges ahead, and leadership style. Avoid questions about salary or benefits here.",
+    "description": "Interviews prompt: Questions to Ask"
+  },
+  {
+    "id": "11f261be-d293-4e78-a447-b8c4e0b0299c",
+    "title": "Explain Like I'm 10",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "explanation",
+      "ELI5"
+    ],
+    "prompt": "Explain [concept] as if I'm 10 years old. Use an everyday analogy, avoid jargon, and check my understanding at the end with a simple question I can answer if I got it.",
+    "description": "Understanding Concepts prompt: Explain Like I'm 10"
+  },
+  {
+    "id": "9a77f60c-b298-4106-a908-3b68a229e9e6",
+    "title": "Feynman Technique",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "Feynman",
+      "understanding"
+    ],
+    "prompt": "Help me apply the Feynman Technique to learn [concept]. First explain it simply, identify gaps in my understanding, simplify the explanations further, and create an analogy that makes it stick.",
+    "description": "Understanding Concepts prompt: Feynman Technique"
+  },
+  {
+    "id": "5f1fca9d-9bb8-4aa0-be38-2c2dd4b64313",
+    "title": "Concept Map",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "concept map",
+      "visualization"
+    ],
+    "prompt": "Create a concept map for [topic]. List the central concept, 5-7 related concepts, how they connect to each other (relationship labels), and identify which relationship is most commonly misunderstood.",
+    "description": "Understanding Concepts prompt: Concept Map"
+  },
+  {
+    "id": "5ecc16dc-f8e9-47b7-b16c-02a1aca2c750",
+    "title": "Common Misconceptions",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "misconceptions",
+      "critical thinking"
+    ],
+    "prompt": "List the 5 most common misconceptions people have about [topic]. For each: state the misconception, explain why people believe it, and give the accurate understanding with an example.",
+    "description": "Understanding Concepts prompt: Common Misconceptions"
+  },
+  {
+    "id": "90c42b4f-0efc-4c6f-939f-70bb6309bb9e",
+    "title": "The Mental Model",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "mental models",
+      "understanding"
+    ],
+    "prompt": "Explain the core mental model for [topic]. What's the fundamental principle that, once understood, makes everything else click? Give one concrete example of this model in action.",
+    "description": "Understanding Concepts prompt: The Mental Model"
+  },
+  {
+    "id": "65d505df-d427-47ac-ae1c-81402cbbd78c",
+    "title": "Beginner vs Expert",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "expertise",
+      "metacognition"
+    ],
+    "prompt": "Compare how a beginner and an expert think about [topic]. What does the expert see that the beginner misses? What's the one thing that marks the transition from novice to competent?",
+    "description": "Understanding Concepts prompt: Beginner vs Expert"
+  },
+  {
+    "id": "caf147ed-ea33-44d6-9114-6e7ace20d34d",
+    "title": "First Principles",
+    "category": "الدراسة",
+    "subcategory": "Understanding Concepts",
+    "tags": [
+      "learning",
+      "first principles",
+      "critical thinking"
+    ],
+    "prompt": "Break [topic] down to its first principles. Strip away assumptions and conventions. What are the fundamental truths this is built on? How would you rebuild the understanding from scratch?",
+    "description": "Understanding Concepts prompt: First Principles"
+  },
+  {
+    "id": "08e8ddd2-a7a1-4e40-b1c5-b83143d750db",
+    "title": "Spaced Repetition Schedule",
+    "category": "الدراسة",
+    "subcategory": "Study Techniques",
+    "tags": [
+      "study",
+      "spaced repetition",
+      "memory"
+    ],
+    "prompt": "Create a spaced repetition study schedule for learning [topic] in [timeframe]. Define study sessions, review intervals (1 day, 3 days, 7 days, 21 days), and what to do when recall fails.",
+    "description": "Study Techniques prompt: Spaced Repetition Schedule"
+  },
+  {
+    "id": "988c597a-cb96-4000-a860-d82e38bd1fc4",
+    "title": "Active Recall Questions",
+    "category": "الدراسة",
+    "subcategory": "Study Techniques",
+    "tags": [
+      "study",
+      "active recall",
+      "memory"
+    ],
+    "prompt": "Generate 15 active recall questions for [topic]. Mix question types: definition, application, comparison, and synthesis. Write them so I can test myself without looking at notes.",
+    "description": "Study Techniques prompt: Active Recall Questions"
+  },
+  {
+    "id": "47bfcce8-b591-4f25-8c37-8358f1a7dd93",
+    "title": "Study Session Plan",
+    "category": "الدراسة",
+    "subcategory": "Study Techniques",
+    "tags": [
+      "study",
+      "planning",
+      "productivity"
+    ],
+    "prompt": "Design a 2-hour deep study session plan for [topic]. Include: a warm-up activity, focused study blocks (with lengths), breaks (with lengths), and a recall-test to end. Apply evidence-based techniques.",
+    "description": "Study Techniques prompt: Study Session Plan"
+  },
+  {
+    "id": "2a1a4a43-cdee-4bed-b9cc-5d1296f4a408",
+    "title": "Note-Taking Template",
+    "category": "الدراسة",
+    "subcategory": "Study Techniques",
+    "tags": [
+      "study",
+      "note-taking",
+      "Cornell"
+    ],
+    "prompt": "Create a Cornell Notes template for studying [topic]. Left column: questions to answer. Right column: notes area. Bottom: 3-sentence summary. Add prompts for what to put in each section.",
+    "description": "Study Techniques prompt: Note-Taking Template"
+  },
+  {
+    "id": "96d6a3d3-2040-48c9-b8d1-36c3f1e59879",
+    "title": "Pre-reading Strategy",
+    "category": "الدراسة",
+    "subcategory": "Study Techniques",
+    "tags": [
+      "study",
+      "reading",
+      "SQ3R"
+    ],
+    "prompt": "Write a pre-reading strategy for a dense textbook chapter on [topic]. Include: surveying headings, formulating questions, activating prior knowledge, and setting a reading goal.",
+    "description": "Study Techniques prompt: Pre-reading Strategy"
+  },
+  {
+    "id": "fdd7c8cc-1fb1-46c3-b5a7-33a11be3ee47",
+    "title": "Practice Problem",
+    "category": "الدراسة",
+    "subcategory": "Exam Prep",
+    "tags": [
+      "exam",
+      "practice",
+      "problems"
+    ],
+    "prompt": "Generate 5 practice problems for [topic] at [difficulty level]. Include the problem, hints (hidden unless I ask), the worked solution, and the concept each problem tests.",
+    "description": "Exam Prep prompt: Practice Problem"
+  },
+  {
+    "id": "ee8e5036-6935-4cf2-9478-fbd2ffa31be2",
+    "title": "Exam Strategy",
+    "category": "الدراسة",
+    "subcategory": "Exam Prep",
+    "tags": [
+      "exam",
+      "strategy",
+      "test-taking"
+    ],
+    "prompt": "Give me a strategy for an upcoming [type] exam on [topic]. Cover: time allocation per section, which question types to tackle first, how to handle questions I don't know, and review strategy in final minutes.",
+    "description": "Exam Prep prompt: Exam Strategy"
+  },
+  {
+    "id": "f94772d3-6aed-427e-af5c-1d316b69512f",
+    "title": "Error Analysis",
+    "category": "الدراسة",
+    "subcategory": "Exam Prep",
+    "tags": [
+      "exam",
+      "analysis",
+      "improvement"
+    ],
+    "prompt": "Help me analyze my wrong answers from a practice test. For each wrong answer: identify the misconception, explain the correct reasoning, and suggest what to review before the real exam.",
+    "description": "Exam Prep prompt: Error Analysis"
+  },
+  {
+    "id": "1e645d7d-6767-41af-a043-57d2a9701ed3",
+    "title": "One-Page Cheat Sheet",
+    "category": "الدراسة",
+    "subcategory": "Exam Prep",
+    "tags": [
+      "exam",
+      "cheat sheet",
+      "summary"
+    ],
+    "prompt": "Create a one-page cheat sheet for [topic]. Include only the highest-yield information: key formulas, definitions, and frameworks I'm most likely to need. Organized by theme, not alphabetically.",
+    "description": "Exam Prep prompt: One-Page Cheat Sheet"
+  },
+  {
+    "id": "2facb327-ffbe-403e-b580-a092b50d3702",
+    "title": "Research Question Scoping",
+    "category": "الدراسة",
+    "subcategory": "Research",
+    "tags": [
+      "research",
+      "methodology",
+      "academic"
+    ],
+    "prompt": "Help me scope a research question on [topic]. Start with my broad interest, narrow it through 3 iterative steps, and land on a specific, answerable question that could be researched in [timeframe].",
+    "description": "Research prompt: Research Question Scoping"
+  },
+  {
+    "id": "1912ee0d-4b96-49fc-8bbe-487b45300d35",
+    "title": "Source Evaluation",
+    "category": "الدراسة",
+    "subcategory": "Research",
+    "tags": [
+      "research",
+      "sources",
+      "critical thinking"
+    ],
+    "prompt": "Evaluate this source for academic use. Check: author credentials, publication venue, recency, methodology (if applicable), potential bias, and how it fits into the existing literature.",
+    "description": "Research prompt: Source Evaluation"
+  },
+  {
+    "id": "c8855d5b-5c2f-433c-bd26-bdad38978a10",
+    "title": "Annotated Bibliography Entry",
+    "category": "الدراسة",
+    "subcategory": "Research",
+    "tags": [
+      "research",
+      "bibliography",
+      "academic"
+    ],
+    "prompt": "Write an annotated bibliography entry for this source. Include: full citation, 3-sentence summary of main argument, 2-sentence evaluation of credibility/methodology, and 1 sentence on how it applies to my research.",
+    "description": "Research prompt: Annotated Bibliography Entry"
+  },
+  {
+    "id": "4b0c1d9c-18bf-41ec-be9e-885bc01ec583",
+    "title": "Synthesis Paragraph",
+    "category": "الدراسة",
+    "subcategory": "Research",
+    "tags": [
+      "research",
+      "synthesis",
+      "academic"
+    ],
+    "prompt": "Write a synthesis paragraph that integrates these 4 sources on [topic]. Don't summarize each source separately. Weave them together around a central idea, showing agreement, disagreement, and gaps.",
+    "description": "Research prompt: Synthesis Paragraph"
+  },
+  {
+    "id": "14197d1a-ea24-46e4-a1f9-c94a0302148f",
+    "title": "Workout Plan",
+    "category": "الصحة",
+    "subcategory": "Fitness",
+    "tags": [
+      "fitness",
+      "workout",
+      "planning"
+    ],
+    "prompt": "Design a 4-week workout plan for [goal] with [available time] and [equipment]. Include warm-up, main sets with reps/sets/rest, and cool-down. Progressively overload across the 4 weeks.",
+    "description": "Fitness prompt: Workout Plan"
+  },
+  {
+    "id": "0a57a78d-b4ed-44a2-bdf7-8891cc484d14",
+    "title": "Exercise Form Check",
+    "category": "الصحة",
+    "subcategory": "Fitness",
+    "tags": [
+      "fitness",
+      "form",
+      "technique"
+    ],
+    "prompt": "Explain the correct form for [exercise]. Cover: starting position, movement cues, breathing pattern, common mistakes, and how to scale for beginners and intermediates.",
+    "description": "Fitness prompt: Exercise Form Check"
+  },
+  {
+    "id": "7d67c350-c96d-4809-ad43-ea3604b7d63e",
+    "title": "Cardio Protocol",
+    "category": "الصحة",
+    "subcategory": "Fitness",
+    "tags": [
+      "fitness",
+      "cardio",
+      "endurance"
+    ],
+    "prompt": "Design a cardio protocol for [goal: fat loss/endurance/heart health]. Specify: modality, duration, intensity (in RPE or heart rate zones), frequency, and how to progress over 8 weeks.",
+    "description": "Fitness prompt: Cardio Protocol"
+  },
+  {
+    "id": "dca5b807-8c2e-403e-bc6d-3c437c6a110d",
+    "title": "Rest Day Recovery",
+    "category": "الصحة",
+    "subcategory": "Fitness",
+    "tags": [
+      "fitness",
+      "recovery",
+      "mobility"
+    ],
+    "prompt": "Design an active recovery day plan. Include: mobility work, light movement, sleep hygiene tips, and nutrition guidelines for muscle repair. Under 60 minutes total.",
+    "description": "Fitness prompt: Rest Day Recovery"
+  }
+]
