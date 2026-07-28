@@ -27,7 +27,7 @@ struct OnboardingView: View {
     private let pages: [OnboardingPage] = [
         OnboardingPage(
             symbol: "sparkles",
-            headlineKey: "Discover Prompts Pro",
+            headlineKey: "Discover Prompt Mint",
             bodyKey: "Thousands of ready-to-use AI prompts, organized by category and ready when you are."
         ),
         OnboardingPage(
@@ -222,7 +222,7 @@ private struct OnboardingPageView: View {
                 )
 
             if page.symbol == "sparkles" {
-                // Page 1 shows the Prompts Pro brand mark instead of an SF Symbol.
+                // Page 1 shows the Prompt Mint brand mark instead of an SF Symbol.
                 Image("BrandLogo")
                     .resizable()
                     .scaledToFit()

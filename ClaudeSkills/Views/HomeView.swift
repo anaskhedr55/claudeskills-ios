@@ -168,12 +168,12 @@ struct HomeView: View {
 // MARK: - Brand title header
 //
 // Top-of-Home brand mark. Sits above the time-based greeting so the user
-// always sees "Prompts Pro" as the dominant top-of-page title without
+// always sees "Prompt Mint" as the dominant top-of-page title without
 // needing a UINavigationBar (which fights with the editorial scroll).
 
 private struct BrandTitleHeader: View {
     var body: some View {
-        Text("Prompts Pro")
+        Text("Prompt Mint")
             .font(.system(.largeTitle, design: .default, weight: .bold))
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity, alignment: .leading)

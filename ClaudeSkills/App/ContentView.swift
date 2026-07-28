@@ -200,7 +200,7 @@ private struct RootSplitView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Prompts Pro")
+        .navigationTitle("Prompt Mint")
         .listStyle(.sidebar)
         .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
     }

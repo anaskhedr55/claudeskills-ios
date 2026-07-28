@@ -115,7 +115,7 @@ struct MacSettingsView: View {
             }
         }
         .confirmationDialog(
-            "Sign out of Prompts Pro?",
+            "Sign out of Prompt Mint?",
             isPresented: $showSignOutConfirm,
             titleVisibility: .visible
         ) {
@@ -350,7 +350,7 @@ struct MacSettingsView: View {
                     .shadow(color: .black.opacity(0.25), radius: 8, y: 3)
 
                 VStack(spacing: 4) {
-                    Text("Prompts Pro for Mac")
+                    Text("Prompt Mint for Mac")
                         .font(.title2.bold())
                     Text("Version \(appVersion)")
                         .font(.subheadline)
@@ -363,7 +363,7 @@ struct MacSettingsView: View {
 
             SettingsGroup(title: "About") {
                 SettingsRowContainer {
-                    Text("Prompts Pro is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.")
+                    Text("Prompt Mint is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.")
                         .font(.body)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
@@ -380,7 +380,7 @@ struct MacSettingsView: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
-                Text("Prompts Pro is not affiliated with, endorsed by, or sponsored by Anthropic PBC. \"Claude\" is a trademark of Anthropic PBC.")
+                Text("Prompt Mint is not affiliated with, endorsed by, or sponsored by Anthropic PBC. \"Claude\" is a trademark of Anthropic PBC.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

@@ -1,11 +1,11 @@
-# Prompts Pro — Production Report
+# Prompt Mint — Production Report
 ## Rebrand + Freemium IAP + Upload · June 24, 2026
 
 ---
 
 ## SUMMARY
 
-The app is now **Prompts Pro** (renamed from "Prompt Pro" → "Prompts Pro", which
+The app is now **Prompt Mint** (renamed from "Prompt Pro" → "Prompt Mint", which
 was itself renamed from "Claude Skills"). It was converted from a $19.99 paid app
 to a **free, freemium** model with a StoreKit 2 paywall. **Submitted to App
 Review on 2026-06-24:** iOS **build 15 (1.0.0)** + native macOS **build 17
@@ -16,7 +16,7 @@ Review on 2026-06-24:** iOS **build 15 (1.0.0)** + native macOS **build 17
 
 ## NAME
 
-`Prompts Pro` (plural) is the only official product name. All user-facing
+`Prompt Mint` (plural) is the only official product name. All user-facing
 strings, `CFBundleDisplayName` (app + widget), localization keys, marketing,
 and legal copy use it. Nominative "Claude" references (the "Open in Claude"
 feature + trademark disclaimer) and immutable technical identifiers
@@ -33,7 +33,7 @@ Free download + freemium paywall, built with **StoreKit 2**:
 |------|--------|
 | Free tier | Open the **first 3 prompts** free; search + browse always free |
 | Lifetime Access | Non-consumable · `com.promptspro.lifetime` · **$1.99** |
-| Weekly Premium | Auto-renewable (group "Prompts Pro Premium") · `com.promptspro.weekly` · **$0.99/week** |
+| Weekly Premium | Auto-renewable (group "Prompt Mint Premium") · `com.promptspro.weekly` · **$0.99/week** |
 | Entitlement | Any owned product ⇒ `isPremium` ⇒ everything unlocked |
 | Restore | In the paywall and Settings → Premium (`AppStore.sync()`) |
 
@@ -58,8 +58,8 @@ Free download + freemium paywall, built with **StoreKit 2**:
 | Xcode | 26.5 (17F42) |
 | iPhone 17 Pro build (Debug) | ✅ BUILD SUCCEEDED, 0 warnings |
 | iPad Pro 13" M5 build (Debug) | ✅ BUILD SUCCEEDED, 0 warnings |
-| Built display name (app + widget) | ✅ `Prompts Pro` |
-| Home (live sim) | ✅ title "Prompts Pro"; **PRO badges on locked prompts**; "Explore Prompts" rail |
+| Built display name (app + widget) | ✅ `Prompt Mint` |
+| Home (live sim) | ✅ title "Prompt Mint"; **PRO badges on locked prompts**; "Explore Prompts" rail |
 | Gating (live sim) | ✅ with 3 slots consumed, further prompts render locked (badge + lock) |
 | Brand scan (`Prompt Pro` singular / `Claude Skills` / `Cloud(e) Skill`) | ✅ 0 user-facing hits |
 
@@ -98,12 +98,12 @@ account agreements) and the paywall purchases will NOT function until they're do
 3. **Change the app price to Free** (Pricing and Availability). The old listing is $19.99 paid.
 4. **Update the listing text** from `APP_STORE_METADATA.md` (name, subtitle, description, keywords, What's New) — a binary upload does not change listing text.
 5. **Attach the IAPs to the version** (first submission) and pick **Build 15**.
-6. **Regenerate App Store screenshots** to show the Prompts Pro UI + paywall (the 24 existing PNGs are old branding). The paywall IAP-review screenshot is ready at `screenshots/paywall-iap-review.png`.
+6. **Regenerate App Store screenshots** to show the Prompt Mint UI + paywall (the 24 existing PNGs are old branding). The paywall IAP-review screenshot is ready at `screenshots/paywall-iap-review.png`.
 7. **Mac availability** — this is a "Designed for iPad" app, so the SAME build 15 runs on Apple Silicon Macs. To publish on Mac, tick **Pricing and Availability → "Make this app available on Mac"** in App Store Connect (no separate Mac build/upload). Mac App Store screenshots can be added under the Apple Silicon Mac device family if desired.
 8. (Optional, for local testing) Attach `Products.storekit` to the Run scheme to exercise the purchase flow in the simulator.
 
 ---
 
-*Prompts Pro v1.0.0 (build 15) · Team ID: 9ZF5X2T9C4*
+*Prompt Mint v1.0.0 (build 15) · Team ID: 9ZF5X2T9C4*
 *Bundle: com.ClaudeSkills.app · Min iOS: 26.0 · Model: Free + In-App Purchases*
 *Report generated: June 24, 2026*

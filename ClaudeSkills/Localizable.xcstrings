@@ -11,12 +11,12 @@
         }
       }
     },
-    "About Prompts Pro" : {
+    "About Prompt Mint" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حول Prompts Pro"
+            "value" : "حول Prompt Mint"
           }
         }
       }
@@ -111,12 +111,12 @@
         }
       }
     },
-    "Prompts Pro" : {
+    "Prompt Mint" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prompts Pro"
+            "value" : "Prompt Mint"
           }
         }
       }
@@ -501,12 +501,12 @@
         }
       }
     },
-    "Rate Prompts Pro" : {
+    "Rate Prompt Mint" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قيّم Prompts Pro"
+            "value" : "قيّم Prompt Mint"
           }
         }
       }
@@ -571,12 +571,12 @@
         }
       }
     },
-    "Quit and reopen Prompts Pro to apply the new language." : {
+    "Quit and reopen Prompt Mint to apply the new language." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أغلق Prompts Pro تماماً من شاشة التطبيقات النشطة ثم افتحه مجدداً لتطبيق اللغة الجديدة."
+            "value" : "أغلق Prompt Mint تماماً من شاشة التطبيقات النشطة ثم افتحه مجدداً لتطبيق اللغة الجديدة."
           }
         }
       }
@@ -701,12 +701,12 @@
         }
       }
     },
-    "Sign out of Prompts Pro?" : {
+    "Sign out of Prompt Mint?" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تسجيل الخروج من Prompts Pro؟"
+            "value" : "تسجيل الخروج من Prompt Mint؟"
           }
         }
       }
@@ -931,12 +931,12 @@
         }
       }
     },
-    "Prompts Pro Help" : {
+    "Prompt Mint Help" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مساعدة Prompts Pro"
+            "value" : "مساعدة Prompt Mint"
           }
         }
       }
@@ -991,12 +991,12 @@
         }
       }
     },
-    "Discover Prompts Pro" : {
+    "Discover Prompt Mint" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتشف Prompts Pro"
+            "value" : "اكتشف Prompt Mint"
           }
         }
       }

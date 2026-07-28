@@ -113,7 +113,7 @@ struct WelcomeView: View {
                 .font(.system(.title, design: .default, weight: .semibold))
                 .foregroundStyle(.secondary)
 
-            Text("Prompts Pro")
+            Text("Prompt Mint")
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(.primary)
 
@@ -125,7 +125,7 @@ struct WelcomeView: View {
                 .padding(.horizontal, 12)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Welcome to Prompts Pro. Discover thousands of high-quality AI prompts for writing, coding, business, marketing, productivity, design, education, and more.")
+        .accessibilityLabel("Welcome to Prompt Mint. Discover thousands of high-quality AI prompts for writing, coding, business, marketing, productivity, design, education, and more.")
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -151,7 +151,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.secondary)
                 .frame(height: 38)
                 .padding(.top, 4)
-                .accessibilityHint("Use Prompts Pro without an account")
+                .accessibilityHint("Use Prompt Mint without an account")
         }
     }
 
@@ -171,7 +171,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel("Prompts Pro is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
+                .accessibilityLabel("Prompt Mint is an independent app. It is not affiliated with, endorsed by, or sponsored by Anthropic.")
 
             // Terms / Privacy links — open externally in Safari
             Text(try! AttributedString(

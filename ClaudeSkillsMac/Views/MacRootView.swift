@@ -103,7 +103,7 @@ struct MacRootView: View {
             }
         }
         .background(Color(nsColor: .underPageBackgroundColor))
-        .navigationTitle("Prompts Pro")
+        .navigationTitle("Prompt Mint")
         .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
     }
 
@@ -279,7 +279,7 @@ private struct MacSidebarBrand: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("Prompts Pro")
+                Text("Prompt Mint")
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Text("\(skillCount.formatted()) prompts")
@@ -290,7 +290,7 @@ private struct MacSidebarBrand: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Prompts Pro, \(skillCount) prompts")
+        .accessibilityLabel("Prompt Mint, \(skillCount) prompts")
     }
 }
 

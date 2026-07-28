@@ -22,6 +22,7 @@
 		5F185A1FF6A15E16F88F5FDE /* MacCuratedFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581EAD033DA8A761AF94BBF8 /* MacCuratedFeed.swift */; };
 		6AFF8037B804E29DD844B0E6 /* SkillStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000006 /* SkillStore.swift */; };
 		6BC86C09CFC52FA0066B9B7C /* MacFavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36967EC705BF3AAA32555BD4 /* MacFavoritesView.swift */; };
+		6F9A4713B757BEACEBE824D2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */; };
 		7357A4102D64AE8355FCD5BA /* MacSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37276DE135D63ADB944C8BC9 /* MacSettingsView.swift */; };
 		7B7BCBFA0E299F02BFCA7AF1 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000016 /* KeychainStore.swift */; };
 		7FD448B01ED0DC5D05534F69 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4083DF33DA02BA35FA7BC997 /* PrivacyInfo.xcprivacy */; };
@@ -80,6 +81,7 @@
 		9EA0DC0615D96EC3ECDB5974 /* MacClaudeLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58497242A55833E04A0BA628 /* MacClaudeLauncher.swift */; };
 		A103CD98CEF64B14EC4BC979 /* MacHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B947CF554F32700EB474442B /* MacHomeView.swift */; };
 		AC70B48970B230DA391AE4DF /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC745C394DC63A896F26BCA /* PaywallView.swift */; };
+		B753EF978B6BAE17F69E9646 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */; };
 		E5EC54CBFF3CB7E060A16568 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC25D1D3F9050550FC1B12D /* StoreManager.swift */; };
 		EA3DDD296C8D3E73727DC264 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000004 /* Skill.swift */; };
 		ECC9430BFCD0672C53BAE01D /* MacPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB8D1298AD5ABE81DD817B4 /* MacPaywallView.swift */; };
@@ -171,6 +173,7 @@
 		A2D17928846E59F0FEDB5514 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B947CF554F32700EB474442B /* MacHomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacHomeView.swift; sourceTree = "<group>"; };
 		BCB8D1298AD5ABE81DD817B4 /* MacPaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacPaywallView.swift; sourceTree = "<group>"; };
+		BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		C60342BFC638F4D961BF4CCD /* MacSearchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacSearchView.swift; sourceTree = "<group>"; };
 		E17F4B51E7E21AFAB9901391 /* Products.storekit */ = {isa = PBXFileReference; includeInIndex = 1; path = Products.storekit; sourceTree = "<group>"; };
 		F58552269894347752F7C368 /* ClaudeSkillsMac.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ClaudeSkillsMac.entitlements; sourceTree = "<group>"; };
@@ -209,6 +212,7 @@
 				2A000000000000000000000C /* ClaudeSkillsWidget */,
 				2A0000000000000000000007 /* Products */,
 				866783F46A3F2D20F013C6AA /* ClaudeSkillsMac */,
+				BDA77608B4F7AEB244A5C6F8 /* AppIcon.icon */,
 			);
 			sourceTree = "<group>";
 		};
@@ -511,6 +515,7 @@
 				8A0000000000000000000018 /* PrivacyInfo.xcprivacy in Resources */,
 				8A0000000000000000000061 /* Localizable.xcstrings in Resources */,
 				8A000000000000000000000E /* skills.json in Resources */,
+				B753EF978B6BAE17F69E9646 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -530,6 +535,7 @@
 				4BEAB8D34BF67C7AD3AA6906 /* Assets.xcassets in Resources */,
 				037A6D5DB206041EA11A734F /* skills.json in Resources */,
 				7FD448B01ED0DC5D05534F69 /* PrivacyInfo.xcprivacy in Resources */,
+				6F9A4713B757BEACEBE824D2 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -652,7 +658,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ClaudeSkillsMac/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Prompts Pro.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Prompt Mint.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -660,7 +666,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ClaudeSkills.app;
-				PRODUCT_NAME = "Prompts Pro";
+				PRODUCT_NAME = "Prompt Mint";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SUPPORTS_MACCATALYST = NO;
@@ -858,7 +864,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ClaudeSkillsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Prompts Pro";
+				INFOPLIST_KEY_CFBundleDisplayName = "Prompt Mint";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -889,7 +895,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ClaudeSkillsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Prompts Pro";
+				INFOPLIST_KEY_CFBundleDisplayName = "Prompt Mint";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -926,7 +932,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ClaudeSkillsMac/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Prompts Pro.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Prompt Mint.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -934,7 +940,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ClaudeSkills.app;
-				PRODUCT_NAME = "Prompts Pro";
+				PRODUCT_NAME = "Prompt Mint";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SUPPORTS_MACCATALYST = NO;

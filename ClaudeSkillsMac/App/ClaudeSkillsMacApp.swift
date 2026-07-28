@@ -77,7 +77,7 @@ struct ClaudeSkillsMacApp: App {
             }
 
             CommandGroup(replacing: .help) {
-                Link("Prompts Pro Help", destination: AppLinks.helpCenter)
+                Link("Prompt Mint Help", destination: AppLinks.helpCenter)
                 Link("Privacy Policy",     destination: AppLinks.privacyPolicy)
                 Link("Terms of Use",       destination: AppLinks.termsOfUse)
                 Link("Report a Bug",       destination: AppLinks.githubIssues)

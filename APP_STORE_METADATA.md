@@ -1,15 +1,15 @@
 # App Store Connect — Metadata to paste
 
-Copy each block into the matching field in **App Store Connect → My Apps → Prompts Pro → App Information / Version**.
+Copy each block into the matching field in **App Store Connect → My Apps → Prompt Mint → App Information / Version**.
 
-> **Model change (build 14):** Prompts Pro is now **FREE with In-App Purchases** (freemium). The previous $19.99 paid model is replaced. You must change the price to **Free** and create the two IAP products below.
+> **Model change (build 14):** Prompt Mint is now **FREE with In-App Purchases** (freemium). The previous $19.99 paid model is replaced. You must change the price to **Free** and create the two IAP products below.
 
 ---
 
 ## App Name (30 char max)
 
 ```
-Prompts Pro
+Prompt Mint
 ```
 
 ## Subtitle (30 char max)
@@ -29,7 +29,7 @@ Prompts Pro
 ## Description (4000 char max)
 
 ```
-Prompts Pro is a premium library of 5,000+ ready-to-use AI prompts for writing, coding, business, marketing, productivity, design, education, and more.
+Prompt Mint is a premium library of 5,000+ ready-to-use AI prompts for writing, coding, business, marketing, productivity, design, education, and more.
 
 Search, save, and use professional prompts instantly. Open any prompt, copy it, and paste it into the Claude app — or tap Open in Claude to launch straight into a new conversation with the prompt pre-loaded.
 
@@ -78,7 +78,7 @@ PRIVACY FIRST
 
 ——
 
-Prompts Pro is an independent app and is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
+Prompt Mint is an independent app and is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
 ```
 
 ---
@@ -123,7 +123,7 @@ Create under **App Store Connect → (your app) → Monetization → In-App Purc
 ### 2. Weekly Premium — Auto-Renewable Subscription
 | Field | Value |
 |-------|-------|
-| Subscription Group | `Prompts Pro Premium` (create the group first) |
+| Subscription Group | `Prompt Mint Premium` (create the group first) |
 | Reference Name | Weekly Premium |
 | Product ID | `com.promptspro.weekly` |
 | Duration | 1 Week |
@@ -153,7 +153,7 @@ Answer **No** to every question → **4+**.
 - **Data Not Linked to You:** None
 - **Tracking:** No
 
-> Purchases: payment processing is handled by Apple. Prompts Pro does not collect or receive payment information, so no Purchases data type needs to be declared as collected by the developer.
+> Purchases: payment processing is handled by Apple. Prompt Mint does not collect or receive payment information, so no Purchases data type needs to be declared as collected by the developer.
 
 ## Export Compliance
 
@@ -164,7 +164,7 @@ Answer **No** to every question → **4+**.
 ## What's New (for 1.0.0)
 
 ```
-Welcome to Prompts Pro.
+Welcome to Prompt Mint.
 
 • 5,000+ professional AI prompts across writing, coding, business, marketing, and more
 • Free to try — open your first 3 prompts at no charge
@@ -179,11 +179,11 @@ Welcome to Prompts Pro.
 
 If the reviewer questions the nominative use of "Claude":
 
-> Prompts Pro is an independent app providing prompt templates designed to be used with the official Claude app by Anthropic PBC. References to "Claude" are nominative (describing interoperability), like "Calculator for Excel." The app name "Prompts Pro" contains no third-party trademark. Terms, Privacy, the App Store description, and the Welcome screen all disclaim any affiliation with Anthropic PBC.
+> Prompt Mint is an independent app providing prompt templates designed to be used with the official Claude app by Anthropic PBC. References to "Claude" are nominative (describing interoperability), like "Calculator for Excel." The app name "Prompt Mint" contains no third-party trademark. Terms, Privacy, the App Store description, and the Welcome screen all disclaim any affiliation with Anthropic PBC.
 
 If the reviewer questions the in-app purchases:
 
-> Prompts Pro is free to download. Users may open 3 prompts free, then unlock the full library via a one-time Lifetime purchase or an auto-renewable Weekly subscription. The paywall discloses the subscription title, duration, price, auto-renewal terms, and links to our Terms of Use and Privacy Policy. "Restore Purchases" is provided in the paywall and in Settings → Premium.
+> Prompt Mint is free to download. Users may open 3 prompts free, then unlock the full library via a one-time Lifetime purchase or an auto-renewable Weekly subscription. The paywall discloses the subscription title, duration, price, auto-renewal terms, and links to our Terms of Use and Privacy Policy. "Restore Purchases" is provided in the paywall and in Settings → Premium.
 
 If the reviewer questions Sign in with Apple as the only sign-in:
 
@@ -198,7 +198,7 @@ If the reviewer questions Sign in with Apple as the only sign-in:
 - [ ] Create the 2 IAP products above (exact Product IDs)
 - [ ] Add the paywall screenshot to each IAP for review
 - [ ] Fill all metadata fields above
-- [ ] Upload 5+ screenshots for iPhone 6.9" and iPad 13" (regenerate with the new Prompts Pro UI / paywall)
+- [ ] Upload 5+ screenshots for iPhone 6.9" and iPad 13" (regenerate with the new Prompt Mint UI / paywall)
 - [ ] Pick **Build 14 (1.0.0)** once it finishes processing
 - [ ] In the version page, attach the two IAPs to this version (first submission only)
 - [ ] Answer App Privacy + Export Compliance + Age Rating (4+)
