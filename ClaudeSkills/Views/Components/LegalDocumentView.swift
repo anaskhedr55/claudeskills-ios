@@ -176,9 +176,14 @@ If you sign in with Apple, your Apple ID identifier is stored in the iOS Keychai
 
 You are responsible for the security of the device and Apple ID you use to access the App.
 
-## 6. Subscription and pricing
+## 6. Purchases, subscriptions, and pricing
 
-Prompt Mint is sold as a one-time purchase through the Apple App Store. Apple's standard payment, refund, and family-sharing policies apply.
+Prompt Mint is free to download and lets you open a limited number of prompts at no charge. Unlimited access to the full prompt library is available through optional in-app purchases:
+
+- **Lifetime Access** — a one-time, non-consumable purchase that unlocks all prompts permanently.
+- **Weekly Premium** — an auto-renewable subscription billed weekly. Payment is charged to your Apple Account at confirmation of purchase. It renews automatically each week unless cancelled at least 24 hours before the end of the current period. Manage or cancel in Settings → Apple Account → Subscriptions.
+
+Prices are shown in the app at the time of purchase. All payments, refunds, and family-sharing are handled by Apple under its standard policies; we never see or store your payment details. Restore Purchases re-validates a prior purchase on a new device.
 
 ## 7. Updates
 
@@ -190,7 +195,7 @@ The App is provided "as is" and "as available". To the maximum extent permitted 
 
 ## 9. Limitation of liability
 
-To the maximum extent permitted by law, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, arising out of your use of the App. Our total liability for any claim arising out of or relating to these Terms or the App is limited to the amount you paid Apple for the App.
+To the maximum extent permitted by law, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, arising out of your use of the App. Our total liability for any claim arising out of or relating to these Terms or the App is limited to the greater of (a) the total amount you paid through the App in the twelve months before the claim, or (b) US $20.
 
 ## 10. Termination
 
