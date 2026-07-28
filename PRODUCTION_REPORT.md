@@ -1,4 +1,4 @@
-# Prompts Pro — Final Production Report
+# Prompt Mint — Final Production Report
 ## Pre-Submission Checklist · May 24, 2026
 
 ---
@@ -55,12 +55,12 @@
 | iPad 13" (English) | 6 files | 2064 × 2752 px | ✅ Generated |
 | iPad 13" (Arabic) | 6 files | 2064 × 2752 px | ✅ Generated |
 
-**Screenshot location**: `/Volumes/Elite 1 TB/Prompts Pro/claude skills/screenshots/` (24 files)
+**Screenshot location**: `/Volumes/Elite 1 TB/Prompt Mint/claude skills/screenshots/` (24 files)
 
 ### App Store Metadata
 | Item | Status |
 |------|--------|
-| App name (English) | ✅ `Prompts Pro` |
+| App name (English) | ✅ `Prompt Mint` |
 | Subtitle (English) | ✅ `10,000 AI Prompts for Claude` |
 | Description (English) | ✅ Written, ~600 words |
 | Keywords (English) | ✅ 95/100 chars |
@@ -78,7 +78,7 @@
 | Review notes for App Review | ✅ Written |
 | Copyright | ✅ © 2026 Anas Khder |
 
-**Full metadata saved to**: `/Volumes/Elite 1 TB/Prompts Pro/claude skills/APP_STORE_METADATA.md`
+**Full metadata saved to**: `/Volumes/Elite 1 TB/Prompt Mint/claude skills/APP_STORE_METADATA.md`
 
 ---
 
@@ -89,7 +89,7 @@ App Store Connect requires browser interaction. The domain is blocked via the au
 ### Step 1 — Create the App Record (~15 min)
 1. Open [appstoreconnect.apple.com](https://appstoreconnect.apple.com) in Safari
 2. **My Apps → + → New App**
-3. Name: `Prompts Pro` | Bundle ID: `com.ClaudeSkills.app` | SKU: `claude-skills-001`
+3. Name: `Prompt Mint` | Bundle ID: `com.ClaudeSkills.app` | SKU: `claude-skills-001`
 4. Click Create
 
 ### Step 2 — Enter Metadata (~20 min)
@@ -143,14 +143,14 @@ The `claude://` URL scheme is already in `LSApplicationQueriesSchemes`. The deep
 
 | File | Location | Purpose |
 |------|----------|---------|
-| `APP_STORE_METADATA.md` | `/Volumes/Elite 1 TB/Prompts Pro/claude skills/` | All ASO copy, ready to paste |
-| `PRODUCTION_REPORT.md` | `/Volumes/Elite 1 TB/Prompts Pro/claude skills/` | This report |
-| `screenshots/` folder | `/Volumes/Elite 1 TB/Prompts Pro/claude skills/screenshots/` | 24 PNG files for ASC upload |
-| `ClaudeSkills.xcodeproj` | `/Volumes/Elite 1 TB/Prompts Pro/claude skills/` | Xcode project (signing configured) |
+| `APP_STORE_METADATA.md` | `/Volumes/Elite 1 TB/Prompt Mint/claude skills/` | All ASO copy, ready to paste |
+| `PRODUCTION_REPORT.md` | `/Volumes/Elite 1 TB/Prompt Mint/claude skills/` | This report |
+| `screenshots/` folder | `/Volumes/Elite 1 TB/Prompt Mint/claude skills/screenshots/` | 24 PNG files for ASC upload |
+| `ClaudeSkills.xcodeproj` | `/Volumes/Elite 1 TB/Prompt Mint/claude skills/` | Xcode project (signing configured) |
 | `Info.plist` | `…/ClaudeSkills/Info.plist` | Deep link + URL schemes ✅ |
 
 ---
 
-*Prompts Pro v1.0.0 (build 2) · Team ID: 9ZF5X2T9C4*
+*Prompt Mint v1.0.0 (build 2) · Team ID: 9ZF5X2T9C4*
 *Bundle: com.ClaudeSkills.app · Min iOS: 26.0*
 *Report generated: May 24, 2026*

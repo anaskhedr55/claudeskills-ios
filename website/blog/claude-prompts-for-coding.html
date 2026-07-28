@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Prompts for Coding: Reviews, Refactors, Tests and Debugging — Prompt Mint</title>
+<meta name="description" content="Prompt patterns that make AI genuinely useful for software work — code review, refactoring, test generation and debugging.">
+<link rel="canonical" href="https://promptmint-990.netlify.app/blog/claude-prompts-for-coding.html">
+<link rel="alternate" hreflang="en" href="https://promptmint-990.netlify.app/blog/claude-prompts-for-coding.html">
+<link rel="alternate" hreflang="ar" href="https://promptmint-990.netlify.app/ar/blog/claude-prompts-for-coding.html">
+<link rel="alternate" hreflang="x-default" href="https://promptmint-990.netlify.app/blog/claude-prompts-for-coding.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Prompts for Coding: Reviews, Refactors, Tests and Debugging — Prompt Mint">
+<meta property="og:description" content="Prompt patterns that make AI genuinely useful for software work — code review, refactoring, test generation and debugging.">
+<meta property="og:url" content="https://promptmint-990.netlify.app/blog/claude-prompts-for-coding.html">
+<meta property="og:image" content="https://promptmint-990.netlify.app/assets/img/og-card.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Prompts for Coding: Reviews, Refactors, Tests and Debugging", "description": "Prompt patterns that make AI genuinely useful for software work — code review, refactoring, test generation and debugging.", "inLanguage": "en", "datePublished": "2026-07-28", "dateModified": "2026-07-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://promptmint-990.netlify.app/blog/claude-prompts-for-coding.html"}, "author": {"@type": "Person", "name": "Anas Khedr"}, "publisher": {"@type": "Organization", "name": "Prompt Mint", "logo": {"@type": "ImageObject", "url": "https://promptmint-990.netlify.app/assets/img/icon-512.png"}}, "image": "https://promptmint-990.netlify.app/assets/img/og-card.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is AI good at writing code?", "acceptedAnswer": {"@type": "Answer", "text": "It is strong at well-specified, verifiable tasks — writing tests, refactoring with a stated invariant, explaining unfamiliar code. It is weaker at architectural judgement and at anything where the requirements are ambiguous."}}, {"@type": "Question", "name": "What is the best prompt for code review?", "acceptedAnswer": {"@type": "Answer", "text": "Name the specific problem classes you want checked — race conditions, unhandled errors, N+1 queries, boundary conditions — rather than asking for a general review, which returns mostly style notes."}}, {"@type": "Question", "name": "How do I get AI to write better tests?", "acceptedAnswer": {"@type": "Answer", "text": "Ask it to enumerate the edge cases first and then write one test per case. Asking directly for tests usually produces only happy-path coverage."}}, {"@type": "Question", "name": "Should I trust AI-generated code?", "acceptedAnswer": {"@type": "Answer", "text": "Read every line before shipping it. The dangerous failure is not code that crashes — it is code that runs and is subtly wrong."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+  <a class="brand" href="../index.html">
+    <img src="../assets/img/icon-180.png" alt="" width="28" height="28">
+    <span>Prompt Mint</span>
+  </a>
+  <nav class="main" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog/">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    <a class="lang" href="https://promptmint-990.netlify.app/ar/blog/claude-prompts-for-coding.html" hreflang="ar">العربية</a>
+  </nav>
+</div>
+</header>
+<main id="main">
+<section><div class="wrap prose">
+<article class="post">
+  <span class="tag">Coding</span>
+  <h1>AI Prompts for Coding: Reviews, Refactors, Tests and Debugging</h1>
+  <p class="meta">2026-07-28 · Coding</p>
+  <p><strong>AI is most useful in coding when the task has a verifiable answer: does the test pass, does the type check, does the bug reproduce. Prompts that lean on verification produce far better results than prompts that ask for opinions.</strong></p>
+  
+<h2>Code review</h2>
+<p>Ask for specific classes of problem rather than "review this". Naming the categories — race conditions, unhandled errors, N+1 queries, off-by-one — produces concrete findings instead of style commentary.</p>
+<h2>Refactoring</h2>
+<p>State the invariant that must hold: "refactor this to remove the nested callbacks; behaviour and public API must not change". Without a stated invariant the model will happily improve the code and break it.</p>
+<h2>Test generation</h2>
+<p>Ask for the edge cases first, then the tests. "List the edge cases for this function, then write a test for each" reliably beats "write tests", which tends to produce three happy-path cases.</p>
+<h2>Debugging</h2>
+<p>Give the model the error, the relevant code, and what you already ruled out. The last part matters most — without it you get the same three obvious suggestions every time.</p>
+<h2>Explaining unfamiliar code</h2>
+<p>Ask for the data flow rather than a line-by-line description: "trace what happens to the request object from entry to response". Line-by-line explanations restate the code; data flow explains it.</p>
+<h2>The rule that matters</h2>
+<p>Never ship generated code you have not read. The failure mode is not code that crashes — it is code that looks right, runs, and is subtly wrong.</p>
+
+</article>
+</div></section><section class="faq"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>Is AI good at writing code?</summary><p>It is strong at well-specified, verifiable tasks — writing tests, refactoring with a stated invariant, explaining unfamiliar code. It is weaker at architectural judgement and at anything where the requirements are ambiguous.</p></details><details><summary>What is the best prompt for code review?</summary><p>Name the specific problem classes you want checked — race conditions, unhandled errors, N+1 queries, boundary conditions — rather than asking for a general review, which returns mostly style notes.</p></details><details><summary>How do I get AI to write better tests?</summary><p>Ask it to enumerate the edge cases first and then write one test per case. Asking directly for tests usually produces only happy-path coverage.</p></details><details><summary>Should I trust AI-generated code?</summary><p>Read every line before shipping it. The dangerous failure is not code that crashes — it is code that runs and is subtly wrong.</p></details></div></section><section><div class="wrap prose"><a href="index.html">← All posts</a></div></section></main>
+<footer class="site">
+<div class="wrap">
+  <div class="cols">
+    <div class="links"><a href="../about.html">About</a><a href="../blog/">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="mailto:a.m.khder.91@gmail.com">Contact</a></div>
+  </div>
+  <p class="fine">© 2026 Anas Khedr. All rights reserved. Prompt Mint is an independent app and is not affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC.</p>
+</div>
+</footer>
+</body>
+</html>

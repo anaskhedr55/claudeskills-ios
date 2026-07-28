@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Write Better AI Prompts: 7 Rules That Actually Work — Prompt Mint</title>
+<meta name="description" content="A practical guide to writing AI prompts that produce useful output: give role, context, format, constraints and examples.">
+<link rel="canonical" href="https://promptmint-990.netlify.app/blog/how-to-write-better-ai-prompts.html">
+<link rel="alternate" hreflang="en" href="https://promptmint-990.netlify.app/blog/how-to-write-better-ai-prompts.html">
+<link rel="alternate" hreflang="ar" href="https://promptmint-990.netlify.app/ar/blog/how-to-write-better-ai-prompts.html">
+<link rel="alternate" hreflang="x-default" href="https://promptmint-990.netlify.app/blog/how-to-write-better-ai-prompts.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Write Better AI Prompts: 7 Rules That Actually Work — Prompt Mint">
+<meta property="og:description" content="A practical guide to writing AI prompts that produce useful output: give role, context, format, constraints and examples.">
+<meta property="og:url" content="https://promptmint-990.netlify.app/blog/how-to-write-better-ai-prompts.html">
+<meta property="og:image" content="https://promptmint-990.netlify.app/assets/img/og-card.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Write Better AI Prompts: 7 Rules That Actually Work", "description": "A practical guide to writing AI prompts that produce useful output: give role, context, format, constraints and examples.", "inLanguage": "en", "datePublished": "2026-07-28", "dateModified": "2026-07-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://promptmint-990.netlify.app/blog/how-to-write-better-ai-prompts.html"}, "author": {"@type": "Person", "name": "Anas Khedr"}, "publisher": {"@type": "Organization", "name": "Prompt Mint", "logo": {"@type": "ImageObject", "url": "https://promptmint-990.netlify.app/assets/img/icon-512.png"}}, "image": "https://promptmint-990.netlify.app/assets/img/og-card.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What makes an AI prompt effective?", "acceptedAnswer": {"@type": "Answer", "text": "An effective prompt assigns a role, supplies context the model cannot infer, states the output format explicitly, sets constraints including what to avoid, and ideally shows one example."}}, {"@type": "Question", "name": "How long should an AI prompt be?", "acceptedAnswer": {"@type": "Answer", "text": "Long enough to remove ambiguity, which is usually two to six sentences. Length itself does not help — specificity does. Cut any word that does not change the output."}}, {"@type": "Question", "name": "Should I tell the AI to think step by step?", "acceptedAnswer": {"@type": "Answer", "text": "For analysis, maths and multi-step reasoning, yes — it measurably improves accuracy. For creative or voice-driven writing, it tends to flatten the result, so leave it out."}}, {"@type": "Question", "name": "Why does the AI ignore part of my prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Usually because the instruction was implied rather than stated, or it conflicted with another instruction. Put the most important constraint last and state it as a rule, not a preference."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+  <a class="brand" href="../index.html">
+    <img src="../assets/img/icon-180.png" alt="" width="28" height="28">
+    <span>Prompt Mint</span>
+  </a>
+  <nav class="main" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog/">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    <a class="lang" href="https://promptmint-990.netlify.app/ar/blog/how-to-write-better-ai-prompts.html" hreflang="ar">العربية</a>
+  </nav>
+</div>
+</header>
+<main id="main">
+<section><div class="wrap prose">
+<article class="post">
+  <span class="tag">Guide</span>
+  <h1>How to Write Better AI Prompts: 7 Rules That Actually Work</h1>
+  <p class="meta">2026-07-28 · Guide</p>
+  <p><strong>A good AI prompt does five things: it assigns a role, supplies context, states the output format, sets constraints, and shows an example. Prompts that miss these usually fail for the same reason — the model is guessing at what you meant.</strong></p>
+  
+<h2>1. Assign a role</h2>
+<p>Open by telling the model who it should be. "You are a senior tax accountant reviewing a small business return" narrows vocabulary, assumptions and depth far more effectively than "help me with taxes".</p>
+<h2>2. Give the context it cannot infer</h2>
+<p>The model does not know your audience, your constraints, or what you already tried. Two sentences of context — who this is for, what it is competing with, what failed before — usually improves output more than any clever phrasing.</p>
+<h2>3. State the output format explicitly</h2>
+<p>Ask for exactly the shape you want: "return a markdown table with three columns", "under 150 words", "reply with JSON only". Unspecified format is the single most common cause of output you have to rewrite.</p>
+<h2>4. Set constraints, including negative ones</h2>
+<p>Tell it what to avoid. "No salesy language", "do not invent statistics", "avoid the word 'delve'". Constraints do more work than adjectives like "professional".</p>
+<h2>5. Show one example</h2>
+<p>A single worked example (one-shot prompting) teaches tone and structure faster than a paragraph describing them. Two or three examples is better still when the format is unusual.</p>
+<h2>6. Ask for reasoning when accuracy matters</h2>
+<p>For analysis, add "think through this step by step before answering". For creative work, skip it — it tends to flatten voice.</p>
+<h2>7. Iterate on the prompt, not the output</h2>
+<p>If you find yourself editing the same flaw twice, fix the prompt instead. A prompt you refine once and reuse a hundred times is worth ten minutes of work.</p>
+<h2>Putting it together</h2>
+<p>A weak prompt: <em>"Write a cold email."</em></p>
+<p>A strong prompt: <em>"You are a B2B sales writer. Draft a cold outreach email to a Head of Ops at a 200-person logistics company. Explain mutual benefit clearly, avoid salesy language, include one specific call to action, and stay under 200 words."</em></p>
+<p>The second one works because nothing is left to guess.</p>
+
+</article>
+</div></section><section class="faq"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>What makes an AI prompt effective?</summary><p>An effective prompt assigns a role, supplies context the model cannot infer, states the output format explicitly, sets constraints including what to avoid, and ideally shows one example.</p></details><details><summary>How long should an AI prompt be?</summary><p>Long enough to remove ambiguity, which is usually two to six sentences. Length itself does not help — specificity does. Cut any word that does not change the output.</p></details><details><summary>Should I tell the AI to think step by step?</summary><p>For analysis, maths and multi-step reasoning, yes — it measurably improves accuracy. For creative or voice-driven writing, it tends to flatten the result, so leave it out.</p></details><details><summary>Why does the AI ignore part of my prompt?</summary><p>Usually because the instruction was implied rather than stated, or it conflicted with another instruction. Put the most important constraint last and state it as a rule, not a preference.</p></details></div></section><section><div class="wrap prose"><a href="index.html">← All posts</a></div></section></main>
+<footer class="site">
+<div class="wrap">
+  <div class="cols">
+    <div class="links"><a href="../about.html">About</a><a href="../blog/">Blog</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="mailto:a.m.khder.91@gmail.com">Contact</a></div>
+  </div>
+  <p class="fine">© 2026 Anas Khedr. All rights reserved. Prompt Mint is an independent app and is not affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC.</p>
+</div>
+</footer>
+</body>
+</html>

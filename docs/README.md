@@ -1,6 +1,6 @@
-# Prompts Pro — GitHub Pages site
+# Prompt Mint — GitHub Pages site
 
-Public landing page + legal documents (Privacy, Terms) for the Prompts Pro iOS app. Served from this `docs/` folder via **GitHub Pages**.
+Public landing page + legal documents (Privacy, Terms) for the Prompt Mint iOS app. Served from this `docs/` folder via **GitHub Pages**.
 
 ## Live URLs (after enabling Pages — see below)
 

@@ -2,11 +2,11 @@
 
 **Effective May 24, 2026**
 
-By installing or using Prompts Pro ("the App") you agree to these Terms of Use. If you do not agree, do not install or use the App.
+By installing or using Prompt Mint ("the App") you agree to these Terms of Use. If you do not agree, do not install or use the App.
 
 ## 1. License
 
-Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use Prompts Pro on devices you own or control, for personal or commercial work. You may use the prompts and workflows included in the App for any lawful purpose, including paid client work.
+Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use Prompt Mint on devices you own or control, for personal or commercial work. You may use the prompts and workflows included in the App for any lawful purpose, including paid client work.
 
 You may **not**:
 - Redistribute the bundled prompt library as your own product or service.
@@ -16,7 +16,7 @@ You may **not**:
 
 ## 2. Independent app — not affiliated with Anthropic
 
-Prompts Pro is an **independent application**. It is **not** made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
+Prompt Mint is an **independent application**. It is **not** made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
 
 ## 3. Output disclaimer
 
@@ -24,7 +24,7 @@ The App provides prompt templates. The output you receive after running a prompt
 
 ## 4. User responsibility for content
 
-You are solely responsible for any prompts, text, images, code, or other content you copy, import, generate, share, or publish through or in connection with Prompts Pro, including:
+You are solely responsible for any prompts, text, images, code, or other content you copy, import, generate, share, or publish through or in connection with Prompt Mint, including:
 
 - Compliance with applicable law (intellectual property, privacy, defamation, etc.).
 - Compliance with the terms of any third-party AI service (such as Claude) you use the content with.
@@ -34,7 +34,7 @@ We make no warranty regarding content you generate. You indemnify us against any
 
 ## 5. Acceptable use
 
-You agree not to use Prompts Pro, or any prompts you obtain from it, to:
+You agree not to use Prompt Mint, or any prompts you obtain from it, to:
 
 - Create unlawful content, including content that infringes a third party's intellectual property or privacy rights.
 - Generate harmful, deceptive, or harassing material.
@@ -49,7 +49,7 @@ You are responsible for the security of the device and Apple ID you use to acces
 
 ## 7. Purchases, subscriptions, and pricing
 
-Prompts Pro is **free to download** and lets you open a limited number of prompts at no charge. Unlimited access to the full prompt library is available through optional in-app purchases:
+Prompt Mint is **free to download** and lets you open a limited number of prompts at no charge. Unlimited access to the full prompt library is available through optional in-app purchases:
 
 - **Lifetime Access** — a one-time, non-consumable purchase that unlocks all prompts permanently.
 - **Weekly Premium** — an auto-renewable subscription billed weekly. Payment is charged to your Apple Account at confirmation of purchase. It renews automatically each week unless cancelled at least 24 hours before the end of the current period. Manage or cancel in **Settings → Apple Account → Subscriptions**.
@@ -82,4 +82,4 @@ Questions about these Terms can be sent to [a.m.khder.91@gmail.com](mailto:a.m.k
 
 ---
 
-© 2026 Prompts Pro · [Privacy Policy](privacy-policy.md)
+© 2026 Prompt Mint · [Privacy Policy](privacy-policy.md)
