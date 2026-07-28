@@ -43,6 +43,7 @@ struct SettingsView: View {
                 accountSection
                 upgradeSection
                 appearanceSection
+                notificationsSection
                 aboutSection
                 legalSection
                 supportSection
@@ -222,6 +223,21 @@ struct SettingsView: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Theme")
             .accessibilityValue(appearance.wrappedValue.label)
+        }
+    }
+
+    // MARK: - Notifications
+
+    private var notificationsSection: some View {
+        Section("Notifications") {
+            Toggle(isOn: Binding(
+                get: { NotificationManager.shared.isDailyReminderEnabled },
+                set: { NotificationManager.shared.isDailyReminderEnabled = $0 }
+            )) {
+                SettingsRow(icon: "bell.badge", title: "Daily prompt reminder")
+            }
+            .tint(Color.brandAccent)
+            .accessibilityLabel("Daily prompt reminder")
         }
     }
 

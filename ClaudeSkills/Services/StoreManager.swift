@@ -19,8 +19,8 @@ final class StoreManager {
 
     static let shared = StoreManager()
 
-    static let lifetimeID = "com.promptspro.lifetime"
-    static let weeklyID   = "com.promptspro.weekly"
+    static let lifetimeID = "com.ClaudeSkills.app.lifetime"
+    static let weeklyID   = "com.ClaudeSkills.app.weekly"
     static let productIDs  = [lifetimeID, weeklyID]
     static let freeLimit   = 3
 

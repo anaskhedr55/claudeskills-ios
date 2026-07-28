@@ -17,6 +17,7 @@ struct ContentView: View {
     @AppStorage(AppStorageKey.appearance) private var appearanceRaw: String = AppearanceMode.defaultRaw
 
     @State private var deepLinkedSkill: Skill?
+    @State private var showOnboarding = false
 
     private var appearance: AppearanceMode {
         AppearanceMode(rawValue: appearanceRaw) ?? .dark
@@ -34,11 +35,15 @@ struct ContentView: View {
         .environment(StoreManager.shared)
         .tint(.brandAccent)
         .preferredColorScheme(appearance.colorScheme)
-        .fullScreenCover(isPresented: .constant(!hasSeenWelcomeV2)) {
-            WelcomeView {
+        .fullScreenCover(isPresented: $showOnboarding) {
+            OnboardingPagerView {
                 hasSeenWelcomeV2 = true
+                showOnboarding = false
             }
             .interactiveDismissDisabled(true)
+        }
+        .onAppear {
+            if !hasSeenWelcomeV2 { showOnboarding = true }
         }
         .task {
             store.dedupeIfNeeded(modelContext: modelContext)
@@ -155,10 +160,9 @@ private struct RootSplitView: View {
             Section {
                 ForEach(RootDestination.allCases) { dest in
                     NavigationLink(value: dest) {
-                        Label(dest.title, systemImage: dest.systemImage)
+                        Label(LocalizedStringKey(dest.title), systemImage: dest.systemImage)
                     }
-                    .accessibilityLabel(dest.title)
-                    .accessibilityHint("Open \(dest.title)")
+                    .accessibilityLabel(LocalizedStringKey(dest.title))
                 }
             } header: {
                 Text("Library")

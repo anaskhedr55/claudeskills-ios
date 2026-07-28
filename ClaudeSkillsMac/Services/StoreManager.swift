@@ -27,8 +27,8 @@ final class StoreManager {
     static let shared = StoreManager()
 
     // MARK: Product identifiers (must match App Store Connect)
-    static let lifetimeID = "com.promptspro.lifetime"   // Non-Consumable
-    static let weeklyID   = "com.promptspro.weekly"     // Auto-Renewable Subscription
+    static let lifetimeID = "com.ClaudeSkills.app.lifetime"   // Non-Consumable
+    static let weeklyID   = "com.ClaudeSkills.app.weekly"     // Auto-Renewable Subscription
     static let productIDs  = [lifetimeID, weeklyID]
 
     /// Number of prompts a free user may open before the paywall appears.

@@ -26,6 +26,8 @@
 		8A000000000000000000000F /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A000000000000000000000F /* AppearanceMode.swift */; };
 		8A0000000000000000000010 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000010 /* SettingsView.swift */; };
 		8A0000000000000000000011 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000011 /* WelcomeView.swift */; };
+		8A00000000000000000000B0 /* OnboardingPagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A00000000000000000000B0 /* OnboardingPagerView.swift */; };
+		8A00000000000000000000B1 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A00000000000000000000B1 /* NotificationManager.swift */; };
 		8A0000000000000000000012 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000012 /* HomeView.swift */; };
 		8A0000000000000000000013 /* SkillUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000013 /* SkillUsage.swift */; };
 		8A0000000000000000000014 /* SkillCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000014 /* SkillCards.swift */; };
@@ -131,6 +133,8 @@
 		7A000000000000000000000F /* AppearanceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceMode.swift; sourceTree = "<group>"; };
 		7A0000000000000000000010 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		7A0000000000000000000011 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		7A00000000000000000000B0 /* OnboardingPagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPagerView.swift; sourceTree = "<group>"; };
+		7A00000000000000000000B1 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		7A0000000000000000000012 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		7A0000000000000000000013 /* SkillUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillUsage.swift; sourceTree = "<group>"; };
 		7A0000000000000000000014 /* SkillCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillCards.swift; sourceTree = "<group>"; };
@@ -255,6 +259,7 @@
 				7A000000000000000000001E /* AppGroupSnapshot.swift */,
 				7A0000000000000000000015 /* CuratedFeed.swift */,
 				7A0000000000000000000016 /* KeychainStore.swift */,
+				7A00000000000000000000B1 /* NotificationManager.swift */,
 				7A000000000000000000002F /* ReviewPrompter.swift */,
 				7A0000000000000000000006 /* SkillStore.swift */,
 				7A000000000000000000001A /* SpotlightIndexer.swift */,
@@ -312,6 +317,7 @@
 			isa = PBXGroup;
 			children = (
 				7A0000000000000000000011 /* WelcomeView.swift */,
+				7A00000000000000000000B0 /* OnboardingPagerView.swift */,
 			);
 			path = Welcome;
 			sourceTree = "<group>";
@@ -538,6 +544,8 @@
 				8A000000000000000000000F /* AppearanceMode.swift in Sources */,
 				8A0000000000000000000010 /* SettingsView.swift in Sources */,
 				8A0000000000000000000011 /* WelcomeView.swift in Sources */,
+				8A00000000000000000000B0 /* OnboardingPagerView.swift in Sources */,
+				8A00000000000000000000B1 /* NotificationManager.swift in Sources */,
 				8A0000000000000000000019 /* LegalDocumentView.swift in Sources */,
 				8A0000000000000000000012 /* HomeView.swift in Sources */,
 				8A0000000000000000000013 /* SkillUsage.swift in Sources */,

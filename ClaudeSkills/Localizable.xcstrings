@@ -1,6 +1,146 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "5,500+ AI Prompts": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر من 5,500 برومبت"
+          }
+        }
+      }
+    },
+    "Expert-crafted, ready to use.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من إعداد الخبراء، جاهزة للاستخدام."
+          }
+        }
+      }
+    },
+    "Copy or open in Claude.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انسخ أو افتح في Claude."
+          }
+        }
+      }
+    },
+    "One tap. Prompt in hand.\nWorks with the Claude app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بضغطة واحدة. البرومبت جاهز.\nيعمل مع تطبيق Claude."
+          }
+        }
+      }
+    },
+    "Unlock Everything": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح كل شيء"
+          }
+        }
+      }
+    },
+    "Get all 5,500+ prompts, all categories,\nunlimited copies. No ads. Forever.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على أكثر من 5,500 برومبت، جميع الفئات،\nنسخ غير محدودة. بدون إعلانات. للأبد."
+          }
+        }
+      }
+    },
+    "Lifetime": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدى الحياة"
+          }
+        }
+      }
+    },
+    "One-time. Best value.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة واحدة. أفضل قيمة."
+          }
+        }
+      }
+    },
+    "Weekly": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوعي"
+          }
+        }
+      }
+    },
+    "Auto-renews. Cancel anytime.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجدد تلقائياً. ألغِ في أي وقت."
+          }
+        }
+      }
+    },
+    "Free users can open 3 prompts.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المستخدمون المجانيون يمكنهم فتح 3 برومبتات."
+          }
+        }
+      }
+    },
+    "Get Lifetime — $1.99": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصل على مدى الحياة — ‏$1.99"
+          }
+        }
+      }
+    },
+    "Continue with free version": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتابعة بالنسخة المجانية"
+          }
+        }
+      }
+    },
+    "Sign in to sync your favorites\nacross all your devices.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل الدخول لمزامنة مفضلاتك\nعبر جميع أجهزتك."
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "ar": {
@@ -57,6 +197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إصدار التطبيق"
+          }
+        }
+      }
+    },
+    "App": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطبيق"
           }
         }
       }
@@ -437,6 +587,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "غير مسجل الدخول"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات"
+          }
+        }
+      }
+    },
+    "Daily prompt reminder": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير البرومبت اليومي"
+          }
+        }
+      }
+    },
+    "Your daily prompt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برومبت اليوم"
+          }
+        }
+      }
+    },
+    "Tap to discover today's featured prompt.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط لاكتشاف برومبت اليوم المميز."
           }
         }
       }
@@ -1103,6 +1293,17 @@
         }
       }
     },
+    "Browse %@ prompts in the sidebar,\nor press ⌘F to search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفّح %@ برومبت في الشريط الجانبي،\nأو اضغط ⌘F للبحث."
+          }
+        }
+      }
+    },
     "Browse Prompts": {
       "extractionState": "manual",
       "localizations": {
@@ -1252,7 +1453,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة، واكتشف برومبتات قوية لكل مهمة."
+            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة، واكتشف برومبتات قوية لأفضل النتائج."
           }
         }
       }
@@ -1263,7 +1464,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة لكل مهمة."
+            "value": "احصل على وصول غير محدود لمكتبة البرومبتات الكاملة لأفضل النتائج."
           }
         }
       }

@@ -1,0 +1,81 @@
+{
+  "identifier" : "9BB1B8D0-A4D1-4E1C-BD87-A0B3E9C5C4D6",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "1000000000000001",
+      "localizations" : [
+        {
+          "description" : "One-time purchase. Unlock all 5,500+ prompts, all categories, unlimited copies. Forever. No ads.",
+          "displayName" : "Lifetime Access",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "شراء لمرة واحدة. افتح جميع 5,500+ برومبت، جميع الفئات، نسخ غير محدودة. للأبد. بدون إعلانات.",
+          "displayName" : "الوصول مدى الحياة",
+          "locale" : "ar"
+        }
+      ],
+      "productID" : "com.ClaudeSkills.app.lifetime",
+      "referenceName" : "Prompt Mint Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_billingRetryOnRenewalEnabled" : false,
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "20E10001",
+      "localizations" : [
+        {
+          "description" : "Weekly subscription to unlock all prompts.",
+          "displayName" : "Prompt Mint Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Prompt Mint Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "0.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "1000000000000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Auto-renewing weekly subscription. Cancel anytime.",
+              "displayName" : "Weekly Pass",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "اشتراك أسبوعي يتجدد تلقائياً. يمكنك الإلغاء في أي وقت.",
+              "displayName" : "الباقة الأسبوعية",
+              "locale" : "ar"
+            }
+          ],
+          "productID" : "com.ClaudeSkills.app.weekly",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Prompt Mint Pro Weekly",
+          "subscriptionGroupID" : "20E10001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

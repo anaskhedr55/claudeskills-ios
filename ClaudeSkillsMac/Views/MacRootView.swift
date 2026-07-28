@@ -109,7 +109,8 @@ struct MacRootView: View {
 
     private func sidebarSection(title: String, destinations: [MacDestination]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title.uppercased())
+            Text(LocalizedStringKey(title))
+                .textCase(.uppercase)
                 .font(.caption2.weight(.semibold))
                 .tracking(0.6)
                 .foregroundStyle(.secondary)
@@ -228,7 +229,7 @@ private struct MacSidebarRow: View {
                     .frame(width: 20, height: 20, alignment: .center)
                     .foregroundStyle(isSelected ? Color.white : Color.primary)
 
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.body)
                     .foregroundStyle(isSelected ? Color.white : Color.primary)
 
@@ -246,9 +247,8 @@ private struct MacSidebarRow: View {
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(title)
+        .accessibilityLabel(LocalizedStringKey(title))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityHint("Open \(title)")
     }
 
     private var background: Color {
