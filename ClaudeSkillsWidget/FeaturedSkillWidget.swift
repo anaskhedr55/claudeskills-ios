@@ -89,7 +89,7 @@ struct FeaturedSkillWidgetView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Image(systemName: "sparkles")
                     .foregroundStyle(.tint)
-                Text("Open Prompts Pro")
+                Text("Open Prompt Mint")
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Spacer()

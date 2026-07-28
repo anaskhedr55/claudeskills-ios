@@ -4,7 +4,7 @@ import Observation
 
 // MARK: - StoreManager
 //
-// Freemium entitlement + StoreKit 2 purchasing for Prompts Pro.
+// Freemium entitlement + StoreKit 2 purchasing for Prompt Mint.
 //
 // Business model:
 //   • The app is FREE to download.

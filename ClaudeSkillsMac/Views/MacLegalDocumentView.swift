@@ -33,7 +33,7 @@ struct MacLegalDocumentView: View {
                     }
                 }
 
-                Text("Effective \(MacLegalCopy.effectiveDate). © \(Calendar.current.component(.year, from: .now)) Prompts Pro.")
+                Text("Effective \(MacLegalCopy.effectiveDate). © \(Calendar.current.component(.year, from: .now)) Prompt Mint.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.top, 24)
@@ -88,11 +88,11 @@ enum MacLegalCopy {
     static let effectiveDate = "May 24, 2026"
 
     static let privacyPolicy = """
-This Privacy Policy describes how Prompts Pro ("we", "us", or "the App") handles your information. Prompts Pro is an independent application and is not affiliated with, endorsed by, or sponsored by Anthropic PBC.
+This Privacy Policy describes how Prompt Mint ("we", "us", or "the App") handles your information. Prompt Mint is an independent application and is not affiliated with, endorsed by, or sponsored by Anthropic PBC.
 
 ## 1. What we collect
 
-Prompts Pro is designed to collect as little information as possible. Specifically:
+Prompt Mint is designed to collect as little information as possible. Specifically:
 
 Sign in with Apple identifier. If you choose to sign in, Apple provides us with a stable, opaque user identifier and (optionally) your name and email. We store the identifier in the macOS Keychain on your device. We never transmit it to any server we control.
 
@@ -108,9 +108,9 @@ We do not collect analytics. We do not run an A/B testing framework. We do not c
 
 Apple processes Sign in with Apple under Apple's own privacy policy. Apple processes your iCloud sync data inside your private database — Anthropic, we, and any other third party cannot read it.
 
-If you click "Open in Claude" on a skill, Prompts Pro tries to send your selected prompt to the official Claude desktop app, or to https://claude.ai in your default browser. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
+If you click "Open in Claude" on a skill, Prompt Mint tries to send your selected prompt to the official Claude desktop app, or to https://claude.ai in your default browser. From that point forward, Anthropic's privacy policy governs how your prompt is handled.
 
-**Purchases.** Prompts Pro is free to download. Optional in-app purchases (Lifetime Access and Weekly Premium) are processed entirely by Apple under Apple's own privacy policy. We never receive or store your payment card, billing address, or Apple Account credentials — only an anonymous signal from StoreKit that an entitlement is active.
+**Purchases.** Prompt Mint is free to download. Optional in-app purchases (Lifetime Access and Weekly Premium) are processed entirely by Apple under Apple's own privacy policy. We never receive or store your payment card, billing address, or Apple Account credentials — only an anonymous signal from StoreKit that an entitlement is active.
 
 We do not include any other third-party SDKs.
 
@@ -120,15 +120,15 @@ You can remove favorites at any time from the Favorites view.
 
 You can sign out from Settings → Account. Signing out clears the Keychain entry on this Mac. iCloud data remains on Apple's servers under your iCloud account until you delete it from System Settings → Apple ID → iCloud → Manage.
 
-Deleting Prompts Pro from your Mac removes all locally-stored data on that device immediately.
+Deleting Prompt Mint from your Mac removes all locally-stored data on that device immediately.
 
 ## 5. Children's privacy
 
-Prompts Pro is rated 4+ and is not directed at children under 13. We do not knowingly collect any information from children.
+Prompt Mint is rated 4+ and is not directed at children under 13. We do not knowingly collect any information from children.
 
 ## 6. International users
 
-Because Prompts Pro stores all user data on your device or in your own Apple iCloud account, no information is transferred across borders by us. Apple's own data-residency rules govern iCloud storage.
+Because Prompt Mint stores all user data on your device or in your own Apple iCloud account, no information is transferred across borders by us. Apple's own data-residency rules govern iCloud storage.
 
 ## 7. Changes to this policy
 
@@ -140,17 +140,17 @@ Questions, requests, or complaints about this policy can be sent to a.m.khder.91
 """
 
     static let termsOfUse = """
-By installing or using Prompts Pro ("the App") you agree to these Terms of Use. If you do not agree, do not install or use the App.
+By installing or using Prompt Mint ("the App") you agree to these Terms of Use. If you do not agree, do not install or use the App.
 
 ## 1. License
 
-Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use Prompts Pro on devices you own or control, for personal or commercial work. You may use the prompts and workflows included in the App for any lawful purpose, including paid client work.
+Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to use Prompt Mint on devices you own or control, for personal or commercial work. You may use the prompts and workflows included in the App for any lawful purpose, including paid client work.
 
 You may not: redistribute the bundled prompt library as your own product or service; sell, sublicense, or rent the App or any substantial portion of its content; reverse engineer, decompile, or disassemble the App except as expressly permitted by law; remove or alter copyright notices or attribution.
 
 ## 2. Independent app
 
-Prompts Pro is an independent application. It is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
+Prompt Mint is an independent application. It is not made by, affiliated with, endorsed by, or sponsored by Anthropic PBC. "Claude" is a trademark of Anthropic PBC and is used here nominatively to describe interoperability with the official Claude app.
 
 ## 3. Output disclaimer
 
@@ -158,7 +158,7 @@ The App provides prompt templates. The output you receive after running a prompt
 
 ## 4. Acceptable use
 
-You agree not to use Prompts Pro, or any prompts you obtain from it, to: create unlawful content, including content that infringes a third party's intellectual property or privacy rights; generate harmful, deceptive, or harassing material; circumvent any safety or content-moderation system of the Claude service; impersonate any person or entity in a way that misleads others.
+You agree not to use Prompt Mint, or any prompts you obtain from it, to: create unlawful content, including content that infringes a third party's intellectual property or privacy rights; generate harmful, deceptive, or harassing material; circumvent any safety or content-moderation system of the Claude service; impersonate any person or entity in a way that misleads others.
 
 ## 5. Account and sync
 
@@ -168,7 +168,7 @@ You are responsible for the security of the device and Apple ID you use to acces
 
 ## 6. Purchases, subscriptions, and pricing
 
-Prompts Pro is free to download and lets you open a limited number of prompts at no charge. Unlimited access to the full prompt library is available through optional in-app purchases:
+Prompt Mint is free to download and lets you open a limited number of prompts at no charge. Unlimited access to the full prompt library is available through optional in-app purchases:
 
 - **Lifetime Access** — a one-time, non-consumable purchase that unlocks all prompts permanently.
 - **Weekly Premium** — an auto-renewable subscription billed weekly. Payment is charged to your Apple Account at confirmation of purchase. It renews automatically each week unless cancelled at least 24 hours before the end of the current period. Manage or cancel in System Settings → Apple Account → Subscriptions.
