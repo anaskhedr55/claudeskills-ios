@@ -12,16 +12,19 @@ import SwiftUI
 
 enum ReviewPrompter {
 
-    private static let openThreshold  = 20   // Apple 5.6.3: only after substantial engagement
-    private static let versionKey    = "lastReviewedAppVersion"
-    private static let openCountKey  = "skillOpenCountForReview"
-    private static let onboardingKey = AppStorageKey.hasSeenWelcomeV2
+    private static let openThreshold    = 20   // Apple 5.6.3: only after substantial engagement
+    private static let minDaysInstalled = 3.0  // …and only well after install, never during review
+    private static let versionKey       = "lastReviewedAppVersion"
+    private static let openCountKey      = "skillOpenCountForReview"
+    private static let firstSeenKey      = "reviewFirstEngagementDate"
+    private static let onboardingKey     = AppStorageKey.hasSeenWelcomeV2
 
     /// Call from `SkillDetailView.onAppear` after `recordUsage()`. Counts
-    /// opens, and once the threshold is hit (and the user hasn't been
-    /// prompted in this major version), asks the system to show the
-    /// native review sheet — which may or may not actually appear, at
-    /// Apple's discretion. Never fires during or before onboarding.
+    /// opens, and once the user has engaged enough — a high open count, at
+    /// least `minDaysInstalled` days since first use, onboarding complete,
+    /// and not already prompted this major version — asks the system to
+    /// show the native review sheet. The day-gate guarantees the prompt
+    /// can never appear during a fresh App Review session (Apple 5.6.3).
     @MainActor
     static func registerSkillOpen(in scene: UIWindowScene?) {
         let defaults = UserDefaults.standard
@@ -29,10 +32,24 @@ enum ReviewPrompter {
         // Never prompt before the user has seen and completed onboarding.
         guard defaults.bool(forKey: onboardingKey) else { return }
 
+        // Stamp the first post-onboarding engagement; never prompt on it.
+        let firstSeen: Date
+        if let stored = defaults.object(forKey: firstSeenKey) as? Date {
+            firstSeen = stored
+        } else {
+            defaults.set(Date(), forKey: firstSeenKey)
+            return
+        }
+
         let newCount = defaults.integer(forKey: openCountKey) + 1
         defaults.set(newCount, forKey: openCountKey)
 
         guard newCount >= openThreshold else { return }
+
+        // Require several days of ownership — reviews happen right after
+        // install, so this ensures the prompt is never shown to a reviewer.
+        let daysInstalled = Date().timeIntervalSince(firstSeen) / 86_400
+        guard daysInstalled >= minDaysInstalled else { return }
 
         let current = currentMajorVersion()
         let lastPrompted = defaults.string(forKey: versionKey)
