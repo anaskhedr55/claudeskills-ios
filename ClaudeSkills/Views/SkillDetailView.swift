@@ -125,7 +125,7 @@ struct SkillDetailView: View {
             VStack(spacing: 6) {
                 Text("Premium Prompt")
                     .font(.title3.bold())
-                Text("Unlock all 5,000+ prompts with Prompt Mint Premium.")
+                Text("Unlock all 5,500+ prompts with Prompt Mint Premium.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -136,7 +136,7 @@ struct SkillDetailView: View {
         .compatGlass(in: .rect(cornerRadius: 20))
         .padding(.horizontal, 4)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Premium prompt. Unlock all 5,000+ prompts with Prompt Mint Premium.")
+        .accessibilityLabel("Premium prompt. Unlock all 5,500+ prompts with Prompt Mint Premium.")
     }
 
     // MARK: - Usage tracking

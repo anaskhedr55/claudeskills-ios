@@ -17,8 +17,8 @@ ROOT = os.path.dirname(HERE)
 SITE = os.environ.get("SITE_URL", "https://promptmint-990.netlify.app").rstrip("/")
 
 APP        = "Prompt Mint"
-COUNT      = "5,581"
-COUNT_AR   = "٥٬٥٨١"
+COUNT      = "5,500"
+COUNT_AR   = "٥٬٥٠٠"
 CATEGORIES = "36"
 EMAIL      = "a.m.khder.91@gmail.com"
 TODAY      = datetime.date(2026, 7, 28).isoformat()

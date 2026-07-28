@@ -63,7 +63,7 @@ struct PaywallView: View {
                 .shadow(color: .black.opacity(0.2), radius: 12, y: 6)
                 .accessibilityHidden(true)
 
-            Text("Unlock 5,000+ Prompts")
+            Text("Unlock 5,500+ Prompts")
                 .font(.title.bold())
                 .multilineTextAlignment(.center)
 

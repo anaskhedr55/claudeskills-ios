@@ -45,23 +45,23 @@
         }
       }
     },
-    "5,000+ premium prompts, unlimited access.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+5,000 برومبت مميّز، وصول غير محدود."
-          }
-        }
-      }
-    },
     "5,500+ AI Prompts": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "أكثر من 5,500 برومبت"
+          }
+        }
+      }
+    },
+    "5,500+ premium prompts, unlimited access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+5,500 برومبت مميّز، وصول غير محدود."
           }
         }
       }
@@ -220,12 +220,12 @@
         }
       }
     },
-    "Browse 5,000+ prompts by category, tag, or full-text search.": {
+    "Browse 5,500+ prompts by category, tag, or full-text search.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تصفّح أكثر من 5,000 برومبت حسب الفئة أو الوسم أو البحث في النص الكامل."
+            "value": "تصفّح أكثر من 5,500 برومبت حسب الفئة أو الوسم أو البحث في النص الكامل."
           }
         }
       }
@@ -1423,13 +1423,13 @@
         }
       }
     },
-    "Opens upgrade options for full access to all 5,000+ prompts": {
+    "Opens upgrade options for full access to all 5,500+ prompts": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يفتح خيارات الترقية للوصول الكامل إلى كل +5,000 برومبت"
+            "value": "يفتح خيارات الترقية للوصول الكامل إلى كل +5,500 برومبت"
           }
         }
       }
@@ -1532,13 +1532,13 @@
         }
       }
     },
-    "Premium prompt. Unlock all 5,000+ prompts with Prompt Mint Premium.": {
+    "Premium prompt. Unlock all 5,500+ prompts with Prompt Mint Premium.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "برومبت مميّز. افتح كل +5,000 برومبت مع Prompt Mint Premium."
+            "value": "برومبت مميّز. افتح كل +5,500 برومبت مع Prompt Mint Premium."
           }
         }
       }
@@ -1638,13 +1638,13 @@
         }
       }
     },
-    "Prompt Mint is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.": {
+    "Prompt Mint is a curated library of more than 5,500 ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prompt Mint مكتبة منسّقة تضم أكثر من خمسة آلاف برومبت وسير عمل جاهزة للاستخدام. افتح أي برومبت، واضغط ⇧⌘C للنسخ، أو ⌘O لإرساله مباشرةً إلى تطبيق Claude على سطح المكتب."
+            "value": "Prompt Mint مكتبة منسّقة تضم أكثر من ٥٬٥٠٠ برومبت وسير عمل جاهزة للاستخدام. افتح أي برومبت، واضغط ⇧⌘C للنسخ، أو ⌘O لإرساله مباشرةً إلى تطبيق Claude على سطح المكتب."
           }
         }
       }
@@ -2446,24 +2446,24 @@
         }
       }
     },
-    "Unlock 5,000+ Premium Prompts": {
+    "Unlock 5,500+ Premium Prompts": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح +5,000 برومبت مميّز"
+            "value": "افتح +5,500 برومبت مميّز"
           }
         }
       }
     },
-    "Unlock 5,000+ Prompts": {
+    "Unlock 5,500+ Prompts": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح +5,000 برومبت"
+            "value": "افتح +5,500 برومبت"
           }
         }
       }
@@ -2511,13 +2511,13 @@
         }
       }
     },
-    "Unlock all 5,000+ prompts with Prompt Mint Premium.": {
+    "Unlock all 5,500+ prompts with Prompt Mint Premium.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "افتح كل +5,000 برومبت مع Prompt Mint Premium."
+            "value": "افتح كل +5,500 برومبت مع Prompt Mint Premium."
           }
         }
       }

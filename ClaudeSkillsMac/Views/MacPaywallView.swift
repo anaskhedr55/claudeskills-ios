@@ -73,7 +73,7 @@ struct MacPaywallView: View {
                 .shadow(color: .black.opacity(0.22), radius: 12, y: 6)
                 .accessibilityHidden(true)
 
-            Text("Unlock 5,000+ Premium Prompts")
+            Text("Unlock 5,500+ Premium Prompts")
                 .font(.title.bold())
                 .multilineTextAlignment(.center)
 

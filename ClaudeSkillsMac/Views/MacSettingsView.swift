@@ -167,7 +167,7 @@ struct MacSettingsView: View {
                             Text("Unlock the full library")
                                 .font(.headline)
                                 .foregroundStyle(.primary)
-                            Text("5,000+ premium prompts, unlimited access.")
+                            Text("5,500+ premium prompts, unlimited access.")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -363,7 +363,7 @@ struct MacSettingsView: View {
 
             SettingsGroup(title: "About") {
                 SettingsRowContainer {
-                    Text("Prompt Mint is a curated library of more than five thousand ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.")
+                    Text("Prompt Mint is a curated library of more than 5,500 ready-to-use AI prompts and workflows. Open any skill, press ⇧⌘C to copy, or ⌘O to send it straight to the Claude desktop app.")
                         .font(.body)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)

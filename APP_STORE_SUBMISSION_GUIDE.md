@@ -23,6 +23,8 @@ Fixed in code this session:
 | Notifications | none | local daily reminder, opt-in |
 | Onboarding | single sign-in screen | 4-page flow with paywall |
 | Minimum iOS | 26.0 (excluded iOS 18/19 devices) | **18.0**, Liquid Glass gated behind `#available(iOS 26)` |
+| Prompt-count claims | mixed "5,000+" / "5,500+" (ships 5,581) | **"5,500+" everywhere** — accurate and conservative |
+| Marketing site | none | live, bilingual, at https://promptmint-990.netlify.app |
 
 Remaining blockers (you must do these in App Store Connect — I cannot):
 
@@ -33,9 +35,25 @@ Everything else previously listed here has been resolved:
 
 - **Mac App Store screenshots** — 16 captured (2880×1800, EN + AR) in `PromptMint-AppStore-RealFrames/Mac/`.
 - **Mac app icon** — real 16/32/128/256/512 @1x+2x variants rendered; the single-PNG-for-all-slots issue is gone.
-- **Legal URLs** — `privacy.html` and `terms.html` both verified returning 200.
+- **Legal URLs** — now served from the live marketing site, https://promptmint-990.netlify.app (privacy.html / terms.html both 200). `AppLinks.baseURL` points there.
 - **Copyright** — standardized on "Anas Khedr" in `ClaudeSkillsMac/Info.plist`.
 - **Mac Arabic localization** — page headers/nav titles were showing English; now localized.
+
+---
+
+## 1b. Update the Privacy Policy URL in App Store Connect
+
+The app's in-app legal links now resolve to the new site. **App Store Connect keeps its own
+separate Privacy Policy URL field** — update it too, or the listing will keep pointing at the
+old GitHub Pages copy:
+
+**App Store Connect → Prompt Mint → App Privacy → Privacy Policy URL**
+
+    https://promptmint-990.netlify.app/privacy.html
+
+The old GitHub Pages site (`docs/`) is deliberately left in place and still serves, so nothing
+breaks for builds already in the wild. Both copies render from the same source markdown, so
+they cannot drift apart in content.
 
 ---
 
