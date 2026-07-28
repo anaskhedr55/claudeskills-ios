@@ -257,7 +257,7 @@ private struct RecentSearchesSection: View {
                     }
                 }
             }
-            .glassEffect(in: .rect(cornerRadius: 18))
+            .compatGlass(in: .rect(cornerRadius: 18))
         }
     }
 }
@@ -318,7 +318,7 @@ private struct SearchEmptyState: View {
             }
             .padding(28)
             .frame(maxWidth: .infinity)
-            .glassEffect(in: .rect(cornerRadius: 24))
+            .compatGlass(in: .rect(cornerRadius: 24))
             .padding(.horizontal, 32)
             Spacer()
         }
@@ -353,7 +353,7 @@ private struct SearchNoResults: View {
             }
             .padding(28)
             .frame(maxWidth: .infinity)
-            .glassEffect(in: .rect(cornerRadius: 24))
+            .compatGlass(in: .rect(cornerRadius: 24))
             .padding(.horizontal, 32)
             Spacer()
         }

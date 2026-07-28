@@ -203,7 +203,7 @@ private struct PurchaseOptionCard: View {
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassEffect(in: .rect(cornerRadius: 20))
+            .compatGlass(in: .rect(cornerRadius: 20))
             .overlay {
                 RoundedRectangle(cornerRadius: 20)
                     .strokeBorder(

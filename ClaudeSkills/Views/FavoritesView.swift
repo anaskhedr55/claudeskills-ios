@@ -84,7 +84,7 @@ private struct FavoritesEmptyState: View {
             }
             .padding(28)
             .frame(maxWidth: .infinity)
-            .glassEffect(in: .rect(cornerRadius: 24))
+            .compatGlass(in: .rect(cornerRadius: 24))
             .padding(.horizontal, 32)
             Spacer()
         }

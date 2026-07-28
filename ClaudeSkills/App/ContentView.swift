@@ -17,7 +17,6 @@ struct ContentView: View {
     @AppStorage(AppStorageKey.appearance) private var appearanceRaw: String = AppearanceMode.defaultRaw
 
     @State private var deepLinkedSkill: Skill?
-    @State private var showOnboarding = false
 
     private var appearance: AppearanceMode {
         AppearanceMode(rawValue: appearanceRaw) ?? .dark
@@ -25,26 +24,27 @@ struct ContentView: View {
 
     var body: some View {
         Group {
-            if hSizeClass == .regular {
+            // First-run gate. Swapping the root view (rather than stacking a
+            // `.fullScreenCover` alongside the deep-link `.sheet` below) keeps
+            // SwiftUI from having to arbitrate two presentations on one view.
+            if !hasSeenWelcomeV2 {
+                OnboardingPagerView {
+                    hasSeenWelcomeV2 = true
+                }
+                .transition(.opacity)
+            } else if hSizeClass == .regular {
                 RootSplitView()
             } else {
                 RootTabView()
             }
         }
+        .animation(.easeInOut(duration: 0.25), value: hasSeenWelcomeV2)
         .environment(store)
         .environment(StoreManager.shared)
         .tint(.brandAccent)
-        .preferredColorScheme(appearance.colorScheme)
-        .fullScreenCover(isPresented: $showOnboarding) {
-            OnboardingPagerView {
-                hasSeenWelcomeV2 = true
-                showOnboarding = false
-            }
-            .interactiveDismissDisabled(true)
-        }
-        .onAppear {
-            if !hasSeenWelcomeV2 { showOnboarding = true }
-        }
+        // While onboarding is up it drives its own scheme per page, so don't
+        // force the app appearance over it.
+        .preferredColorScheme(hasSeenWelcomeV2 ? appearance.colorScheme : nil)
         .task {
             store.dedupeIfNeeded(modelContext: modelContext)
             await SpotlightIndexer.shared.reindexHotSlices(

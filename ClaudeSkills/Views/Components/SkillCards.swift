@@ -63,7 +63,7 @@ struct ContinueCard: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(in: .rect(cornerRadius: 24))
+        .compatGlass(in: .rect(cornerRadius: 24))
     }
 }
 
@@ -107,7 +107,7 @@ struct FeaturedCard: View {
         }
         .padding(18)
         .frame(width: width, height: height, alignment: .topLeading)
-        .glassEffect(in: .rect(cornerRadius: 22))
+        .compatGlass(in: .rect(cornerRadius: 22))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(skill.category). \(skill.title). \(skill.description)")
     }
@@ -137,7 +137,7 @@ struct CompactSkillCard: View {
         }
         .padding(14)
         .frame(width: width, height: height, alignment: .topLeading)
-        .glassEffect(in: .rect(cornerRadius: 18))
+        .compatGlass(in: .rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(skill.title), in \(skill.category)")
     }
@@ -177,7 +177,7 @@ struct FavoritePreviewCard: View {
         }
         .padding(14)
         .frame(width: width, height: height, alignment: .topLeading)
-        .glassEffect(in: .rect(cornerRadius: 18))
+        .compatGlass(in: .rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Favorite: \(skill.title), in \(skill.category)")
     }
@@ -212,7 +212,7 @@ struct PopularCategoryTile: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
-        .glassEffect(in: .rect(cornerRadius: 18))
+        .compatGlass(in: .rect(cornerRadius: 18))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(category.name), \(category.count) prompts")
         .accessibilityAddTraits(.isButton)

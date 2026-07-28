@@ -67,7 +67,7 @@ struct SkillDetailView: View {
                             .textSelection(.enabled)
                             .padding(14)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .glassEffect(in: .rect(cornerRadius: 16))
+                            .compatGlass(in: .rect(cornerRadius: 16))
                     }
 
                     // Tags
@@ -133,7 +133,7 @@ struct SkillDetailView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(32)
-        .glassEffect(in: .rect(cornerRadius: 20))
+        .compatGlass(in: .rect(cornerRadius: 20))
         .padding(.horizontal, 4)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Premium prompt. Unlock all 5,000+ prompts with Prompt Mint Premium.")
@@ -208,7 +208,7 @@ private struct ActionBar: View {
     private let buttonHeight: CGFloat = 52
 
     var body: some View {
-        GlassEffectContainer(spacing: 12) {
+        CompatGlassContainer(spacing: 12) {
             HStack(spacing: 12) {
                 Button(action: onCopy) {
                     actionLabel(
@@ -216,7 +216,7 @@ private struct ActionBar: View {
                         systemImage: copied ? "checkmark" : "doc.on.doc"
                     )
                 }
-                .buttonStyle(.glass)
+                .compatGlassButton()
                 .tint(copied ? Color(.systemGreen) : .primary)
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: buttonHeight)
@@ -230,7 +230,7 @@ private struct ActionBar: View {
                         systemImage: "arrow.up.right.square"
                     )
                 }
-                .buttonStyle(.glassProminent)
+                .compatGlassProminentButton()
                 .tint(.brandAccent)
                 .controlSize(.large)
                 .frame(maxWidth: .infinity, minHeight: buttonHeight)
@@ -265,7 +265,7 @@ private struct UnlockBar: View {
     let onUnlock: () -> Void
 
     var body: some View {
-        GlassEffectContainer(spacing: 0) {
+        CompatGlassContainer(spacing: 0) {
             Button(action: onUnlock) {
                 Label {
                     Text("Unlock All Prompts")
@@ -278,7 +278,7 @@ private struct UnlockBar: View {
                 .labelStyle(.titleAndIcon)
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.glassProminent)
+            .compatGlassProminentButton()
             .tint(.brandAccent)
             .controlSize(.large)
             .frame(maxWidth: .infinity, minHeight: 52)
@@ -308,7 +308,7 @@ private struct TagCloud: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .foregroundStyle(.secondary)
-                        .glassEffect(.regular, in: .capsule)
+                        .compatGlassRegular(in: .capsule)
                 }
             }
         }

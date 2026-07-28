@@ -22,6 +22,7 @@ Fixed in code this session:
 | iPad/Mac sidebar under Arabic | rendered English | localized |
 | Notifications | none | local daily reminder, opt-in |
 | Onboarding | single sign-in screen | 4-page flow with paywall |
+| Minimum iOS | 26.0 (excluded iOS 18/19 devices) | **18.0**, Liquid Glass gated behind `#available(iOS 26)` |
 
 Remaining blockers (you must do these in App Store Connect — I cannot):
 
@@ -30,7 +31,6 @@ Remaining blockers (you must do these in App Store Connect — I cannot):
 
 Also worth deciding before you submit (not hard blockers):
 
-- **iOS deployment target is 26.0.** I tried lowering it to 17.0 and the build failed: `CategoriesView.swift:15`, `CategoriesView.swift:70`, and `FavoritesView.swift:87` use `GlassEffectContainer` / `.glassEffect(_:in:)`, which are iOS 26+. Lowering the floor means wrapping those in `if #available(iOS 26, *)` with a fallback. As shipped, only iOS 26+ devices can install the app.
 - **Mac App Store screenshots** — none exist yet. Required only if you submit the Mac app.
 - **Mac app icon** has one 1024×1024 PNG referenced by all 11 slots; macOS will scale it poorly at 16pt/32pt.
 - **Legal URLs** point at `https://anaskhedr55.github.io/claudeskills-ios/` — confirm `privacy.html` and `terms.html` are live before submitting.
@@ -155,7 +155,7 @@ If the app is rejected, reply in **App Store Connect → App Review → Resoluti
 - [ ] Universal Purchase enabled (needed before the Mac upload)
 - [ ] Paid Applications agreement **Active**
 - [ ] Sandbox-tested purchase + restore on a real device
-- [ ] Decide on iOS 26.0 floor (see §1) or add `#available` fallbacks
+- [x] iOS minimum lowered to 18.0 with Glass `#available` fallbacks (done)
 - [ ] Screenshots uploaded — iPhone 6.9" and iPad 13", EN + AR
 - [ ] Mac screenshots (only if submitting the Mac app)
 - [ ] Privacy Policy + Terms URLs resolve
@@ -167,10 +167,37 @@ If the app is rejected, reply in **App Store Connect → App Review → Resoluti
 
 ---
 
-## 7. Known issue — onboarding not appearing on simulator
+## 7. Resolved — onboarding "not appearing" was a simulator artifact
 
-The new `OnboardingPagerView` compiles and is wired into `ContentView.swift:38`, but on the iPhone 17 Pro Max simulator it does not present after uninstall+reinstall — the app opens straight to Home.
+Earlier in development the new onboarding appeared not to show: after uninstall+reinstall the app opened straight to Home. **This was not a code defect.**
 
-What I ruled out: `hasSeenWelcomeV2` is absent from the fresh container's plist (so the gate should be `false`), there is no `NSUbiquitousKeyValueStore` or App Group suite backing it, `ReviewPrompter` only reads the key, and switching from `.constant(!hasSeenWelcomeV2)` to a `@State` flag set in `onAppear` did not change the behavior. `OnboardingPagerView.o` is present in the build output, so the file is compiling into the target.
+Root cause: the simulator's `cfprefsd` kept `hasSeenWelcomeV2 = true` cached in memory from previous runs and kept serving it, even though the key was absent from the on-disk plist in the freshly-created container. Writing the key explicitly (`simctl spawn <dev> defaults write com.ClaudeSkills.app hasSeenWelcomeV2 -bool NO`) made onboarding appear immediately. The same caching explains why the app also skipped onboarding after the very first uninstall/reinstall cycle in this project.
 
-Most likely a simulator bundle-caching artifact rather than a code defect, but **it is unverified** — do not ship without confirming onboarding appears on a real device (or after `xcrun simctl erase` on a shut-down simulator). To force it during testing, use **Settings → Reset onboarding** (`SettingsView.swift:389`), which sets the flag back to `false`.
+Verified working on a **genuinely fresh device** (iPhone 16 Pro / iOS 18.5, which had never had the app installed): onboarding page 1 renders on first launch with no preference manipulation.
+
+Two related improvements were kept:
+
+- The first-run gate now **swaps the root view** instead of stacking a `.fullScreenCover` next to the deep-link `.sheet` on the same view — SwiftUI does not reliably arbitrate two presentation modifiers on one view.
+- `preferredColorScheme` is left `nil` while onboarding is up, so each onboarding page can drive its own light/dark scheme without the app appearance overriding it.
+
+To re-trigger onboarding while testing: **Settings → Reset onboarding** (`SettingsView.swift:389`), or `simctl spawn <device> defaults write com.ClaudeSkills.app hasSeenWelcomeV2 -bool NO`.
+
+---
+
+## 8. Liquid Glass and the minimum iOS version
+
+The app's visual language uses iOS 26 Liquid Glass, which originally forced a 26.0 floor and excluded every iOS 18/19 device.
+
+The minimum is now **iOS 18.0** (18.0 rather than 17.0 because `TabView`'s `Tab` / `Tab(role: .search)` API is 18.0+). Every Glass call site routes through `ClaudeSkills/Theme/GlassCompat.swift`:
+
+| Wrapper | iOS 26+ | iOS 18–25 |
+|---|---|---|
+| `.compatGlass(in:)` | `.glassEffect(in:)` | `.ultraThinMaterial` |
+| `.compatGlassRegular(in:)` | `.glassEffect(.regular, in:)` | `.ultraThinMaterial` |
+| `.compatGlassButton()` | `.buttonStyle(.glass)` | `.bordered` |
+| `.compatGlassProminentButton()` | `.buttonStyle(.glassProminent)` | `.borderedProminent` |
+| `CompatGlassContainer` | `GlassEffectContainer` | passthrough |
+
+Verified both ways: on iOS 26.2 the UI is pixel-identical to before (real Glass), and on iOS 18.5 the app installs, launches, and renders the material fallback with the standard iOS 18 tab bar.
+
+If you add new Glass usage later, call the wrapper — using `.glassEffect` directly will fail to compile at the 18.0 floor.

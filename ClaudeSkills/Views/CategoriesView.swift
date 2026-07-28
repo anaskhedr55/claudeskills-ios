@@ -12,7 +12,7 @@ struct CategoriesView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                GlassEffectContainer(spacing: 4) {
+                CompatGlassContainer(spacing: 4) {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(store.categories) { category in
                             NavigationLink(value: category) {
@@ -67,7 +67,7 @@ struct CategoryCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 120, alignment: .leading)
-        .glassEffect(in: .rect(cornerRadius: 20))
+        .compatGlass(in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(category.name), \(category.count) prompts")
         .accessibilityHint("Opens \(category.name) prompts")
