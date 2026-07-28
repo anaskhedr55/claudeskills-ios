@@ -70,8 +70,18 @@ final class SkillStore {
     // MARK: Private
 
     private func loadSkills() {
-        guard let url = Bundle.main.url(forResource: "skills", withExtension: "json") else {
-            assertionFailure("skills.json not found in bundle")
+        // Load the Arabic prompt corpus when the app runs in Arabic and a
+        // translated `skills_ar.json` is bundled; otherwise use the English
+        // `skills.json`. Safe no-op until the Arabic corpus ships.
+        let resource: String = {
+            if let lang = Locale.preferredLanguages.first, lang.hasPrefix("ar"),
+               Bundle.main.url(forResource: "skills_ar", withExtension: "json") != nil {
+                return "skills_ar"
+            }
+            return "skills"
+        }()
+        guard let url = Bundle.main.url(forResource: resource, withExtension: "json") else {
+            assertionFailure("\(resource).json not found in bundle")
             return
         }
         do {
