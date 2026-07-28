@@ -140,9 +140,9 @@ private struct MacGreetingHeader: View {
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: .now)
         switch hour {
-        case 5..<12:  return "Good morning"
-        case 12..<17: return "Good afternoon"
-        case 17..<22: return "Good evening"
+        case 5..<12:  return String(localized: "Good morning")
+        case 12..<17: return String(localized: "Good afternoon")
+        case 17..<22: return String(localized: "Good evening")
         default:      return "Hello"
         }
     }
@@ -459,7 +459,7 @@ struct MacPopularCategoryTile: View {
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(category.name)
+                Text(LocalizedStringKey(category.name))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -559,7 +559,7 @@ struct MacSectionHeader: View {
     let title: String
 
     var body: some View {
-        Text(title)
+        Text(LocalizedStringKey(title))
             .font(.title3.weight(.semibold))
             .foregroundStyle(.primary)
             .accessibilityAddTraits(.isHeader)

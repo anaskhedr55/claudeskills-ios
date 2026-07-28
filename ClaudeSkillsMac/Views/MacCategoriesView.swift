@@ -151,7 +151,7 @@ private struct MacCategoryCard: View {
 
             Spacer(minLength: 6)
 
-            Text(category.name)
+            Text(LocalizedStringKey(category.name))
                 .font(.headline)
                 .foregroundStyle(.primary)
                 .lineLimit(1)

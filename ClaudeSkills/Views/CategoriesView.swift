@@ -55,7 +55,7 @@ struct CategoryCard: View {
             Spacer()
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(category.name)
+                Text(LocalizedStringKey(category.name))
                     .font(.headline)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
