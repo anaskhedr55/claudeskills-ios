@@ -22,6 +22,13 @@ struct ContentView: View {
         AppearanceMode(rawValue: appearanceRaw) ?? .dark
     }
 
+    /// Favourite rows resolved to real Skills, newest first — what the watch shows.
+    private var resolvedFavorites: [Skill] {
+        favorites
+            .sorted { $0.addedAt > $1.addedAt }
+            .compactMap { store.skill(id: $0.skillId) }
+    }
+
     var body: some View {
         Group {
             // First-run gate. Swapping the root view (rather than stacking a
@@ -42,6 +49,15 @@ struct ContentView: View {
         .environment(store)
         .environment(StoreManager.shared)
         .tint(.brandAccent)
+        // Keep the Apple Watch in step with favourites. Cheap to call on every
+        // change — WatchConnectivity coalesces and only the newest context survives.
+        .task {
+            PhoneConnectivityManager.shared.skillProvider = { store.skill(id: $0) }
+            PhoneConnectivityManager.shared.pushFavorites(resolvedFavorites)
+        }
+        .onChange(of: favorites) { _, _ in
+            PhoneConnectivityManager.shared.pushFavorites(resolvedFavorites)
+        }
         // While onboarding is up it drives its own scheme per page, so don't
         // force the app appearance over it.
         .preferredColorScheme(hasSeenWelcomeV2 ? appearance.colorScheme : nil)
