@@ -159,7 +159,7 @@ private struct MacGreetingHeader: View {
                         .foregroundStyle(.tint)
                 }
             }
-            Text("What would you like Claude to help with today?")
+            Text("What would you like to work on today?")
                 .font(.title3)
                 .foregroundStyle(.secondary)
         }

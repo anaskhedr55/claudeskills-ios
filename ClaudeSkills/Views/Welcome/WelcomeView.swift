@@ -77,36 +77,13 @@ struct WelcomeView: View {
     // MARK: - Hero
 
     private var hero: some View {
-        ZStack {
-            Circle()
-                .fill(.ultraThinMaterial)
-                .frame(width: 116, height: 116)
-                .overlay(
-                    Circle()
-                        .stroke(
-                            LinearGradient(
-                                colors: [
-                                    Color.white.opacity(scheme == .dark ? 0.20 : 0.08),
-                                    Color.white.opacity(0.02)
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 1
-                        )
-                )
-
-            Image(systemName: "sparkles")
-                .font(.system(size: 52, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-        }
-        .accessibilityHidden(true)
+        Image("AppLogo")
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 120, height: 120)
+            .clipShape(.rect(cornerRadius: 27, style: .continuous))
+            .shadow(color: .black.opacity(scheme == .dark ? 0.45 : 0.18), radius: 18, y: 10)
+            .accessibilityHidden(true)
     }
 
     // MARK: - Title block
@@ -121,7 +98,7 @@ struct WelcomeView: View {
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(.primary)
 
-            Text("Discover, save, and use powerful Claude workflows.")
+            Text("Discover, save, and use powerful AI prompts.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -129,7 +106,7 @@ struct WelcomeView: View {
                 .padding(.horizontal, 12)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Welcome to Prompt Mint. Discover, save, and use powerful Claude workflows.")
+        .accessibilityLabel("Welcome to Prompt Mint. Discover, save, and use powerful AI prompts.")
         .accessibilityAddTraits(.isHeader)
     }
 

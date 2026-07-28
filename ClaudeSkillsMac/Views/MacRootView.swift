@@ -351,21 +351,13 @@ private struct MacEmptyDetail: View {
             .allowsHitTesting(false)
 
             VStack(spacing: 18) {
-                ZStack {
-                    Circle()
-                        .fill(Color.brandAccent.opacity(0.16))
-                        .frame(width: 92, height: 92)
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 40, weight: .semibold))
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                }
-                .accessibilityHidden(true)
+                Image("AppLogo")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 96, height: 96)
+                    .clipShape(.rect(cornerRadius: 22, style: .continuous))
+                    .shadow(color: .black.opacity(0.25), radius: 14, y: 7)
+                    .accessibilityHidden(true)
 
                 VStack(spacing: 6) {
                     Text("Select a skill to begin")

@@ -54,35 +54,13 @@ struct MacWelcomeView: View {
     }
 
     private var hero: some View {
-        ZStack {
-            Circle()
-                .fill(.ultraThinMaterial)
-                .frame(width: 116, height: 116)
-                .overlay(
-                    Circle().stroke(
-                        LinearGradient(
-                            colors: [
-                                Color.white.opacity(scheme == .dark ? 0.20 : 0.08),
-                                Color.white.opacity(0.02)
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        ),
-                        lineWidth: 1
-                    )
-                )
-
-            Image(systemName: "sparkles")
-                .font(.system(size: 52, weight: .semibold))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.brandAccent, Color.brandAccent.opacity(0.7)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-        }
-        .accessibilityHidden(true)
+        Image("AppLogo")
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 120, height: 120)
+            .clipShape(.rect(cornerRadius: 27, style: .continuous))
+            .shadow(color: .black.opacity(scheme == .dark ? 0.45 : 0.18), radius: 18, y: 10)
+            .accessibilityHidden(true)
     }
 
     private var titleBlock: some View {
@@ -95,7 +73,7 @@ struct MacWelcomeView: View {
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(.primary)
 
-            Text("Discover, save, and use powerful Claude workflows — now on your Mac.")
+            Text("Discover, save, and use powerful AI prompts — now on your Mac.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

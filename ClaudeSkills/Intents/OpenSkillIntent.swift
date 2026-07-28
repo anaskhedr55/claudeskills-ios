@@ -11,7 +11,7 @@ struct OpenSkillIntent: AppIntent {
 
     static var title: LocalizedStringResource = "Open Skill"
     static var description = IntentDescription(
-        "Opens a Claude Skill prompt in Prompt Mint.",
+        "Opens a saved prompt in Prompt Mint.",
         categoryName: "Skills"
     )
 

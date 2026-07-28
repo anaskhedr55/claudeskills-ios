@@ -454,20 +454,18 @@ private struct AboutView: View {
 
     private var hero: some View {
         VStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(Color.brandAccent.opacity(0.18))
-                    .frame(width: 96, height: 96)
-                Image(systemName: "sparkles")
-                    .font(.system(size: 44, weight: .semibold))
-                    .foregroundStyle(Color.brandAccent)
-            }
-            .accessibilityHidden(true)
+            Image("AppLogo")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 96, height: 96)
+                .clipShape(.rect(cornerRadius: 22, style: .continuous))
+                .shadow(color: .black.opacity(0.2), radius: 12, y: 6)
+                .accessibilityHidden(true)
 
             Text("Prompt Mint")
                 .font(.title.bold())
 
-            Text("The premium prompt library for Claude")
+            Text("The premium prompt library")
                 .font(.title3)
                 .foregroundStyle(.primary)
         }

@@ -29,7 +29,7 @@ struct CategoriesView: View {
             }
             .scrollContentBackground(.hidden)
             .background { BrandBackground() }
-            .navigationTitle("Skills for Claude")
+            .navigationTitle("Browse Skills")
             .navigationBarTitleDisplayMode(.large)
             .navigationDestination(for: SkillCategory.self) { category in
                 CategoryDetailView(category: category)
