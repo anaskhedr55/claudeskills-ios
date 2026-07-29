@@ -1,0 +1,62 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Favorites" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "المفضلة" }
+        }
+      }
+    },
+    "Heart a prompt on your iPhone and it shows up here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "ضع قلباً على أي برومبت في iPhone ليظهر هنا." }
+        }
+      }
+    },
+    "No favorites yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "لا توجد مفضلات بعد" }
+        }
+      }
+    },
+    "Not connected to iPhone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "غير متصل بالـ iPhone" }
+        }
+      }
+    },
+    "On your iPhone clipboard" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "في حافظة الـ iPhone" }
+        }
+      }
+    },
+    "Send to iPhone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "إرسال إلى iPhone" }
+        }
+      }
+    },
+    "Will send when iPhone is near" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "سيُرسل عند قرب الـ iPhone" }
+        }
+      }
+    },
+    "A stack of ready-to-use prompts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : { "state" : "translated", "value" : "مجموعة برومبتات جاهزة للاستخدام" }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

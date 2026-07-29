@@ -97,6 +97,7 @@
 		8C0000000000000000000010 /* ClaudeSkillsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000099 /* ClaudeSkillsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8A00000000000000000000F1 /* PhoneConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A00000000000000000000F1 /* PhoneConnectivityManager.swift */; };
 		8A00000000000000000000F2 /* WatchPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000001 /* WatchPrompt.swift */; };
+		8C0000000000000000000005 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7C0000000000000000000006 /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -215,6 +216,7 @@
 		7C0000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7C0000000000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7A00000000000000000000F1 /* PhoneConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneConnectivityManager.swift; sourceTree = "<group>"; };
+		7C0000000000000000000006 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -450,6 +452,7 @@
 				7C0000000000000000000002 /* WatchStore.swift */,
 				7C0000000000000000000001 /* WatchPrompt.swift */,
 				7C0000000000000000000005 /* Assets.xcassets */,
+				7C0000000000000000000006 /* Localizable.xcstrings */,
 				7C0000000000000000000004 /* Info.plist */,
 			);
 			path = ClaudeSkillsWatch;
@@ -616,6 +619,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8C0000000000000000000004 /* Assets.xcassets in Resources */,
+				8C0000000000000000000005 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

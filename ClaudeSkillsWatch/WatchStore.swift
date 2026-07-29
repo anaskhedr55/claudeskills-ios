@@ -56,7 +56,9 @@ final class WatchStore: NSObject {
         let session = WCSession.default
 
         guard session.activationState == .activated else {
-            finish(.failed("Not connected to iPhone"))
+            // Localized here rather than at the view: SendOutcome carries a
+            // String, and Text(String) skips the string catalogue.
+            finish(.failed(String(localized: "Not connected to iPhone")))
             return
         }
 
