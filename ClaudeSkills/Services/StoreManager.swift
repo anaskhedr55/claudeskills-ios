@@ -54,12 +54,19 @@ final class StoreManager {
         await loadProducts()
     }
 
+    /// IDs that App Store Connect did not return. A product stuck in
+    /// "Prepare for Submission" / "Missing Metadata" is simply absent from the
+    /// response — no error is thrown — so without recording this the UI shows a
+    /// price fallback and a dead button with nothing to explain it.
+    private(set) var unavailableProductIDs: Set<String> = []
+
     func loadProducts() async {
         isLoadingProducts = true
         defer { isLoadingProducts = false }
         do {
             let fetched = try await Product.products(for: Self.productIDs)
             products = fetched.sorted { $0.price < $1.price }
+            unavailableProductIDs = Set(Self.productIDs).subtracting(fetched.map(\.id))
         } catch {
             lastErrorMessage = error.localizedDescription
         }
@@ -101,8 +108,14 @@ final class StoreManager {
             case .userCancelled:
                 return false
             case .pending:
+                // Ask to Buy, SCA, or a sandbox hold. Subscriptions land here
+                // far more often than one-time purchases, and returning silently
+                // left the sheet closing with the paywall still up and nothing
+                // said — indistinguishable from a broken purchase.
+                lastErrorMessage = String(localized: "This purchase is pending approval. It will unlock automatically once it is approved.")
                 return false
             @unknown default:
+                lastErrorMessage = String(localized: "This purchase could not be completed.")
                 return false
             }
         } catch {

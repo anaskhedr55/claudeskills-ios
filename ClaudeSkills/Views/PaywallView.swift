@@ -122,7 +122,12 @@ struct PaywallView: View {
 
     private func buy(_ product: Product?) async {
         guard let product else {
-            store.lastErrorMessage = "This purchase isn't available yet. Please try again."
+            // A nil product almost always means App Store Connect never returned
+            // it — the usual cause is the product sitting in "Prepare for
+            // Submission" / "Missing Metadata" rather than anything client-side.
+            store.lastErrorMessage = String(
+                localized: "This purchase isn't available yet. Please try again."
+            )
             return
         }
         await store.purchase(product)
