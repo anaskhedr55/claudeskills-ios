@@ -76,11 +76,38 @@ final class StoreManager {
         var owned: Set<String> = []
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
-            if transaction.revocationDate == nil {
-                owned.insert(transaction.productID)
-            }
+            guard transaction.revocationDate == nil else { continue }
+            // An auto-renewable can still be listed after it lapses; the
+            // expiry date is what decides, not mere presence.
+            if let expiry = transaction.expirationDate, expiry <= .now { continue }
+            owned.insert(transaction.productID)
         }
         purchasedProductIDs = owned
+
+        // Product.SubscriptionInfo.Status is authoritative for auto-renewables
+        // and reports `subscribed` before currentEntitlements catches up, which
+        // is the window where a fresh subscription looked like no purchase at
+        // all. Grace period counts as entitled — the user has paid and Apple is
+        // retrying billing.
+        await reconcileSubscriptionStatus()
+    }
+
+    /// Folds the live subscription status into `purchasedProductIDs`.
+    private func reconcileSubscriptionStatus() async {
+        guard let subscription = weeklyProduct?.subscription else { return }
+        guard let statuses = try? await subscription.status else { return }
+
+        let entitled = statuses.contains { status in
+            switch status.state {
+            case .subscribed, .inGracePeriod: true
+            default: false
+            }
+        }
+        if entitled {
+            purchasedProductIDs.insert(Self.weeklyID)
+        } else {
+            purchasedProductIDs.remove(Self.weeklyID)
+        }
     }
 
     @discardableResult
