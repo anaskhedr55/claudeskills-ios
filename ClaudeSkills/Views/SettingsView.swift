@@ -567,7 +567,9 @@ private struct ContactSupportSheet: View {
             Form {
                 Section("Get in touch") {
                     Button {
-                        UIApplication.shared.open(AppLinks.supportMailto)
+                        UIApplication.shared.open(
+                            AppLinks.supportMailto(diagnostics: StoreManager.shared.diagnosticSummary)
+                        )
                     } label: {
                         HStack(spacing: 12) {
                             Image(systemName: "envelope")

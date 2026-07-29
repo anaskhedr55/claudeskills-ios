@@ -110,6 +110,26 @@ final class StoreManager {
         }
     }
 
+    /// A one-line record of what the last purchase attempt actually did.
+    /// Shipped rather than logged because a purchase that silently does nothing
+    /// is otherwise indistinguishable from a broken app — this is what turns a
+    /// "it doesn't work" report into a diagnosable one. Surfaced in the support
+    /// email body, not as visible chrome.
+    private(set) var lastPurchaseDiagnostic: String = "no purchase attempted"
+
+    /// Snapshot of store state for support requests.
+    var diagnosticSummary: String {
+        let loaded = products.map(\.id).joined(separator: ", ")
+        let missing = unavailableProductIDs.sorted().joined(separator: ", ")
+        return """
+        premium: \(isPremium)
+        entitlements: \(purchasedProductIDs.sorted().joined(separator: ", ").ifEmpty("none"))
+        loaded: \(loaded.ifEmpty("none"))
+        missing: \(missing.ifEmpty("none"))
+        last attempt: \(lastPurchaseDiagnostic)
+        """
+    }
+
     @discardableResult
     func purchase(_ product: Product) async -> Bool {
         purchaseInFlight = true
@@ -119,11 +139,13 @@ final class StoreManager {
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    lastErrorMessage = "Purchase could not be verified."
+                    lastPurchaseDiagnostic = "unverified \(product.id)"
+                    lastErrorMessage = String(localized: "Purchase could not be verified.")
                     return false
                 }
                 await transaction.finish()
                 await updateEntitlements()
+                lastPurchaseDiagnostic = "success \(transaction.productID) exp=\(transaction.expirationDate.map { "\($0)" } ?? "none")"
                 // Trust the verified transaction over the entitlement query.
                 // Transaction.currentEntitlements often has not caught up this
                 // soon after a purchase — particularly in sandbox — and
@@ -133,12 +155,14 @@ final class StoreManager {
                 purchasedProductIDs.insert(transaction.productID)
                 return isPremium
             case .userCancelled:
+                lastPurchaseDiagnostic = "userCancelled \(product.id)"
                 return false
             case .pending:
                 // Ask to Buy, SCA, or a sandbox hold. Subscriptions land here
                 // far more often than one-time purchases, and returning silently
                 // left the sheet closing with the paywall still up and nothing
                 // said — indistinguishable from a broken purchase.
+                lastPurchaseDiagnostic = "pending \(product.id)"
                 lastErrorMessage = String(localized: "This purchase is pending approval. It will unlock automatically once it is approved.")
                 return false
             @unknown default:
@@ -146,6 +170,7 @@ final class StoreManager {
                 return false
             }
         } catch {
+            lastPurchaseDiagnostic = "threw \(product.id): \(error.localizedDescription)"
             lastErrorMessage = error.localizedDescription
             return false
         }
@@ -188,4 +213,11 @@ final class StoreManager {
         unlockedSkillIDs.insert(skillID)
         UserDefaults.standard.set(Array(unlockedSkillIDs), forKey: unlockedDefaultsKey)
     }
+}
+
+
+private extension String {
+    /// Placeholder for empty diagnostic fields, so a blank line never reads as
+    /// a missing value.
+    func ifEmpty(_ fallback: String) -> String { isEmpty ? fallback : self }
 }

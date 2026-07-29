@@ -24,6 +24,28 @@ enum AppLinks {
     static let supportEmail = "a.m.khder.91@gmail.com"
     static var supportMailto: URL { URL(string: "mailto:\(supportEmail)?subject=Prompt%20Mint%20Support")! }
 
+    /// Support mail pre-filled with store state. A purchase that appears to do
+    /// nothing is impossible to diagnose from a user's description alone, so the
+    /// body carries the entitlement snapshot with it.
+    @MainActor
+    static func supportMailto(diagnostics: String) -> URL {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
+        let build   = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
+        let body = """
+
+
+        ---
+        Prompt Mint \(version) (\(build))
+        \(diagnostics)
+        """
+        var components = URLComponents(string: "mailto:\(supportEmail)")!
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: "Prompt Mint Support"),
+            URLQueryItem(name: "body", value: body),
+        ]
+        return components.url ?? supportMailto
+    }
+
     // MARK: - Source / community
 
     static let githubRepo  = URL(string: "https://github.com/anaskhedr55/claudeskills-ios")!
