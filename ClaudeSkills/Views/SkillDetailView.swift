@@ -242,8 +242,11 @@ private struct ActionBar: View {
         .padding(.vertical, 12)
     }
 
+    // `text` must be a LocalizedStringKey, not a String — `Text(String)` skips
+    // the string catalogue entirely, which left these two buttons in English on
+    // an otherwise fully Arabic screen.
     @ViewBuilder
-    private func actionLabel(text: String, systemImage: String) -> some View {
+    private func actionLabel(text: LocalizedStringKey, systemImage: String) -> some View {
         Label {
             Text(text)
                 .font(.body.weight(.semibold))
