@@ -285,7 +285,11 @@ private struct MacSidebarBrand: View {
                 Text("Prompt Mint")
                     .font(.headline)
                     .foregroundStyle(.primary)
-                Text("\(skillCount.formatted()) prompts")
+                // Uses the standardized "5,500+" claim rather than the exact
+                // count. Interpolating `skillCount.formatted()` produced the key
+                // "%@ prompts", which does not exist in the catalogue — so the
+                // noun stayed English while the number rendered Arabic-Indic.
+                Text("5,500+ AI Prompts")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
