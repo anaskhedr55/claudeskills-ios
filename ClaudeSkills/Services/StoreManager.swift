@@ -90,6 +90,13 @@ final class StoreManager {
                 }
                 await transaction.finish()
                 await updateEntitlements()
+                // Trust the verified transaction over the entitlement query.
+                // Transaction.currentEntitlements often has not caught up this
+                // soon after a purchase — particularly in sandbox — and
+                // updateEntitlements() *replaces* the set, so relying on it
+                // alone wiped the entitlement, left isPremium false, and kept
+                // the paywall on screen after the user had already paid.
+                purchasedProductIDs.insert(transaction.productID)
                 return isPremium
             case .userCancelled:
                 return false
@@ -117,8 +124,15 @@ final class StoreManager {
                 guard case .verified(let transaction) = result else { continue }
                 await transaction.finish()
                 await self?.updateEntitlements()
+                // Same reasoning as in purchase(): don't let a lagging
+                // entitlement query drop a transaction we just verified.
+                await self?.markOwned(transaction.productID)
             }
         }
+    }
+
+    private func markOwned(_ productID: String) {
+        purchasedProductIDs.insert(productID)
     }
 
     func isLocked(_ skillID: String) -> Bool {

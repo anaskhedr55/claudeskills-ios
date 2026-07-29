@@ -53,6 +53,41 @@ enum AppStorageKey {
     static let recentSearches         = "recentSearches"           // JSON array of strings, capped at 8
     static let didIndexFullCorpus     = "didIndexFullCorpus"       // Spotlight: skip full reindex after first run
     static let lastSnapshotAt         = "lastSnapshotAt"           // AppGroup throttle marker
+    static let appLanguage            = "appLanguage"              // "" = follow system, else "en" / "ar"
+}
+
+// MARK: - App language
+//
+// Overrides the app's language independently of the device. Writing
+// `AppleLanguages` is the only way to force a bundle language at launch, so the
+// choice takes effect on the next cold start — the UI says so rather than
+// pretending otherwise.
+
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case system = ""
+    case english = "en"
+    case arabic = "ar"
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .system:  String(localized: "System")
+        case .english: "English"
+        case .arabic:  "العربية"
+        }
+    }
+
+    /// Applies the choice to `AppleLanguages`, which UIKit reads at launch.
+    func apply() {
+        let defaults = UserDefaults.standard
+        switch self {
+        case .system:
+            defaults.removeObject(forKey: "AppleLanguages")
+        case .english, .arabic:
+            defaults.set([rawValue], forKey: "AppleLanguages")
+        }
+    }
 }
 
 // MARK: - App Group identifier

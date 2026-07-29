@@ -10,6 +10,9 @@ struct SettingsView: View {
     @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String  = ""
     @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2: Bool     = false
     @AppStorage(AppStorageKey.didIndexFullCorpus) private var didIndexFullCorpus: Bool  = false
+    @AppStorage(AppStorageKey.appLanguage)       private var languageRaw: String       = AppLanguage.system.rawValue
+
+    @State private var showRestartNotice = false
 
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [Favorite]
@@ -26,6 +29,19 @@ struct SettingsView: View {
         Binding(
             get: { AppearanceMode(rawValue: appearanceRaw) ?? .dark },
             set: { appearanceRaw = $0.rawValue }
+        )
+    }
+
+    /// Changing this writes `AppleLanguages`, which only takes effect on the
+    /// next cold start — hence the restart prompt.
+    private var language: Binding<AppLanguage> {
+        Binding(
+            get: { AppLanguage(rawValue: languageRaw) ?? .system },
+            set: {
+                languageRaw = $0.rawValue
+                $0.apply()
+                showRestartNotice = true
+            }
         )
     }
 
@@ -57,6 +73,11 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.large)
             .frame(maxWidth: 800)
             .frame(maxWidth: .infinity)
+            .alert("Restart required", isPresented: $showRestartNotice) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Quit and reopen Claude Skills to apply the new language.")
+            }
             .confirmationDialog(
                 "Sign out of Prompt Mint?",
                 isPresented: $showSignOutConfirm,
@@ -223,6 +244,22 @@ struct SettingsView: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Theme")
             .accessibilityValue(appearance.wrappedValue.label)
+
+            HStack {
+                SettingsRow(icon: "globe", title: "App Language")
+                Spacer()
+                Picker("", selection: language) {
+                    ForEach(AppLanguage.allCases) { lang in
+                        Text(lang.title).tag(lang)
+                    }
+                }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .tint(Color.brandAccent)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("App Language")
+            .accessibilityValue(language.wrappedValue.title)
         }
     }
 
