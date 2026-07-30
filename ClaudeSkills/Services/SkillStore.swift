@@ -21,6 +21,11 @@ final class SkillStore {
     // Search results (empty when query is empty)
     private(set) var searchResults: [Skill] = []
 
+    /// Whether prompt content is rendering in Arabic. Resolved by
+    /// `ContentLanguage` from the same App Language picker that drives the UI
+    /// language, so the two can never disagree.
+    var isArabicContent: Bool { ContentLanguage.isArabic }
+
     // Search query — setting it triggers a debounced filter
     var searchQuery: String = "" {
         didSet { applySearch() }
@@ -47,12 +52,12 @@ final class SkillStore {
 
     /// All skills for a given category name
     func skills(in category: String) -> [Skill] {
-        skills.filter { $0.category == category }
+        skills.filter { $0.categoryKey == category }
     }
 
     /// All skills for a given category + subcategory
     func skills(in category: String, subcategory: String) -> [Skill] {
-        skills.filter { $0.category == category && $0.subcategory == subcategory }
+        skills.filter { $0.categoryKey == category && $0.subcategory == subcategory }
     }
 
     /// Ordered subcategories within a category
@@ -70,18 +75,14 @@ final class SkillStore {
     // MARK: Private
 
     private func loadSkills() {
-        // Load the Arabic prompt corpus when the app runs in Arabic and a
-        // translated `skills_ar.json` is bundled; otherwise use the English
-        // `skills.json`. Safe no-op until the Arabic corpus ships.
-        let resource: String = {
-            if let lang = Locale.preferredLanguages.first, lang.hasPrefix("ar"),
-               Bundle.main.url(forResource: "skills_ar", withExtension: "json") != nil {
-                return "skills_ar"
-            }
-            return "skills"
-        }()
-        guard let url = Bundle.main.url(forResource: resource, withExtension: "json") else {
-            assertionFailure("\(resource).json not found in bundle")
+        // `skills.json` is bilingual: each record carries both the English text
+        // and its Arabic counterpart, and `Skill` picks per `ContentLanguage`.
+        //
+        // This used to swap in a separate `skills_ar.json` on an Arabic locale.
+        // That file was only ever an English duplicate, so the swap served
+        // English *and* dropped the Arabic fields — always load the one file.
+        guard let url = Bundle.main.url(forResource: "skills", withExtension: "json") else {
+            assertionFailure("skills.json not found in bundle")
             return
         }
         do {
@@ -99,7 +100,7 @@ final class SkillStore {
         var seen = Set<String>()
 
         for skill in skills {
-            let cat = skill.category
+            let cat = skill.categoryKey
             if seen.contains(cat) {
                 if let idx = counts.firstIndex(where: { $0.name == cat }) {
                     counts[idx].count += 1
