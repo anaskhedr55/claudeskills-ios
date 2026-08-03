@@ -94,43 +94,66 @@ struct PaywallView: View {
 
     // MARK: - Purchase options
 
+    @ViewBuilder
     private var optionCards: some View {
-        VStack(spacing: 14) {
-            PurchaseOptionCard(
-                title: "Lifetime Access",
-                price: store.lifetimeProduct?.displayPrice ?? "$1.99",
-                cadence: nil,
-                subtitle: "Pay once, unlock forever.",
-                badge: "BEST VALUE",
-                highlighted: true
-            ) {
-                Task { await buy(store.lifetimeProduct) }
-            }
+        if store.productsUnavailable {
+            // Honest state for "Apple returned no products" — approval still
+            // pending, region gap, or no network. Enabled buttons wearing
+            // hardcoded prices here are indistinguishable from a broken app.
+            productsUnavailableCard
+        } else {
+            VStack(spacing: 14) {
+                PurchaseOptionCard(
+                    title: "Lifetime Access",
+                    price: store.lifetimeProduct?.displayPrice ?? "$1.99",
+                    cadence: nil,
+                    subtitle: "Pay once, unlock forever.",
+                    badge: "BEST VALUE",
+                    highlighted: true
+                ) {
+                    Task { await store.purchase(productID: StoreManager.lifetimeID) }
+                }
 
-            PurchaseOptionCard(
-                title: "Weekly Premium",
-                price: store.weeklyProduct?.displayPrice ?? "$0.99",
-                cadence: "/ week",
-                subtitle: "Unlimited access while subscribed.",
-                badge: nil,
-                highlighted: false
-            ) {
-                Task { await buy(store.weeklyProduct) }
+                PurchaseOptionCard(
+                    title: "Weekly Premium",
+                    price: store.weeklyProduct?.displayPrice ?? "$0.99",
+                    cadence: "/ week",
+                    subtitle: "Unlimited access while subscribed.",
+                    badge: nil,
+                    highlighted: false
+                ) {
+                    Task { await store.purchase(productID: StoreManager.weeklyID) }
+                }
             }
         }
     }
 
-    private func buy(_ product: Product?) async {
-        guard let product else {
-            // A nil product almost always means App Store Connect never returned
-            // it — the usual cause is the product sitting in "Prepare for
-            // Submission" / "Missing Metadata" rather than anything client-side.
-            store.lastErrorMessage = String(
-                localized: "This purchase isn't available yet. Please try again."
-            )
-            return
+    private var productsUnavailableCard: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.title2)
+                .foregroundStyle(.secondary)
+            Text("Prices couldn't be loaded right now.")
+                .font(.subheadline.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text("Check your connection and try again.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button {
+                Task { await store.loadProducts() }
+            } label: {
+                Text("Try Again")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 8)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.brandAccent)
         }
-        await store.purchase(product)
+        .frame(maxWidth: .infinity)
+        .padding(20)
+        .compatGlass(in: .rect(cornerRadius: 20))
     }
 
     // MARK: - Restore
@@ -182,7 +205,7 @@ struct PaywallView: View {
 private struct PurchaseOptionCard: View {
     let title: String
     let price: String
-    let cadence: String?
+    let cadence: LocalizedStringKey?
     let subtitle: String
     let badge: String?
     let highlighted: Bool

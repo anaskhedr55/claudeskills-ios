@@ -58,7 +58,24 @@ struct MacPaywallView: View {
         .onChange(of: store.isPremium) { _, premium in
             if premium { dismiss() }
         }
+        // The shipped Mac paywall recorded errors into lastErrorMessage and
+        // never presented them — a dead click was indistinguishable from a
+        // broken app. Same alert wiring as the iOS paywall.
+        .alert("Purchase Failed", isPresented: errorAlertBinding) {
+            Button("OK", role: .cancel) { store.lastErrorMessage = nil }
+        } message: {
+            Text(store.lastErrorMessage ?? "")
+        }
         .tint(.brandAccent)
+    }
+
+    /// Presents whenever the store records an error, and clears it on dismiss
+    /// so the same message can't reappear.
+    private var errorAlertBinding: Binding<Bool> {
+        Binding(
+            get: { store.lastErrorMessage != nil },
+            set: { if !$0 { store.lastErrorMessage = nil } }
+        )
     }
 
     // MARK: - Header
@@ -88,38 +105,66 @@ struct MacPaywallView: View {
 
     // MARK: - Purchase options
 
+    @ViewBuilder
     private var optionCards: some View {
-        VStack(spacing: 14) {
-            MacPurchaseOptionCard(
-                title: "Lifetime Access",
-                price: store.lifetimeProduct?.displayPrice ?? "$1.99",
-                cadence: nil,
-                subtitle: "Pay once, unlock forever.",
-                badge: "BEST VALUE",
-                highlighted: true
-            ) {
-                Task { await buy(store.lifetimeProduct) }
-            }
+        if store.productsUnavailable {
+            // The state the live Mac build shipped in while its products sat
+            // in review: Apple returned no products, the cards showed
+            // hardcoded prices, and clicks died with no visible response.
+            productsUnavailableCard
+        } else {
+            VStack(spacing: 14) {
+                MacPurchaseOptionCard(
+                    title: "Lifetime Access",
+                    price: store.lifetimeProduct?.displayPrice ?? "$1.99",
+                    cadence: nil,
+                    subtitle: "Pay once, unlock forever.",
+                    badge: "BEST VALUE",
+                    highlighted: true
+                ) {
+                    Task { await store.purchase(productID: StoreManager.lifetimeID) }
+                }
 
-            MacPurchaseOptionCard(
-                title: "Weekly Premium",
-                price: store.weeklyProduct?.displayPrice ?? "$0.99",
-                cadence: "week",
-                subtitle: "Unlimited access while subscribed.",
-                badge: nil,
-                highlighted: false
-            ) {
-                Task { await buy(store.weeklyProduct) }
+                MacPurchaseOptionCard(
+                    title: "Weekly Premium",
+                    price: store.weeklyProduct?.displayPrice ?? "$0.99",
+                    cadence: "week",
+                    subtitle: "Unlimited access while subscribed.",
+                    badge: nil,
+                    highlighted: false
+                ) {
+                    Task { await store.purchase(productID: StoreManager.weeklyID) }
+                }
             }
         }
     }
 
-    private func buy(_ product: Product?) async {
-        guard let product else {
-            store.lastErrorMessage = "This purchase isn't available yet. Please try again later."
-            return
+    private var productsUnavailableCard: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.title2)
+                .foregroundStyle(.secondary)
+            Text("Prices couldn't be loaded right now.")
+                .font(.subheadline.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text("Check your connection and try again.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button {
+                Task { await store.loadProducts() }
+            } label: {
+                Text("Try Again")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.brandAccent)
         }
-        await store.purchase(product)
+        .frame(maxWidth: .infinity)
+        .padding(20)
+        .background(.regularMaterial, in: .rect(cornerRadius: 16))
     }
 
     // MARK: - Restore
@@ -167,7 +212,7 @@ struct MacPaywallView: View {
 private struct MacPurchaseOptionCard: View {
     let title: LocalizedStringKey
     let price: String
-    let cadence: String?          // e.g. "week"; nil for one-time
+    let cadence: LocalizedStringKey?          // e.g. "week"; nil for one-time
     let subtitle: LocalizedStringKey
     let badge: LocalizedStringKey?
     let highlighted: Bool

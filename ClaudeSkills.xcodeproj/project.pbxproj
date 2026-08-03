@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1E317BAA7F2E10AB83FF63B4 /* MacPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61FEA99073741F7FCF73356B /* MacPaywallView.swift */; };
-		4CCC3C55CBFB644F3DEC6D93 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A4499714A5DA3E3EFCD875 /* StoreManager.swift */; };
+		4CCC3C55CBFB644F3DEC6D93 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000052 /* StoreManager.swift */; };
 		8A0000000000000000000002 /* ClaudeSkillsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000002 /* ClaudeSkillsApp.swift */; };
 		8A0000000000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000003 /* ContentView.swift */; };
 		8A0000000000000000000004 /* Skill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000000000000000000004 /* Skill.swift */; };
@@ -208,7 +208,6 @@
 		7B0000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7B0000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7B0000000000000000000099 /* ClaudeSkillsMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = ClaudeSkillsMac.app; path = "Prompt Mint.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D3A4499714A5DA3E3EFCD875 /* StoreManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		7C0000000000000000000099 /* ClaudeSkillsWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeSkillsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C0000000000000000000001 /* WatchPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchPrompt.swift; sourceTree = "<group>"; };
 		7C0000000000000000000002 /* WatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
@@ -423,7 +422,6 @@
 				7B0000000000000000000002 /* MacClaudeLauncher.swift */,
 				7B0000000000000000000003 /* MacCuratedFeed.swift */,
 				7B0000000000000000000004 /* MacSkillActions.swift */,
-				D3A4499714A5DA3E3EFCD875 /* StoreManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -871,7 +869,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkills/ClaudeSkills.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -901,7 +899,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkills/ClaudeSkills.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -929,7 +927,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkillsWidget/ClaudeSkillsWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -960,7 +958,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ClaudeSkillsWidget/ClaudeSkillsWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -995,7 +993,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -1030,7 +1028,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -1063,7 +1061,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1090,7 +1088,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 9ZF5X2T9C4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;

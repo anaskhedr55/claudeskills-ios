@@ -16,6 +16,9 @@ struct MacSettingsView: View {
     @AppStorage(AppStorageKey.signedInUserName)  private var signedInUserName: String   = ""
     @AppStorage(AppStorageKey.signedInUserEmail) private var signedInUserEmail: String  = ""
     @AppStorage(AppStorageKey.hasSeenWelcomeV2)  private var hasSeenWelcomeV2: Bool     = false
+    @AppStorage(AppStorageKey.appLanguage)       private var languageRaw: String        = AppLanguage.system.rawValue
+
+    @State private var showRestartNotice = false
 
     @Environment(\.modelContext) private var modelContext
     @Environment(StoreManager.self) private var iap
@@ -38,9 +41,9 @@ struct MacSettingsView: View {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .general: "General"
-            case .account: "Account"
-            case .about:   "About"
+            case .general: String(localized: "General")
+            case .account: String(localized: "Account")
+            case .about:   String(localized: "About")
             }
         }
         var systemImage: String {
@@ -58,6 +61,19 @@ struct MacSettingsView: View {
         Binding(
             get: { AppearanceMode(rawValue: appearanceRaw) ?? .dark },
             set: { appearanceRaw = $0.rawValue }
+        )
+    }
+
+    /// Writes AppleLanguages, which AppKit reads only at launch — hence the
+    /// restart notice rather than a live switch.
+    private var language: Binding<AppLanguage> {
+        Binding(
+            get: { AppLanguage(rawValue: languageRaw) ?? .system },
+            set: {
+                languageRaw = $0.rawValue
+                $0.apply()
+                showRestartNotice = true
+            }
         )
     }
 
@@ -113,6 +129,11 @@ struct MacSettingsView: View {
                     }
                 }
             }
+        }
+        .alert("Restart required", isPresented: $showRestartNotice) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Quit and reopen Claude Skills to apply the new language.")
         }
         .confirmationDialog(
             "Sign out of Prompt Mint?",
@@ -203,6 +224,26 @@ struct MacSettingsView: View {
                         Picker("", selection: appearance) {
                             ForEach(AppearanceMode.allCases) { mode in
                                 Label(mode.label, systemImage: mode.systemImage).tag(mode)
+                            }
+                        }
+                        .pickerStyle(.menu)
+                        .labelsHidden()
+                        .tint(.brandAccent)
+                        .fixedSize()
+                    }
+                }
+                // The Mac never had this picker, so a Mac that inherited an
+                // Arabic AppleLanguages override had no way back to English.
+                SettingsRowContainer {
+                    HStack(spacing: 14) {
+                        SettingsIcon(systemName: "globe")
+                        Text("App Language")
+                            .font(.body)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Picker("", selection: language) {
+                            ForEach(AppLanguage.allCases) { lang in
+                                Text(lang.title).tag(lang)
                             }
                         }
                         .pickerStyle(.menu)
@@ -418,12 +459,15 @@ struct MacSettingsView: View {
 /// rounded material card. Replaces SwiftUI's `Form { Section }` which had
 /// awkward clipping at narrow column widths.
 private struct SettingsGroup<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder var content: () -> Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title.uppercased())
+            // .textCase replaces the old String.uppercased() so the header can
+            // stay a LocalizedStringKey — uppercasing is a no-op in Arabic.
+            Text(title)
+                .textCase(.uppercase)
                 .font(.caption.weight(.semibold))
                 .ltrTracking(0.6)
                 .foregroundStyle(.secondary)
@@ -481,7 +525,7 @@ private struct SettingsIcon: View {
 /// external-link chevron. Destructive variant tints icon + title red.
 private struct SettingsActionRow: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     var external: Bool = false
     var destructive: Bool = false
     let action: () -> Void

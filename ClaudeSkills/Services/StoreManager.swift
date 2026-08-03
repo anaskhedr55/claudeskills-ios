@@ -1,15 +1,21 @@
 import Foundation
 import StoreKit
 import Observation
+#if canImport(UIKit)
+import UIKit
+#endif
 
 // MARK: - StoreManager
 //
-// Freemium entitlement + StoreKit 2 purchasing for Prompt Mint (iOS).
+// Freemium entitlement + StoreKit 2 purchasing for Prompt Mint.
+// ONE implementation compiled into BOTH the iOS and macOS app targets — the
+// platforms previously had diverging copies, and every purchase bug fixed on
+// iOS silently survived in the shipped Mac build.
 //
 // Business model:
 //   • Free users may open up to `freeLimit` (3) distinct prompts.
 //   • Beyond that, prompts are gated behind:
-//       – Lifetime Access  (non-consumable)          productID = lifetimeID
+//       – Lifetime Access  (non-consumable)           productID = lifetimeID
 //       – Weekly Premium   (auto-renewable sub)       productID = weeklyID
 //   • Either owned product sets `isPremium = true`.
 
@@ -31,6 +37,15 @@ final class StoreManager {
     var purchaseInFlight = false
     var lastErrorMessage: String?
 
+    /// True after a completed load that returned nothing — the state the LIVE
+    /// Mac app shipped in while the products sat in review. Distinct from "not
+    /// loaded yet" so the paywall can show an honest retry state instead of
+    /// enabled buttons wearing hardcoded prices.
+    var productsUnavailable: Bool {
+        !isLoadingProducts && products.isEmpty && didCompleteInitialLoad
+    }
+    private var didCompleteInitialLoad = false
+
     private let unlockedDefaultsKey = "freeUnlockedSkillIDs"
     private var updatesTask: Task<Void, Never>?
 
@@ -46,23 +61,39 @@ final class StoreManager {
             unlockedSkillIDs = Set(saved)
         }
         updatesTask = listenForTransactions()
-        Task { await updateEntitlements() }
+        Task {
+            // Drain first: a half-finished transaction left by a cancelled or
+            // interrupted purchase makes the *next* purchase() silently no-op
+            // in sandbox — observed in the field as "tap does nothing".
+            await drainUnfinishedTransactions()
+            await updateEntitlements()
+        }
     }
+
+    // No deinit: this is a process-lifetime singleton, so the updates listener
+    // must run for as long as the app does. (A deinit cancel is also not
+    // expressible here — deinit is nonisolated and cannot touch MainActor
+    // state under strict concurrency.)
+
+    // MARK: - Product loading
 
     func loadProductsIfNeeded() async {
         guard products.isEmpty, !isLoadingProducts else { return }
         await loadProducts()
     }
 
-    /// IDs that App Store Connect did not return. A product stuck in
-    /// "Prepare for Submission" / "Missing Metadata" is simply absent from the
-    /// response — no error is thrown — so without recording this the UI shows a
-    /// price fallback and a dead button with nothing to explain it.
+    /// IDs that App Store Connect did not return. A product that is not yet
+    /// approved (e.g. "Waiting for Review") is simply absent from the response
+    /// — no error is thrown — so without recording this the UI has no way to
+    /// distinguish "still loading" from "Apple will not sell this yet".
     private(set) var unavailableProductIDs: Set<String> = []
 
     func loadProducts() async {
         isLoadingProducts = true
-        defer { isLoadingProducts = false }
+        defer {
+            isLoadingProducts = false
+            didCompleteInitialLoad = true
+        }
         do {
             let fetched = try await Product.products(for: Self.productIDs)
             products = fetched.sorted { $0.price < $1.price }
@@ -71,6 +102,8 @@ final class StoreManager {
             lastErrorMessage = error.localizedDescription
         }
     }
+
+    // MARK: - Entitlements
 
     func updateEntitlements() async {
         var owned: Set<String> = []
@@ -110,11 +143,12 @@ final class StoreManager {
         }
     }
 
+    // MARK: - Diagnostics
+
     /// A one-line record of what the last purchase attempt actually did.
     /// Shipped rather than logged because a purchase that silently does nothing
-    /// is otherwise indistinguishable from a broken app — this is what turns a
-    /// "it doesn't work" report into a diagnosable one. Surfaced in the support
-    /// email body, not as visible chrome.
+    /// is otherwise indistinguishable from a broken app. Surfaced in the
+    /// support email body, not as visible chrome.
     private(set) var lastPurchaseDiagnostic: String = "no purchase attempted"
 
     /// Snapshot of store state for support requests.
@@ -130,12 +164,47 @@ final class StoreManager {
         """
     }
 
+    // MARK: - Purchasing
+
+    /// Purchase by product ID. The paywalls call this rather than passing a
+    /// `Product?`, because the nil-product path is exactly where the shipped
+    /// Mac build died silently: products unavailable → card shows a fallback
+    /// price → tap resolves nil → nothing visible happens. Resolving the ID
+    /// here lets the manager retry the metadata fetch once and then FAIL
+    /// LOUDLY when Apple genuinely will not sell the product yet.
+    @discardableResult
+    func purchase(productID: String) async -> Bool {
+        guard !purchaseInFlight else { return false }
+
+        var product = products.first { $0.id == productID }
+        if product == nil {
+            // One inline reload, mirroring the reference implementation: the
+            // launch-time fetch may have failed on a dead network long before
+            // the user reached the paywall.
+            await loadProducts()
+            product = products.first { $0.id == productID }
+        }
+        guard let product else {
+            lastPurchaseDiagnostic = "unavailable \(productID)"
+            lastErrorMessage = String(localized: "This purchase isn't available yet. Please try again.")
+            return false
+        }
+        return await purchase(product)
+    }
+
     @discardableResult
     func purchase(_ product: Product) async -> Bool {
+        guard !purchaseInFlight else { return false }
         purchaseInFlight = true
         defer { purchaseInFlight = false }
+
+        // A stale half-finished transaction silently swallows the next
+        // purchase request in sandbox. Draining immediately before purchasing
+        // is what the working reference app ships to prevent exactly that.
+        await drainUnfinishedTransactions()
+
         do {
-            let result = try await product.purchase()
+            let result = try await purchaseRequest(product)
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
@@ -159,9 +228,9 @@ final class StoreManager {
                 return false
             case .pending:
                 // Ask to Buy, SCA, or a sandbox hold. Subscriptions land here
-                // far more often than one-time purchases, and returning silently
-                // left the sheet closing with the paywall still up and nothing
-                // said — indistinguishable from a broken purchase.
+                // far more often than one-time purchases, and returning
+                // silently left the sheet closing with the paywall still up
+                // and nothing said.
                 lastPurchaseDiagnostic = "pending \(product.id)"
                 lastErrorMessage = String(localized: "This purchase is pending approval. It will unlock automatically once it is approved.")
                 return false
@@ -176,11 +245,47 @@ final class StoreManager {
         }
     }
 
+    /// Platform-correct purchase call.
+    ///
+    /// This app opts into multiple scenes (`UIApplicationSupportsMultipleScenes`),
+    /// and the parameterless `purchase()` is deprecated for exactly that
+    /// configuration: StoreKit cannot pick a scene for the confirmation sheet,
+    /// which on iPad manifests as a purchase that never presents anything.
+    /// Passing the active scene removes the ambiguity. macOS has no equivalent
+    /// problem, so it keeps the plain call.
+    private func purchaseRequest(_ product: Product) async throws -> Product.PurchaseResult {
+        #if canImport(UIKit)
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        if let scene {
+            return try await product.purchase(confirmIn: scene)
+        }
+        return try await product.purchase()
+        #else
+        return try await product.purchase()
+        #endif
+    }
+
     func restorePurchases() async {
+        guard !purchaseInFlight else { return }
         purchaseInFlight = true
         defer { purchaseInFlight = false }
         try? await AppStore.sync()
         await updateEntitlements()
+    }
+
+    // MARK: - Transaction lifecycle
+
+    /// Finish anything StoreKit still holds. A transaction that was verified
+    /// but never finished (crash, kill, cancelled sheet at the wrong moment)
+    /// blocks subsequent purchases of the same product without any error.
+    private func drainUnfinishedTransactions() async {
+        for await result in Transaction.unfinished {
+            if case .verified(let transaction) = result {
+                await transaction.finish()
+            }
+        }
     }
 
     private func listenForTransactions() -> Task<Void, Never> {
@@ -200,6 +305,8 @@ final class StoreManager {
         purchasedProductIDs.insert(productID)
     }
 
+    // MARK: - Free-tier gating
+
     func isLocked(_ skillID: String) -> Bool {
         if isPremium { return false }
         if unlockedSkillIDs.contains(skillID) { return false }
@@ -214,7 +321,6 @@ final class StoreManager {
         UserDefaults.standard.set(Array(unlockedSkillIDs), forKey: unlockedDefaultsKey)
     }
 }
-
 
 private extension String {
     /// Placeholder for empty diagnostic fields, so a blank line never reads as
