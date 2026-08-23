@@ -133,7 +133,7 @@ struct MacSettingsView: View {
         .alert("Restart required", isPresented: $showRestartNotice) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Quit and reopen Claude Skills to apply the new language.")
+            Text("Quit and reopen Prompt Mint to apply the new language.")
         }
         .confirmationDialog(
             "Sign out of Prompt Mint?",

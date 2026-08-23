@@ -66,6 +66,11 @@ struct MacPaywallView: View {
         } message: {
             Text(store.lastErrorMessage ?? "")
         }
+        .alert("Purchase Status", isPresented: infoAlertBinding) {
+            Button("OK", role: .cancel) { store.lastInfoMessage = nil }
+        } message: {
+            Text(store.lastInfoMessage ?? "")
+        }
         .tint(.brandAccent)
     }
 
@@ -75,6 +80,13 @@ struct MacPaywallView: View {
         Binding(
             get: { store.lastErrorMessage != nil },
             set: { if !$0 { store.lastErrorMessage = nil } }
+        )
+    }
+
+    private var infoAlertBinding: Binding<Bool> {
+        Binding(
+            get: { store.lastInfoMessage != nil },
+            set: { if !$0 { store.lastInfoMessage = nil } }
         )
     }
 
@@ -128,7 +140,7 @@ struct MacPaywallView: View {
                 MacPurchaseOptionCard(
                     title: "Weekly Premium",
                     price: store.weeklyProduct?.displayPrice ?? "$0.99",
-                    cadence: "week",
+                    cadence: "/ week",
                     subtitle: "Unlimited access while subscribed.",
                     badge: nil,
                     highlighted: false
@@ -212,7 +224,7 @@ struct MacPaywallView: View {
 private struct MacPurchaseOptionCard: View {
     let title: LocalizedStringKey
     let price: String
-    let cadence: LocalizedStringKey?          // e.g. "week"; nil for one-time
+    let cadence: LocalizedStringKey?          // e.g. "/ week"; nil for one-time
     let subtitle: LocalizedStringKey
     let badge: LocalizedStringKey?
     let highlighted: Bool
@@ -233,7 +245,7 @@ private struct MacPurchaseOptionCard: View {
                             .font(.headline)
                             .foregroundStyle(.primary)
                         if let cadence {
-                            Text("/ \(cadence)")
+                            Text(cadence)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

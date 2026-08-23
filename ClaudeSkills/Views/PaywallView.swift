@@ -55,6 +55,14 @@ struct PaywallView: View {
         } message: {
             Text(store.lastErrorMessage ?? "")
         }
+        // Outcomes that are not failures — a pending Ask to Buy, or a restore
+        // that found nothing — used to surface under "Purchase Failed", which
+        // contradicted the message beneath it.
+        .alert("Purchase Status", isPresented: infoAlertBinding) {
+            Button("OK", role: .cancel) { store.lastInfoMessage = nil }
+        } message: {
+            Text(store.lastInfoMessage ?? "")
+        }
         .tint(.brandAccent)
     }
 
@@ -64,6 +72,13 @@ struct PaywallView: View {
         Binding(
             get: { store.lastErrorMessage != nil },
             set: { if !$0 { store.lastErrorMessage = nil } }
+        )
+    }
+
+    private var infoAlertBinding: Binding<Bool> {
+        Binding(
+            get: { store.lastInfoMessage != nil },
+            set: { if !$0 { store.lastInfoMessage = nil } }
         )
     }
 
@@ -203,11 +218,14 @@ struct PaywallView: View {
 // MARK: - Purchase option card
 
 private struct PurchaseOptionCard: View {
-    let title: String
-    let price: String
+    // LocalizedStringKey, not String: Text(String) renders verbatim and skips
+    // the catalogue, which left these English on an Arabic paywall even though
+    // every one of them already had an Arabic entry.
+    let title: LocalizedStringKey
+    let price: String                     // StoreKit displayPrice — never localized by us
     let cadence: LocalizedStringKey?
-    let subtitle: String
-    let badge: String?
+    let subtitle: LocalizedStringKey
+    let badge: LocalizedStringKey?
     let highlighted: Bool
     let action: () -> Void
 
