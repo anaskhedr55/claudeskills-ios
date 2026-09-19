@@ -259,10 +259,14 @@ struct MacSkillDetailView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             withAnimation { copied = false }
         }
+        ReviewPrompter.registerUsageEvent()
     }
 
     private func openInClaude() {
+        // MacClaudeLauncher copies the prompt on every channel, so this
+        // counts as a successful copy for the review prompt too.
         let channel = MacClaudeLauncher.open(prompt: skill.prompt)
+        ReviewPrompter.registerUsageEvent()
         withAnimation { openStatus = channel }
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
             withAnimation { openStatus = nil }
@@ -501,12 +505,14 @@ struct MacSkillContextMenu: View {
 
         Button {
             store.copyPromptMac(skill)
+            ReviewPrompter.registerUsageEvent()
         } label: {
             Label("Copy Prompt", systemImage: "doc.on.doc")
         }
 
         Button {
             MacClaudeLauncher.open(prompt: skill.prompt)
+            ReviewPrompter.registerUsageEvent()
         } label: {
             Label("Open in Claude", systemImage: "arrow.up.right.square")
         }

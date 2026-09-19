@@ -150,13 +150,6 @@ struct SkillDetailView: View {
             modelContext: modelContext,
             existing: usages.first(where: { $0.skillId == skill.id })
         )
-        // Tasteful review prompt after meaningful engagement.
-        if let scene = UIApplication.shared.connectedScenes
-            .compactMap({ $0 as? UIWindowScene })
-            .first(where: { $0.activationState == .foregroundActive })
-        {
-            ReviewPrompter.registerSkillOpen(in: scene)
-        }
     }
 
     // MARK: - Actions
@@ -167,17 +160,21 @@ struct SkillDetailView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             withAnimation { copied = false }
         }
+        ReviewPrompter.registerUsageEvent()
     }
 
     private func openInClaude() {
+        // Always copy before opening, so the prompt is ready to paste in
+        // Claude without a separate Copy tap.
+        store.copyPrompt(skill)
+        ReviewPrompter.registerUsageEvent()
+
         guard let encoded = skill.prompt.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
               let url = URL(string: "claude://chat?prompt=\(encoded)") else { return }
 
         if UIApplication.shared.canOpenURL(url) {
             UIApplication.shared.open(url)
         } else {
-            // Fallback: copy prompt and alert user
-            UIPasteboard.general.string = skill.prompt
             showCopyFallbackAlert = true
         }
     }

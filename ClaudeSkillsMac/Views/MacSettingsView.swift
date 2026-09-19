@@ -270,6 +270,9 @@ struct MacSettingsView: View {
             }
 
             SettingsGroup(title: "Support") {
+                SettingsActionRow(icon: "star", title: "Rate Prompt Mint", external: true) {
+                    NSWorkspace.shared.open(AppLinks.rateAppMacAppStore)
+                }
                 SettingsActionRow(icon: "envelope", title: "Contact Support") {
                     NSWorkspace.shared.open(AppLinks.supportMailto)
                 }

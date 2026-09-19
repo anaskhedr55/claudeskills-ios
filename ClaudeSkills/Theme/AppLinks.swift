@@ -19,6 +19,25 @@ enum AppLinks {
     static var termsOfUse:    URL { baseURL.appending(path: "terms.html") }
     static var helpCenter:    URL { baseURL }
 
+    // MARK: - App Store
+
+    /// Prompt Mint's Apple ID. One App Store record covers both the iOS and
+    /// macOS apps (they share the bundle id `com.ClaudeSkills.app`); value
+    /// verified against the live listing via the public lookup API.
+    static let appStoreID = "6772636552"
+
+    /// The App Store write-review page. On iOS this universal link opens the
+    /// App Store app directly on the rating sheet.
+    static var rateApp: URL {
+        URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")!
+    }
+
+    /// Same page via the Mac App Store scheme, so macOS opens the store app
+    /// rather than a browser tab.
+    static var rateAppMacAppStore: URL {
+        URL(string: "macappstore://apps.apple.com/app/id\(appStoreID)?action=write-review")!
+    }
+
     // MARK: - Contact + support
 
     static let supportEmail = "a.m.khder.91@gmail.com"

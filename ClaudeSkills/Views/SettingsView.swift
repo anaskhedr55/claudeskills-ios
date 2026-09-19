@@ -76,7 +76,7 @@ struct SettingsView: View {
             .alert("Restart required", isPresented: $showRestartNotice) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Quit and reopen Claude Skills to apply the new language.")
+                Text("Quit and reopen Prompt Mint to apply the new language.")
             }
             .confirmationDialog(
                 "Sign out of Prompt Mint?",
@@ -317,6 +317,14 @@ struct SettingsView: View {
     private var supportSection: some View {
         Section("Support") {
             Button {
+                UIApplication.shared.open(AppLinks.rateApp)
+            } label: {
+                SettingsRow(icon: "star", title: "Rate Prompt Mint", trailingExternal: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the App Store to rate Prompt Mint")
+
+            Button {
                 showContactSheet = true
             } label: {
                 SettingsRow(icon: "envelope", title: "Contact Support")
@@ -440,7 +448,9 @@ struct SettingsView: View {
 
 private struct SettingsRow: View {
     let icon: String
-    let title: String
+    // LocalizedStringKey, not String: Text(String) renders verbatim and
+    // skips the catalogue, leaving these rows English on an Arabic device.
+    let title: LocalizedStringKey
     var tint: Color = .brandAccent
     var titleColor: Color = .primary
     var trailingExternal: Bool = false

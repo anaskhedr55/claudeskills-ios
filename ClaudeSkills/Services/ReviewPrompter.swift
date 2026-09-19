@@ -1,75 +1,124 @@
 import Foundation
 import StoreKit
-import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 // MARK: - ReviewPrompter
 //
-// Tasteful "Rate this app" using Apple's native `requestReview`. Triggers
-// only after meaningful engagement so the user has something to base the
-// rating on. Per Apple's guidelines, the system itself throttles to at
-// most 3 prompts per 365 days regardless of how often we call this — we
-// add a second layer: at most once per major app version.
+// One-shot "Rate this app" using Apple's native `requestReview` — never a
+// custom popup. The trigger is the user's first successful action on a
+// prompt: tapping Copy, or Open in Claude (which also copies). One event,
+// one request, ever; the system additionally throttles to 3 prompts per
+// 365 days no matter how often this is called.
+//
+// Open in Claude sends the app to the background before the sheet could
+// appear, so the request is kept *pending* and presented on the next
+// return to the foreground instead of being burned invisibly.
+//
+// Compiled into both the iOS and Mac targets.
 
 enum ReviewPrompter {
 
-    private static let openThreshold    = 20   // Apple 5.6.3: only after substantial engagement
-    private static let minDaysInstalled = 3.0  // …and only well after install, never during review
-    private static let versionKey       = "lastReviewedAppVersion"
-    private static let openCountKey      = "skillOpenCountForReview"
-    private static let firstSeenKey      = "reviewFirstEngagementDate"
-    private static let onboardingKey     = AppStorageKey.hasSeenWelcomeV2
+    private static let askedKey     = "reviewAskedAfterFirstUse"
+    private static let pendingKey   = "reviewPendingAfterFirstUse"
+    // Written by the retired open-count prompter that shipped in 1.0.x. A
+    // user it already prompted must never be prompted a second time.
+    private static let legacyVersionKey = "lastReviewedAppVersion"
+    private static let onboardingKey    = AppStorageKey.hasSeenWelcomeV2
 
-    /// Call from `SkillDetailView.onAppear` after `recordUsage()`. Counts
-    /// opens, and once the user has engaged enough — a high open count, at
-    /// least `minDaysInstalled` days since first use, onboarding complete,
-    /// and not already prompted this major version — asks the system to
-    /// show the native review sheet. The day-gate guarantees the prompt
-    /// can never appear during a fresh App Review session (Apple 5.6.3).
-    @MainActor
-    static func registerSkillOpen(in scene: UIWindowScene?) {
-        let defaults = UserDefaults.standard
+    /// Delay after a Copy tap so the "Copied!" feedback lands before the
+    /// system sheet slides over it.
+    private static let postEventDelay: TimeInterval = 1.6
 
-        // Never prompt before the user has seen and completed onboarding.
-        guard defaults.bool(forKey: onboardingKey) else { return }
+    // MARK: - Launch
 
-        // Stamp the first post-onboarding engagement; never prompt on it.
-        let firstSeen: Date
-        if let stored = defaults.object(forKey: firstSeenKey) as? Date {
-            firstSeen = stored
-        } else {
-            defaults.set(Date(), forKey: firstSeenKey)
-            return
+    /// Call once from the App initializer. A pending request can outlive
+    /// the session that created it (Open in Claude → user never came back),
+    /// so the foreground observer must exist before any usage event.
+    static func bootstrap() {
+        guard activationObserver == nil else { return }
+        #if canImport(UIKit)
+        let name = UIApplication.didBecomeActiveNotification
+        #else
+        let name = NSApplication.didBecomeActiveNotification
+        #endif
+        activationObserver = NotificationCenter.default.addObserver(
+            forName: name, object: nil, queue: .main
+        ) { _ in
+            scheduleAttempt(after: 0.75)
         }
-
-        let newCount = defaults.integer(forKey: openCountKey) + 1
-        defaults.set(newCount, forKey: openCountKey)
-
-        guard newCount >= openThreshold else { return }
-
-        // Require several days of ownership — reviews happen right after
-        // install, so this ensures the prompt is never shown to a reviewer.
-        let daysInstalled = Date().timeIntervalSince(firstSeen) / 86_400
-        guard daysInstalled >= minDaysInstalled else { return }
-
-        let current = currentMajorVersion()
-        let lastPrompted = defaults.string(forKey: versionKey)
-        guard lastPrompted != current else { return }
-
-        guard let scene else { return }
-
-        // iOS 16+: prefer the AppStore API.
-        if #available(iOS 16.0, *) {
-            AppStore.requestReview(in: scene)
-        } else {
-            SKStoreReviewController.requestReview(in: scene)
-        }
-        defaults.set(current, forKey: versionKey)
     }
 
-    private static func currentMajorVersion() -> String {
-        let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
-        // Bucket by major version only — re-prompt once per 2.x, 3.x, etc.
-        let major = v.split(separator: ".").first.map(String.init) ?? v
-        return major
+    private static var activationObserver: NSObjectProtocol?
+
+    // MARK: - Events
+
+    /// Call after a successful Copy or Open in Claude. Idempotent: once the
+    /// request has been made, every later call returns immediately.
+    static func registerUsageEvent() {
+        guard isEligible else { return }
+        UserDefaults.standard.set(true, forKey: pendingKey)
+        scheduleAttempt(after: postEventDelay)
+    }
+
+    // MARK: - Presentation
+
+    private static func scheduleAttempt(after seconds: TimeInterval) {
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            attemptPresentation()
+        }
+    }
+
+    @MainActor
+    private static func attemptPresentation() {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: pendingKey), isEligible else { return }
+
+        #if canImport(UIKit)
+        // The app is backgrounded mid-open-in-Claude; stay pending until a
+        // scene is actually in front, or the sheet can never appear.
+        let active = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }
+        guard let scene = active.first(where: { $0.windows.contains(where: \.isKeyWindow) }) ?? active.first
+        else { return }
+        AppStore.requestReview(in: scene)
+        #else
+        guard NSApp.isActive else { return }
+        SKStoreReviewController.requestReview()
+        #endif
+
+        // Calling the API counts as asked whether or not the system chose
+        // to display it — that is how Apple designed requestReview.
+        defaults.set(true, forKey: askedKey)
+        defaults.set(false, forKey: pendingKey)
+    }
+
+    // MARK: - Eligibility
+
+    /// True until the one request has been made. Existing installs keep all
+    /// their data: the only state this reads is the two review flags plus
+    /// the onboarding flag, and an absent flag simply means "not yet".
+    private static var isEligible: Bool {
+        let defaults = UserDefaults.standard
+
+        // Never prompt before onboarding is complete (Apple 5.6.3 — this
+        // also keeps the sheet out of any fresh App Review session).
+        guard defaults.bool(forKey: onboardingKey) else { return false }
+
+        guard !defaults.bool(forKey: askedKey) else { return false }
+
+        // Migrate: prompted under the 1.0.x open-count logic → asked.
+        if defaults.string(forKey: legacyVersionKey) != nil {
+            defaults.set(true, forKey: askedKey)
+            defaults.set(false, forKey: pendingKey)
+            return false
+        }
+
+        return true
     }
 }

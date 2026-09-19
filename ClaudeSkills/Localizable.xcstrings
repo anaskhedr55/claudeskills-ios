@@ -3398,6 +3398,26 @@
           }
         }
       }
+    },
+    "Rate Prompt Mint": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيّم Prompt Mint"
+          }
+        }
+      }
+    },
+    "Opens the App Store to rate Prompt Mint": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح App Store لتقييم Prompt Mint"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

@@ -13,6 +13,12 @@ struct ClaudeSkillsApp: App {
     /// fallback ensures the app never crashes at launch.
     private static let iCloudEnabled = true
 
+    init() {
+        // Install the foreground observer before any usage event: a pending
+        // review request can carry over from a previous session.
+        ReviewPrompter.bootstrap()
+    }
+
     private let modelContainer: ModelContainer = {
         let schema = Schema([Favorite.self, SkillUsage.self])
 

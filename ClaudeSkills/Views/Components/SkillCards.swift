@@ -239,6 +239,7 @@ struct SkillContextMenu: View {
     var body: some View {
         Button {
             store.copyPrompt(skill)
+            ReviewPrompter.registerUsageEvent()
         } label: {
             Label("Copy Prompt", systemImage: "doc.on.doc")
         }
@@ -277,13 +278,16 @@ struct SkillContextMenu: View {
     }
 
     private func openInClaude() {
+        // Always copy before opening, so the prompt is ready to paste in
+        // Claude without a separate Copy tap.
+        store.copyPrompt(skill)
+        ReviewPrompter.registerUsageEvent()
+
         guard let encoded = skill.prompt.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
               let url = URL(string: "claude://chat?prompt=\(encoded)")
         else { return }
         if UIApplication.shared.canOpenURL(url) {
             UIApplication.shared.open(url)
-        } else {
-            UIPasteboard.general.string = skill.prompt
         }
     }
 }
