@@ -229,6 +229,7 @@ struct SkillContextMenu: View {
     let skill: Skill
 
     @Environment(SkillStore.self) private var store
+    @Environment(StoreManager.self) private var storeManager
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [Favorite]
 
@@ -236,23 +237,33 @@ struct SkillContextMenu: View {
         favorites.contains { $0.skillId == skill.id }
     }
 
+    /// The same freemium gate SkillDetailView enforces. A locked skill's
+    /// prompt must not leave the app through this menu either — Copy, Open
+    /// in Claude and Share all disclose the full prompt text.
+    private var isLockedSkill: Bool {
+        storeManager.isLocked(skill.id)
+    }
+
     var body: some View {
-        Button {
-            store.copyPrompt(skill)
-            ReviewPrompter.registerUsageEvent()
-        } label: {
-            Label("Copy Prompt", systemImage: "doc.on.doc")
-        }
-        .keyboardShortcut("c", modifiers: [.command, .shift])
+        if !isLockedSkill {
+            Button {
+                storeManager.registerOpen(skill.id)
+                store.copyPrompt(skill)
+                ReviewPrompter.registerUsageEvent()
+            } label: {
+                Label("Copy Prompt", systemImage: "doc.on.doc")
+            }
+            .keyboardShortcut("c", modifiers: [.command, .shift])
 
-        Button {
-            openInClaude()
-        } label: {
-            Label("Open in Claude", systemImage: "arrow.up.right.square")
-        }
-        .keyboardShortcut("o", modifiers: .command)
+            Button {
+                openInClaude()
+            } label: {
+                Label("Open in Claude", systemImage: "arrow.up.right.square")
+            }
+            .keyboardShortcut("o", modifiers: .command)
 
-        Divider()
+            Divider()
+        }
 
         Button {
             store.toggleFavorite(
@@ -266,10 +277,12 @@ struct SkillContextMenu: View {
         }
         .keyboardShortcut("d", modifiers: .command)
 
-        Divider()
+        if !isLockedSkill {
+            Divider()
 
-        ShareLink(item: shareText, subject: Text(skill.title)) {
-            Label("Share…", systemImage: "square.and.arrow.up")
+            ShareLink(item: shareText, subject: Text(skill.title)) {
+                Label("Share…", systemImage: "square.and.arrow.up")
+            }
         }
     }
 
@@ -279,11 +292,13 @@ struct SkillContextMenu: View {
 
     private func openInClaude() {
         // Always copy before opening, so the prompt is ready to paste in
-        // Claude without a separate Copy tap.
+        // Claude without a separate Copy tap. Copying from the menu counts
+        // against the free allowance exactly like opening the detail view.
+        storeManager.registerOpen(skill.id)
         store.copyPrompt(skill)
         ReviewPrompter.registerUsageEvent()
 
-        guard let encoded = skill.prompt.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let encoded = skill.prompt.urlQueryValueEncoded,
               let url = URL(string: "claude://chat?prompt=\(encoded)")
         else { return }
         if UIApplication.shared.canOpenURL(url) {

@@ -78,3 +78,20 @@ enum AppLinks {
     static let privacyPolicyMD = URL(string: "https://github.com/anaskhedr55/claudeskills-ios/blob/main/docs/privacy-policy.md")!
     static let termsOfUseMD    = URL(string: "https://github.com/anaskhedr55/claudeskills-ios/blob/main/docs/terms-of-use.md")!
 }
+
+// MARK: - Query-value percent encoding
+
+extension String {
+    /// Percent-encodes this string for use as a URL query VALUE.
+    ///
+    /// `.urlQueryAllowed` describes what may appear in a whole query, so it
+    /// leaves `&`, `+`, `=` and `?` literal — and a prompt containing `&`
+    /// arrives in Claude truncated at the ampersand, while `+` decodes as a
+    /// space. Encoding everything outside the RFC 3986 unreserved set makes
+    /// the value delimiter-proof.
+    var urlQueryValueEncoded: String? {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        return addingPercentEncoding(withAllowedCharacters: allowed)
+    }
+}

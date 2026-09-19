@@ -489,11 +489,20 @@ struct MacSkillContextMenu: View {
     let onOpen: (Skill) -> Void
 
     @Environment(SkillStore.self) private var store
+    @Environment(StoreManager.self) private var iap
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [Favorite]
 
     private var isFavorited: Bool {
         favorites.contains { $0.skillId == skill.id }
+    }
+
+    /// The same freemium gate MacSkillDetailView enforces. A locked skill's
+    /// prompt must not leave the app through this menu either — Copy, Open
+    /// in Claude and Share all disclose the full prompt text. "Open" stays
+    /// available because the detail view gates itself.
+    private var isLockedSkill: Bool {
+        iap.isLocked(skill.id)
     }
 
     var body: some View {
@@ -503,18 +512,22 @@ struct MacSkillContextMenu: View {
             Label("Open", systemImage: "doc.text")
         }
 
-        Button {
-            store.copyPromptMac(skill)
-            ReviewPrompter.registerUsageEvent()
-        } label: {
-            Label("Copy Prompt", systemImage: "doc.on.doc")
-        }
+        if !isLockedSkill {
+            Button {
+                iap.registerOpen(skill.id)
+                store.copyPromptMac(skill)
+                ReviewPrompter.registerUsageEvent()
+            } label: {
+                Label("Copy Prompt", systemImage: "doc.on.doc")
+            }
 
-        Button {
-            MacClaudeLauncher.open(prompt: skill.prompt)
-            ReviewPrompter.registerUsageEvent()
-        } label: {
-            Label("Open in Claude", systemImage: "arrow.up.right.square")
+            Button {
+                iap.registerOpen(skill.id)
+                MacClaudeLauncher.open(prompt: skill.prompt)
+                ReviewPrompter.registerUsageEvent()
+            } label: {
+                Label("Open in Claude", systemImage: "arrow.up.right.square")
+            }
         }
 
         Divider()
@@ -530,10 +543,12 @@ struct MacSkillContextMenu: View {
                   systemImage: isFavorited ? "heart.slash" : "heart")
         }
 
-        Divider()
+        if !isLockedSkill {
+            Divider()
 
-        ShareLink(item: shareText, subject: Text(skill.title)) {
-            Label("Share…", systemImage: "square.and.arrow.up")
+            ShareLink(item: shareText, subject: Text(skill.title)) {
+                Label("Share…", systemImage: "square.and.arrow.up")
+            }
         }
     }
 

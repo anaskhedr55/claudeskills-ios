@@ -3418,6 +3418,16 @@
           }
         }
       }
+    },
+    "About Prompt Mint": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حول Prompt Mint"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

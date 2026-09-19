@@ -169,7 +169,7 @@ struct SkillDetailView: View {
         store.copyPrompt(skill)
         ReviewPrompter.registerUsageEvent()
 
-        guard let encoded = skill.prompt.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+        guard let encoded = skill.prompt.urlQueryValueEncoded,
               let url = URL(string: "claude://chat?prompt=\(encoded)") else { return }
 
         if UIApplication.shared.canOpenURL(url) {

@@ -27,7 +27,9 @@ enum MacClaudeLauncher {
     @discardableResult
     static func open(prompt: String) -> Channel {
         let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
-        let encoded = trimmed.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        // Query-VALUE encoding: .urlQueryAllowed leaves & + = ? literal,
+        // which truncates the prompt at the first ampersand on the receiver.
+        let encoded = trimmed.urlQueryValueEncoded ?? ""
 
         // 1. Try the `claude://` deep link first — only works if the
         //    desktop app is installed and has registered the scheme.

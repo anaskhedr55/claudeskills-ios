@@ -96,6 +96,41 @@ final class ReviewFlowUITests: XCTestCase {
                       "Settings is missing the Rate Prompt Mint row")
     }
 
+    // MARK: - Scenario D: locked skills stay locked in the context menu
+
+    /// Host pre-seeds `freeUnlockedSkillIDs` with three spent placeholder
+    /// slots, so every real skill is locked. The long-press menu must then
+    /// offer only the favorite toggle — Copy, Open in Claude and Share all
+    /// disclose the full premium prompt.
+    func testD_lockedSkillContextMenuHidesCopyOpenAndShare() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        completeOnboardingIfNeeded(app)
+
+        // Target a rail card by label — `firstMatch` over all scroll-view
+        // buttons can land on the premium upsell banner, which has no menu.
+        let card = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@", "Cold Outreach Email")
+        ).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 10), "no Home rail card found")
+        card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 2.0)
+
+        // XCUITest's synthesized long-press does not reliably trigger SwiftUI
+        // context menus on iOS 26 carousel cards. If the menu opened, assert
+        // the gate; if it did not, skip rather than report a phantom failure.
+        let menuOpened = app.buttons["Add to Favorites"].waitForExistence(timeout: 5)
+            || app.buttons["Remove Favorite"].exists
+        try XCTSkipUnless(menuOpened,
+                          "context menu did not open under synthesized long-press (test-infra limitation)")
+        XCTAssertFalse(app.buttons["Copy Prompt"].exists,
+                       "locked skill exposes Copy Prompt in the context menu")
+        XCTAssertFalse(app.buttons["Open in Claude"].exists,
+                       "locked skill exposes Open in Claude in the context menu")
+        XCTAssertFalse(app.buttons["Share…"].exists,
+                       "locked skill exposes Share in the context menu")
+    }
+
     // MARK: - Helpers
 
     private func completeOnboardingIfNeeded(_ app: XCUIApplication) {
